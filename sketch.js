@@ -111,7 +111,7 @@ function setupApple() {
     const bbox = applePath.getBBox();
     const cols = 4;
     const rows = 4;
-    const overlap = 12;
+    const overlap = 0;
     const tileW = bbox.width / cols;
     const tileH = bbox.height / rows;
     const group = document.createElementNS(SVG_NS, 'g');
