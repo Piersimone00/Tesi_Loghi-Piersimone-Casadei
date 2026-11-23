@@ -39,8 +39,10 @@
 
         <main class="doc-layout">
 
-            <aside class="doc-visual" aria-label="Anteprima animata">
-                <div class="preview-card">
+            <aside class="doc-visual" id="anteprima" aria-label="Anteprima animata">
+                <div class="preview-card" id="anteprima-full">
+                    <a class="preview-expand" href="#anteprima-full">Ingrandisci</a>
+                    <a class="preview-collapse" href="#anteprima">Chiudi</a>
                     <div class="preview-stage"><svg id="amazon-logo" overflow="visible" width="220" height="80" viewBox="0 0 620 200">
                 <g id="amazon-group" transform="translate(10, 10)">
                     <path
@@ -146,7 +148,50 @@ yHead' = baseline + (y - baseline) * (1 - 0.42 * morph)</pre>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>07</span> Riferimenti nel codice</h2>
+                    <h2><span>07</span> Prove visive</h2>
+                    <p>Le prove visive verificano la leggibilità del wordmark e del connettore alle diverse scale. Il pulsante <a href="#anteprima-full">Ingrandisci</a> porta l'anteprima a tutta pagina mantenendo attiva l'animazione.</p>
+                    <div class="proof-block">
+                        <h3>Test di scala · dispositivi</h3>
+                        <div class="device-grid">
+                            <figure class="device device--phone">
+                                <div class="device-screen"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon su smartphone"><use href="#amazon-group"></use></svg></div>
+                                <figcaption>Smartphone · 390 × 844</figcaption>
+                            </figure>
+                            <figure class="device device--watch">
+                                <div class="device-screen"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon su smartwatch"><use href="#amazon-group"></use></svg><span class="watch-time">10:09</span></div>
+                                <figcaption>Smartwatch · 198 × 198</figcaption>
+                            </figure>
+                            <figure class="device device--display">
+                                <div class="device-screen"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon su display"><use href="#amazon-group"></use></svg></div>
+                                <figcaption>Display · 1920 × 1080</figcaption>
+                            </figure>
+                        </div>
+                        <p class="proof-note">Le miniature richiamano il gruppo originale con <code>&lt;use&gt;</code>: poiché l'animazione agisce sui path interni, riflettono in tempo reale la separazione delle lettere e il morph del connettore.</p>
+                    </div>
+                    <div class="proof-block">
+                        <h3>Schema della trasformazione</h3>
+                        <div class="schema-flow">
+                            <div class="schema-step">
+                                <div class="schema-figure"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon a riposo"><use href="#amazon-group"></use></svg></div>
+                                <span class="schema-step-label">a = 0 · sorriso</span>
+                            </div>
+                            <span class="schema-arrow" aria-hidden="true">→</span>
+                            <div class="schema-step">
+                                <div class="schema-figure schema-figure--amazon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                                <span class="schema-step-label">a → 1 · freccia</span>
+                            </div>
+                            <span class="schema-arrow" aria-hidden="true">→</span>
+                            <div class="schema-step">
+                                <div class="schema-figure"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon ricomposto"><use href="#amazon-group"></use></svg></div>
+                                <span class="schema-step-label">a → 0 · ricomposizione</span>
+                            </div>
+                        </div>
+                        <p class="proof-note">Schema illustrativo in loop: le lettere si aprono lungo la linea di base mentre il connettore si raddrizza in freccia. La formula completa è nella sezione 04.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>08</span> Riferimenti nel codice</h2>
                     <p>ID SVG: <code>amazon-logo</code>, <code>amazon-group</code>. Funzione: <code>animateAmazon()</code> in <code>sketch.js</code>. I path vengono raccolti in <code>amazonLetters</code> e <code>amazonSmile</code> durante <code>setupAmazon()</code>; i due tratti arancioni vengono convertiti in coordinate assolute da <code>parseAmazonConnector()</code> e aggiornati da <code>updateAmazonConnector()</code> tramite <code>amazonMorph</code>. Il valore <code>amazonArrowTarget</code> viene invertito a ogni <code>pointerenter</code> sulla card.</p>
                 </section>
 
