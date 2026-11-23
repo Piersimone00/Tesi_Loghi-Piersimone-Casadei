@@ -7,6 +7,8 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const XLINK_NS = "http://www.w3.org/1999/xlink";
 
 let appleFragments = [];
+let appleFragmentGroup = null;
+let appleWhole = null;
 let appleCenter = { x: 0, y: 0 };
 let colaFragments = [];
 let mcdHalves = [];
@@ -114,9 +116,18 @@ function setupApple() {
     const overlap = 0;
     const tileW = bbox.width / cols;
     const tileH = bbox.height / rows;
+
+    appleWhole = document.createElementNS(SVG_NS, 'use');
+    appleWhole.setAttribute('id', 'apple-whole');
+    appleWhole.setAttribute('href', '#apple-body');
+    appleWhole.setAttributeNS(XLINK_NS, 'xlink:href', '#apple-body');
+    svg.appendChild(appleWhole);
+
     const group = document.createElementNS(SVG_NS, 'g');
     group.setAttribute('id', 'apple-fragments');
+    group.style.display = 'none';
     svg.appendChild(group);
+    appleFragmentGroup = group;
 
     for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
@@ -124,9 +135,6 @@ function setupApple() {
             const y = bbox.y + row * tileH - overlap / 2;
             const clipId = addClip(svg, x, y, tileW + overlap, tileH + overlap);
             const use = addUse('apple-body', clipId);
-            use.setAttribute('stroke', '#333');
-            use.setAttribute('stroke-width', '3');
-            use.setAttribute('stroke-linejoin', 'round');
             const wrapper = document.createElementNS(SVG_NS, 'g');
             wrapper.appendChild(use);
             group.appendChild(wrapper);
@@ -349,6 +357,10 @@ function animateApple() {
     if (appleFragments.length === 0) return;
     activation.apple = lerp(activation.apple, hoverState.apple ? 1 : 0, 0.08);
     const a = activation.apple;
+    const showFragments = hoverState.apple || a > 0.02;
+
+    if (appleWhole) appleWhole.style.display = showFragments ? 'none' : '';
+    if (appleFragmentGroup) appleFragmentGroup.style.display = showFragments ? '' : 'none';
 
     appleFragments.forEach((fragment) => {
         if (fragment.fixed) {
