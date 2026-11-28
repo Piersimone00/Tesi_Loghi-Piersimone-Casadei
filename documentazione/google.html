@@ -27,13 +27,13 @@
         </nav>
 
         <header class="doc-header">
-            <p class="doc-kicker">Documentazione / 06</p>
+            <p class="doc-kicker">Manuale d'identità / 06</p>
             <h1>Google</h1>
-            <p class="doc-deck">Il prisma di luce: in hover il wordmark si dissolve e i quattro colori si rifrangono in un poliedro sfaccettato inedito.</p>
+            <p class="doc-deck">A riposo il lettering è intatto; in hover le sei lettere si dissolvono e al loro posto compare un prisma di quattro facce cromatiche.</p>
             <ul class="doc-meta">
-                <li><strong>Tesi magistrale</strong> · Graphic design</li>
-                <li><strong>Sistema</strong> · SVG + p5.js</li>
-                <li><strong>Comportamento</strong> · Autonomo</li>
+                <li><strong>Regola</strong> · Wordmark e prisma a quattro facce</li>
+                <li><strong>Origine</strong> · Il lettering</li>
+                <li><strong>Stato</strong> · Il prisma</li>
             </ul>
         </header>
 
@@ -64,125 +64,80 @@
                     </g>
                 </g>
             </svg></div>
-                    <p class="preview-caption">Anteprima live · <strong>Prisma di luce</strong></p>
-                    <p class="preview-note">Passa il puntatore sulla card per trasformare il wordmark nel prisma.</p>
-                    <div class="brand-swatch" aria-label="Palette del brand">
-                        <span style="background: #4285F4;"></span>
-                        <span style="background: #EA4335;"></span>
-                        <span style="background: #FBBC05;"></span>
-                        <span style="background: #34A853;"></span>
-                    </div>
+                    <p class="preview-caption">Anteprima live · <strong>Wordmark e prisma a quattro facce</strong></p>
+                    <p class="preview-note">Passa il puntatore sul segno per attivare la trasformazione.</p>
+                    <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #4285F4"></span><span style="background: #EA4335"></span><span style="background: #FBBC05"></span><span style="background: #34A853;"></span></div>
                 </div>
             </aside>
 
             <article class="doc-content">
 
                 <section class="doc-section">
-                    <h2><span>01</span> Concept</h2>
-                    <p>Google si presenta inizialmente nella sua forma istituzionale, pulita e riconoscibile: un'ancora visiva stabile. I quattro colori non sono decorazione, ma un sistema di codifica che attraversa l'intero ecosistema del brand.</p>
-                    <p>In hover il lettering si dissolve e lascia spazio al <strong>Prisma di Luce</strong>: una figura poliedrica minimale composta da quattro piani geometrici incastrati, ciascuno nel proprio colore. Il prisma evoca la rifrazione — il motore di ricerca come lente che scompone la complessità del mondo in informazioni chiare.</p>
+                    <h2><span>01</span> Il principio</h2>
+                    <p>Il prisma non raffigura la luce: organizza i quattro colori del wordmark in una geometria stabile. Le quattro facce sono triangoli adiacenti che compongono il rombo.</p>
+                    <p>Il passaggio è un crossfade: le lettere vanno a opacità zero e il gruppo del prisma sale a uno. Non ci sono rifrazioni né reazioni al cursore.</p>
+                    <p>Al rientro il wordmark riappare. La sequenza cromatica resta la stessa: blu, rosso, giallo, verde.</p>
                 </section>
 
                 <section class="doc-section">
                     <h2><span>02</span> Storia del marchio</h2>
-                    <p class="doc-history-title">Dall'empirismo tipografico alla calibrazione ottica universale</p>
-                    <h3>Nascita e origini</h3>
-                    <p>Fondata nel 1998 da Larry Page e Sergey Brin, l'identità visiva originaria di Google fu realizzata in modo artigianale da Sergey Brin utilizzando il programma di grafica GIMP. Il primissimo logo presentava il nome del motore di ricerca scritto con il carattere Baskerville Bold, caratterizzato da colori primari saturi e da un'ombra pronunciata, a cui fu persino aggiunto un punto esclamativo in omaggio a Yahoo!. Questo look rifletteva lo spirito goliardico e accademico dei laboratori di Stanford da cui il progetto aveva preso vita.</p>
-                    <h3>Evoluzione e analisi critica</h3>
-                    <p>Nel 1999 l'azienda affidò il restyling alla designer Ruth Kedar, la quale introdusse il celebre carattere tipografico Catull (un serif elegante e classico), mantenendo la sequenza cromatica ludica ma correggendo la distribuzione dei colori (con la lettera "l" colorata di verde anziché di rosso, a simboleggiare l'eccezionalità e la rottura delle regole canoniche). Nel corso dei successivi quindici anni, il logo ha subito progressive pulizie formali con l'eliminazione delle ombre e dei rilievi tridimensionali.</p>
-                    <h3>La svolta contemporanea</h3>
-                    <p>La grande rivoluzione identitaria è avvenuta nel 2015, con il passaggio al font sans-serif geometrico proprietario denominato Product Sans. Questa mossa ha trasformato Google in un sistema visivo unificato, pensato per adattarsi perfettamente a schermi di qualsiasi dimensione (dagli smartwatch agli smartphone fino ai grandi display). L'adozione di un font geometrico e modulare rende l'identità di Google la base ideale per animazioni algoritmiche, in cui i singoli glifi e i quattro colori istituzionali possono scomporsi, ricomporsi e reagire in tempo reale agli input dell'utente.</p>
+                    <h3>Nascita</h3>
+                    <p>Nel 1998 Sergey Brin disegnò il primo logo con GIMP in Baskerville Bold, colori primari e ombra pronunciata.</p>
+                    <h3>Calibrazione</h3>
+                    <p>Nel 1999 Ruth Kedar passò a Catull, correggendo la sequenza cromatica. Nel 2015 arrivò Product Sans, geometrico e modulare.</p>
+                    <h3>Oggi</h3>
+                    <p>Il lettering è pensato per schermi di ogni dimensione: la modularità dei glifi è già una griglia in potenza.</p>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>03</span> Analisi formale</h2>
-                    <ul>
-                        <li>A riposo: wordmark geometrico sans-serif composto da sei path: <code>g1</code>, <code>o1</code>, <code>o2</code>, <code>g2</code>, <code>l1</code>, <code>e1</code>.</li>
-                        <li>In hover: prisma sfaccettato <code>g-prism</code> formato da quattro piani triangolari incastrati (<code>gp1</code>–<code>gp4</code>) che convergono al centro.</li>
-                        <li>Ogni piano è riempito con un colore istituzionale: blu <code>#4285F4</code>, rosso <code>#EA4335</code>, giallo <code>#FBBC05</code>, verde <code>#34A853</code>.</li>
-                        <li>La geometria minimale (rombo/prisma) evita cerchi e il glifo "G", proponendo un segno inedito ma cromaticamente riconoscibile.</li>
-                    </ul>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>04</span> Sistema generativo</h2>
-                    <p>In hover il wordmark si dissolve mentre emerge il gruppo <code>g-prism</code>. Il prisma è statico e composto da quattro triangoli adiacenti, senza sovrapposizioni: ogni faccia colorata contribuisce a formare il segno finale, come nei simboli dell'ecosistema Google.</p>
-                    <pre class="formula">a = lerp(a, hover ? 1 : 0, 0.08)
-lettere: opacity = 1 - a
-prisma: opacity = a</pre>
-                    <p>La geometria resta fissa: blu, rosso, giallo e verde si incastrano in un unico rombo sfaccettato, riconoscibile e pulito.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>05</span> Interazione</h2>
-                    <p>A riposo è visibile il wordmark istituzionale. Entrando con il puntatore il lettering svanisce e compare il prisma; all'uscita il prisma scompare e il wordmark ritorna.</p>
-                    <p>Il gesto è binario e la forma generata è stabile: l'identità alterna stato di quiete e simbolo cromatico senza movimento interno.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>06</span> Parametri</h2>
-                    <table class="param-table">
-                        <thead>
-                            <tr><th>Parametro</th><th>Valore</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Input</td><td><code>pointerenter</code>, <code>pointerleave</code></td></tr>
-                            <tr><td>Stato a riposo</td><td>wordmark <code>g1–e1</code></td></tr>
-                            <tr><td>Stato in hover</td><td>prisma statico <code>g-prism</code></td></tr>
-                            <tr><td>Facce</td><td><code>gp1</code> blu, <code>gp2</code> rosso, <code>gp3</code> giallo, <code>gp4</code> verde</td></tr>
-                            <tr><td>Composizione</td><td>4 triangoli adiacenti, nessuna sovrapposizione</td></tr>
-                            <tr><td>Attivazione</td><td><code>lerp</code> <code>0.08</code></td></tr>
-                            <tr><td>Palette</td><td><code>#4285F4</code>, <code>#EA4335</code>, <code>#FBBC05</code>, <code>#34A853</code></td></tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>07</span> Prove visive</h2>
-                    <p>Le prove visive verificano la leggibilità del wordmark e del prisma alle diverse scale. Il pulsante <a href="#anteprima-full">Ingrandisci</a> porta l'anteprima a tutta pagina mantenendo attiva la transizione.</p>
-                    <div class="proof-block">
-                        <h3>Test di scala · dispositivi</h3>
-                        <div class="device-grid">
-                            <figure class="device device--phone">
-                                <div class="device-screen"><svg viewBox="0 0 300 100" role="img" aria-label="Google su smartphone"><use href="#google-group"></use></svg></div>
-                                <figcaption>Smartphone · 390 × 844</figcaption>
-                            </figure>
-                            <figure class="device device--watch">
-                                <div class="device-screen"><svg viewBox="0 0 300 100" role="img" aria-label="Google su smartwatch"><use href="#google-group"></use></svg><span class="watch-time">10:09</span></div>
-                                <figcaption>Smartwatch · 198 × 198</figcaption>
-                            </figure>
-                            <figure class="device device--display">
-                                <div class="device-screen"><svg viewBox="0 0 300 100" role="img" aria-label="Google su display"><use href="#google-group"></use></svg></div>
-                                <figcaption>Display · 1920 × 1080</figcaption>
-                            </figure>
-                        </div>
-                        <p class="proof-note">Le miniature richiamano il gruppo originale con <code>&lt;use&gt;</code>: poiché l'animazione agisce sui path interni, riflettono in tempo reale il crossfade tra wordmark e prisma.</p>
-                    </div>
-                    <div class="proof-block">
-                        <h3>Schema della trasformazione</h3>
-                        <div class="schema-flow">
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="0 0 300 100" role="img" aria-label="Google wordmark"><use href="#google-group"></use></svg></div>
-                                <span class="schema-step-label">a = 0 · wordmark</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure schema-figure--google" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-                                <span class="schema-step-label">a → 1 · prisma</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="0 0 300 100" role="img" aria-label="Google ricomposto"><use href="#google-group"></use></svg></div>
-                                <span class="schema-step-label">a → 0 · ritorno</span>
-                            </div>
-                        </div>
-                        <p class="proof-note">Schema illustrativo in loop: il lettering svanisce mentre le quattro facce colorate compongono il prisma; all'uscita il wordmark ritorna. La formula completa è nella sezione 04.</p>
+                    <h2><span>03</span> Sistema e declinazioni</h2>
+                    <p>Ogni voce segue la stessa sequenza: costruzione, area di rispetto, taglia minima, valori cromatici e stati. La forma non viene mai ridisegnata; cambia soltanto il modo in cui viene letta.</p>
+                    <div class="spec-grid">
+            <figure class="spec-card"><div class="spec-figure spec-figure--grid"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google con griglia"><use href="#google-group"></use></svg></div><figcaption><strong>Modulo</strong><span>Rombo diviso in quattro facce triangolari.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--space"><div class="spec-frame"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google con area di rispetto"><use href="#google-group"></use></svg></div></div><figcaption><strong>Area di rispetto</strong><span>Mezza faccia libera su ogni lato.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--sizes"><span class="spec-size" style="width:28px"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google a 28 pixel"><use href="#google-group"></use></svg></span><span class="spec-size" style="width:40px"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google a 40 pixel"><use href="#google-group"></use></svg></span><span class="spec-size" style="width:64px"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google a 64 pixel"><use href="#google-group"></use></svg></span></div><figcaption><strong>Taglia minima</strong><span>28 · 40 · 64 px</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--values"><span class="spec-value spec-value--ink"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google pieno"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--reverse"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google inverso"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--flat"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google piatto"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--gray"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google grigio"><use href="#google-group"></use></svg></span></div><figcaption><strong>Valori</strong><span>Colore · inverso · monocromo · grigio</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--states"><span class="spec-state spec-state--riposo"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in riposo"><use href="#google-group"></use></svg></span><span class="spec-state spec-state--attivazione"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in attivazione"><use href="#google-group"></use></svg></span><span class="spec-state spec-state--rientro"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in rientro"><use href="#google-group"></use></svg></span></div><figcaption><strong>Stati</strong><span>Parola · prisma · parola.</span></figcaption></figure>
                     </div>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>08</span> Riferimenti nel codice</h2>
-                    <p>ID SVG: <code>google-logo</code>, <code>google-group</code>, lettere <code>g1</code>–<code>e1</code>, gruppo <code>g-prism</code> con facce <code>gp1</code>–<code>gp4</code>. Funzione: <code>animateGoogle()</code> in <code>sketch.js</code>; il prisma viene mostrato/nascosto con crossfade statico.</p>
+                    <h2><span>04</span> Applicazioni</h2>
+                    <p>Le applicazioni seguono il metodo dei manuali tecnici: carta, insegna, veicolo, editoria, schermo e confezione. Ogni scena utilizza lo stesso segno sorgente.</p>
+                    <div class="application-grid">
+            <figure class="scene scene--letterhead"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Pagina risultati"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Pagina risultati</strong><span>Il prisma come testata dei risultati.</span></figcaption></figure>
+            <figure class="scene scene--sign"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Icona app"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Icona app</strong><span>Una sola faccia cromatica per il quadrato.</span></figcaption></figure>
+            <figure class="scene scene--vehicle"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Insegna"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Insegna</strong><span>Moduli colorati su pannello modulare.</span></figcaption></figure>
+            <figure class="scene scene--cover"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Presentazione"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Presentazione</strong><span>La griglia guida l'impaginazione.</span></figcaption></figure>
+            <figure class="scene scene--screen"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Poster"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Poster</strong><span>Rombo grande a tutta superficie.</span></figcaption></figure>
+            <figure class="scene scene--plate"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Manuale"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Manuale</strong><span>Quattro facce come scala cromatica.</span></figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>05</span> Regola generativa</h2>
+                    <p>Ogni glifo riceve opacità decrescente con l'attivazione; il gruppo del prisma riceve l'opacità complementare. Le transform delle lettere restano nulle.</p>
+                    <p>Le facce non si muovono: sono quattro triangoli che condividono il centro del rombo, quindi non generano sovrapposizioni né giunture visibili.</p>
+                    <p>L'attivazione è interpolata con lo stesso passo usato dalle altre card, così la comparsa del prisma non appare istantanea.</p>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>06</span> Usi non ammessi</h2>
+                    <p>Le modifiche arbitrarie qui sotto sono escluse perché rompono la relazione tra misura e significato. La deformazione ammessa è sempre governata da una regola.</p>
+                    <div class="misuse-grid">
+            <figure class="misuse"><div class="misuse-art misuse--stretch"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Stiramento"><use href="#google-group"></use></svg></div><figcaption>Stiramento</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--rotate"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Rotazione"><use href="#google-group"></use></svg></div><figcaption>Rotazione</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--boxed"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Contorno obbligato"><use href="#google-group"></use></svg></div><figcaption>Contorno obbligato</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--pattern"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Sovrapposizione a trama"><use href="#google-group"></use></svg></div><figcaption>Sovrapposizione a trama</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--mirror"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Specularità"><use href="#google-group"></use></svg></div><figcaption>Specularità</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--skew"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Tagli obliqui"><use href="#google-group"></use></svg></div><figcaption>Tagli obliqui</figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>07</span> Verifica</h2>
+                    <p>L'anteprima <a href="#anteprima-full">a tutta pagina</a> mantiene attiva la trasformazione e permette di controllare la tenuta del segno in movimento. Le applicazioni qui sopra sono la prova di scala: ogni riproduzione usa lo stesso originale.</p>
+                    <p>La sequenza degli stati va letta come una didascalia tecnica: riposo, attivazione, rientro. Nessuno stato aggiunge elementi estranei al sistema.</p>
                 </section>
 
             </article>

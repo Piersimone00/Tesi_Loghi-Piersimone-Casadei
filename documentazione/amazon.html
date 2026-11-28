@@ -27,13 +27,13 @@
         </nav>
 
         <header class="doc-header">
-            <p class="doc-kicker">Documentazione / 05</p>
+            <p class="doc-kicker">Manuale d'identità / 05</p>
             <h1>Amazon</h1>
-            <p class="doc-deck">Il sorriso come connessione: a ogni hover il tratto arancione si alterna tra sorriso e freccia, mentre le lettere si aprono e si ricompongono.</p>
+            <p class="doc-deck">Ogni passaggio del puntatore commuta il connettore arancione: da sorriso a freccia e di nuovo indietro, mentre le lettere si disallineano leggermente.</p>
             <ul class="doc-meta">
-                <li><strong>Tesi magistrale</strong> · Graphic design</li>
-                <li><strong>Sistema</strong> · SVG + p5.js</li>
-                <li><strong>Comportamento</strong> · Reattivo · freccia / sorriso</li>
+                <li><strong>Regola</strong> · Sorriso e freccia a ogni ingresso</li>
+                <li><strong>Origine</strong> · La curva a → z</li>
+                <li><strong>Stato</strong> · La commutazione</li>
             </ul>
         </header>
 
@@ -71,128 +71,80 @@
                         style="fill:#ff9900" />
                 </g>
             </svg></div>
-                    <p class="preview-caption">Anteprima live · <strong>freccia / sorriso</strong></p>
-                    <p class="preview-note">Passa il puntatore sulla card: a ogni ingresso il connettore cambia forma.</p>
-                    <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #232F3E;"></span><span style="background: #FF9900;"></span></div>
+                    <p class="preview-caption">Anteprima live · <strong>Sorriso e freccia a ogni ingresso</strong></p>
+                    <p class="preview-note">Passa il puntatore sul segno per attivare la trasformazione.</p>
+                    <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #B26B00;"></span></div>
                 </div>
             </aside>
 
             <article class="doc-content">
 
                 <section class="doc-section">
-                    <h2><span>01</span> Concept</h2>
-                    <p>Amazon costruisce la propria identità su un doppio movimento: il wordmark racconta il servizio, mentre la freccia arancione disegna un sorriso che collega la A alla Z. È un marchio che promette completezza e accompagnamento.</p>
-                    <p>In questo progetto il doppio statuto del segno diventa il motore dell'animazione: a ogni passaggio del puntatore il connettore si alterna tra sorriso e freccia. La curva si raddrizza progressivamente, mentre le lettere si separano lungo la linea di base. L'identità futura non è più un'immagine da leggere, ma una frase che si apre, si trasforma e si ricompone sotto lo sguardo dell'utente.</p>
+                    <h2><span>01</span> Il principio</h2>
+                    <p>Il connettore porta due significati: la curva del sorriso e la direzione dalla a alla z. Il sistema li alterna a ogni ingresso del puntatore, senza sostituire il wordmark.</p>
+                    <p>Il path arancione viene convertito in coordinate assolute: la fascia superiore si raddrizza, la punta si appiattisce e l'altra curva si comprime. Le sei lettere si spostano con piccole oscillazioni.</p>
+                    <p>Lo stato non dipende dal tempo ma dal conteggio degli ingressi: è una nota a margine che si aggiorna, come una didascalia tecnica.</p>
                 </section>
 
                 <section class="doc-section">
                     <h2><span>02</span> Storia del marchio</h2>
-                    <p class="doc-history-title">Dalla libreria globale al sistema universale di connessione</p>
-                    <h3>Nascita e origini</h3>
-                    <p>Fondata da Jeff Bezos nel 1994 originariamente con il nome di Cadabra (poi mutato in Amazon per evocare la vastità e la potenza del fiume sudamericano), l'azienda nasceva come libreria digitale. Il primissimo logo, risalente al 1995, presentava una grande lettera "A" maiuscola con all'interno una trama grafica che ricordava il flusso del fiume e un'estetica tipica del web degli esordi, caratterizzata da texture digitali e da un impatto visivo ancora fortemente legato alla tipografia editoriale tradizionale.</p>
-                    <h3>Evoluzione e analisi critica</h3>
-                    <p>Nel corso dei primi anni di attività, il logo ha subito rapidi tentativi di modernizzazione per accompagnare la transizione dell'azienda da semplice libreria a e-commerce globale generalista ("The Earth's Biggest Bookstore"). La svolta fondamentale si ebbe nel 2000 con l'intervento dell'agenzia Turner Duckworth, che ridisegnò completamente l'identità visiva introducendo il celebre marchio denominativo in caratteri minuscoli sans-serif, sormontato da una linea curva arancione che collega la lettera "a" alla lettera "z".</p>
-                    <h3>La svolta contemporanea</h3>
-                    <p>Questa freccia ricurva, formalmente simile a un sorriso stilizzato, racchiude una duplice valenza strategica e semiotica: da un lato comunica la soddisfazione e la felicità del cliente, dall'altro suggerisce implicitamente che su Amazon è possibile trovare qualsiasi cosa, dalla "A alla Z". Questo segno unisce la pulizia del design contemporaneo a una forte componente narrativa, rendendolo ideale per una rilettura interattiva basata su flussi dinamici.</p>
+                    <h3>Nascita</h3>
+                    <p>Fondata nel 1994 come Cadabra e poi Amazon, la libreria digitale esordì con una grande A decorata da texture digitali.</p>
+                    <h3>Svolta</h3>
+                    <p>Nel 2000 Turner Duckworth introdusse il wordmark minuscolo e il connettore arancione che collega la a alla z.</p>
+                    <h3>Oggi</h3>
+                    <p>Il segno unisce due messaggi: la soddisfazione del cliente e la completezza dell'offerta. È una curva che indica una direzione.</p>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>03</span> Analisi formale</h2>
-                    <ul>
-                        <li>Wordmark in blu scuro <code>#232F3E</code> con freccia arancione <code>#FF9900</code>.</li>
-                        <li>Il viewBox è <code>0 0 620 200</code>; il gruppo interno è traslato di <code>10,10</code>.</li>
-                        <li>La freccia è l'unico elemento cromatico caldo e diventa il vettore affettivo del marchio.</li>
-                        <li>Il connettore arancione possiede due letture sovrapposte: la curva del sorriso e la direzione della freccia che va dalla A alla Z.</li>
-                        <li>La forma è orizzontale e compatta: la separazione tra lettere e connettore aggiunge una dimensione temporale senza alterare la leggibilità del wordmark.</li>
-                    </ul>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>04</span> Sistema generativo</h2>
-                    <p>Il wordmark è già composto da path separati: le sei lettere e i due tratti arancioni del connettore. L'animazione non duplica nulla e agisce direttamente sui path. Le lettere si allontanano dal centro con uno sfasamento verticale, mentre il connettore si trasforma.</p>
-                    <pre class="formula">a = lerp(a, hover ? 1 : 0, 0.08)
-morph = lerp(morph, arrow ? 1 : 0, 0.08)
-dx = (i - 2.5) * 8 * a
-dy = sin(frameCount * 0.06 + i * 0.8) * 6 * a
-y' = lerp(y, targetY, morph)
-yHead' = baseline + (y - baseline) * (1 - 0.42 * morph)</pre>
-                    <p>I due path arancioni vengono convertiti in coordinate assolute. La fascia del sorriso viene raddrizzata assegnando ai due bordi due rette parallele alla linea di base, con uno spessore di circa <code>23</code> unità SVG, mentre le estremità restano sulla linea mediana; la punta viene compressa verso la stessa linea. La separazione massima delle lettere è di <code>±20</code> unità. Il connettore oscilla di <code>±24</code> unità in orizzontale e di circa <code>12</code> in verticale mentre l'utente è sulla card.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>05</span> Interazione</h2>
-                    <p>Ogni ingresso del puntatore nella card inverte lo stato del connettore: il primo hover mostra la freccia, il secondo il sorriso, e così via. La transizione è affidata a un <code>lerp</code>, quindi il passaggio non è uno scatto ma una progressiva rettificazione della curva. Le lettere si aprono a ventaglio durante l'hover e rientrano all'uscita; il connettore conserva invece lo stato scelto fino al passaggio successivo.</p>
-                    <p>L'identità si comporta come una frase che si apre e si trasforma: il marchio non è più un blocco unico, ma una relazione tra parola, gesto affettivo e direzione.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>06</span> Parametri</h2>
-                    <table class="param-table">
-                        <thead>
-                            <tr><th>Parametro</th><th>Valore</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Input</td><td><code>pointerenter</code>, <code>pointerleave</code></td></tr>
-                            <tr><td>Parti</td><td><code>6</code> lettere + <code>2</code> tratti arancioni</td></tr>
-                            <tr><td>Alternanza</td><td><code>1</code> cambio per <code>pointerenter</code></td></tr>
-                            <tr><td>Stato iniziale</td><td>sorriso (<code>morph 0</code>)</td></tr>
-                            <tr><td>Morph</td><td><code>lerp</code> <code>0.08</code></td></tr>
-                            <tr><td>Spessore fascia</td><td>≈ <code>23</code> unità SVG</td></tr>
-                            <tr><td>Compressione punta</td><td><code>0.42</code> (scala <code>0.58</code>)</td></tr>
-                            <tr><td>Ampiezza lettere</td><td><code>±20</code> unità SVG in orizzontale</td></tr>
-                            <tr><td>Oscillazione connettore</td><td><code>±24</code> in orizzontale, <code>12</code> in verticale</td></tr>
-                            <tr><td>Frequenza</td><td><code>0.04 – 0.06</code> rad/frame</td></tr>
-                            <tr><td>Colori</td><td><code>#232F3E</code>, <code>#FF9900</code></td></tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>07</span> Prove visive</h2>
-                    <p>Le prove visive verificano la leggibilità del wordmark e del connettore alle diverse scale. Il pulsante <a href="#anteprima-full">Ingrandisci</a> porta l'anteprima a tutta pagina mantenendo attiva l'animazione.</p>
-                    <div class="proof-block">
-                        <h3>Test di scala · dispositivi</h3>
-                        <div class="device-grid">
-                            <figure class="device device--phone">
-                                <div class="device-screen"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon su smartphone"><use href="#amazon-group"></use></svg></div>
-                                <figcaption>Smartphone · 390 × 844</figcaption>
-                            </figure>
-                            <figure class="device device--watch">
-                                <div class="device-screen"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon su smartwatch"><use href="#amazon-group"></use></svg><span class="watch-time">10:09</span></div>
-                                <figcaption>Smartwatch · 198 × 198</figcaption>
-                            </figure>
-                            <figure class="device device--display">
-                                <div class="device-screen"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon su display"><use href="#amazon-group"></use></svg></div>
-                                <figcaption>Display · 1920 × 1080</figcaption>
-                            </figure>
-                        </div>
-                        <p class="proof-note">Le miniature richiamano il gruppo originale con <code>&lt;use&gt;</code>: poiché l'animazione agisce sui path interni, riflettono in tempo reale la separazione delle lettere e il morph del connettore.</p>
-                    </div>
-                    <div class="proof-block">
-                        <h3>Schema della trasformazione</h3>
-                        <div class="schema-flow">
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon a riposo"><use href="#amazon-group"></use></svg></div>
-                                <span class="schema-step-label">a = 0 · sorriso</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure schema-figure--amazon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-                                <span class="schema-step-label">a → 1 · freccia</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="0 0 620 200" role="img" aria-label="Amazon ricomposto"><use href="#amazon-group"></use></svg></div>
-                                <span class="schema-step-label">a → 0 · ricomposizione</span>
-                            </div>
-                        </div>
-                        <p class="proof-note">Schema illustrativo in loop: le lettere si aprono lungo la linea di base mentre il connettore si raddrizza in freccia. La formula completa è nella sezione 04.</p>
+                    <h2><span>03</span> Sistema e declinazioni</h2>
+                    <p>Ogni voce segue la stessa sequenza: costruzione, area di rispetto, taglia minima, valori cromatici e stati. La forma non viene mai ridisegnata; cambia soltanto il modo in cui viene letta.</p>
+                    <div class="spec-grid">
+            <figure class="spec-card"><div class="spec-figure spec-figure--grid"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon con griglia"><use href="#amazon-group"></use></svg></div><figcaption><strong>Modulo</strong><span>La linea di base è l'asse della tratta.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--space"><div class="spec-frame"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon con area di rispetto"><use href="#amazon-group"></use></svg></div></div><figcaption><strong>Area di rispetto</strong><span>Larghezza di una lettera sopra e sotto.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--sizes"><span class="spec-size" style="width:32px"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon a 32 pixel"><use href="#amazon-group"></use></svg></span><span class="spec-size" style="width:48px"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon a 48 pixel"><use href="#amazon-group"></use></svg></span><span class="spec-size" style="width:72px"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon a 72 pixel"><use href="#amazon-group"></use></svg></span></div><figcaption><strong>Taglia minima</strong><span>32 · 48 · 72 px</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--values"><span class="spec-value spec-value--ink"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon pieno"><use href="#amazon-group"></use></svg></span><span class="spec-value spec-value--reverse"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon inverso"><use href="#amazon-group"></use></svg></span><span class="spec-value spec-value--flat"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon piatto"><use href="#amazon-group"></use></svg></span><span class="spec-value spec-value--gray"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon grigio"><use href="#amazon-group"></use></svg></span></div><figcaption><strong>Valori</strong><span>Blu notte · arancio · piatto · grigio</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--states"><span class="spec-state spec-state--riposo"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in riposo"><use href="#amazon-group"></use></svg></span><span class="spec-state spec-state--attivazione"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in attivazione"><use href="#amazon-group"></use></svg></span><span class="spec-state spec-state--rientro"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in rientro"><use href="#amazon-group"></use></svg></span></div><figcaption><strong>Stati</strong><span>Sorriso · freccia · sorriso.</span></figcaption></figure>
                     </div>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>08</span> Riferimenti nel codice</h2>
-                    <p>ID SVG: <code>amazon-logo</code>, <code>amazon-group</code>. Funzione: <code>animateAmazon()</code> in <code>sketch.js</code>. I path vengono raccolti in <code>amazonLetters</code> e <code>amazonSmile</code> durante <code>setupAmazon()</code>; i due tratti arancioni vengono convertiti in coordinate assolute da <code>parseAmazonConnector()</code> e aggiornati da <code>updateAmazonConnector()</code> tramite <code>amazonMorph</code>. Il valore <code>amazonArrowTarget</code> viene invertito a ogni <code>pointerenter</code> sulla card.</p>
+                    <h2><span>04</span> Applicazioni</h2>
+                    <p>Le applicazioni seguono il metodo dei manuali tecnici: carta, insegna, veicolo, editoria, schermo e confezione. Ogni scena utilizza lo stesso segno sorgente.</p>
+                    <div class="application-grid">
+            <figure class="scene scene--letterhead"><div class="scene-art"><span class="scene-title">Amazon</span><div class="scene-mark"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon applicato: Etichetta pacco"><use href="#amazon-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Etichetta pacco</strong><span>Connettore allineato al codice di spedizione.</span></figcaption></figure>
+            <figure class="scene scene--vehicle"><div class="scene-art"><span class="scene-title">Amazon</span><div class="scene-mark"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon applicato: Furgone"><use href="#amazon-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Furgone</strong><span>Wordmark sul fianco, curva in alto.</span></figcaption></figure>
+            <figure class="scene scene--sign"><div class="scene-art"><span class="scene-title">Amazon</span><div class="scene-mark"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon applicato: Schermo app"><use href="#amazon-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Schermo app</strong><span>Segno ridotto alla sola curva nella barra.</span></figcaption></figure>
+            <figure class="scene scene--cover"><div class="scene-art"><span class="scene-title">Amazon</span><div class="scene-mark"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon applicato: Busta"><use href="#amazon-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Busta</strong><span>Tratta arancione come chiusura grafica.</span></figcaption></figure>
+            <figure class="scene scene--screen"><div class="scene-art"><span class="scene-title">Amazon</span><div class="scene-mark"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon applicato: Confezione"><use href="#amazon-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Confezione</strong><span>Freccia stampata sul nastro adesivo.</span></figcaption></figure>
+            <figure class="scene scene--plate"><div class="scene-art"><span class="scene-title">Amazon</span><div class="scene-mark"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon applicato: Insegna"><use href="#amazon-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Insegna</strong><span>Le due letture affiancate su pannello.</span></figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>05</span> Regola generativa</h2>
+                    <p>Un parser estrae il punto iniziale e i segmenti Bézier del connettore; una funzione di aggiornamento riscrive le ordinate in coordinate assolute a ogni frame.</p>
+                    <p>La morfologia tende a un target che si inverte a ogni ingresso. La fascia usa ordinate rettilinee; la punta usa una scala verticale ridotta del quarantadue per cento.</p>
+                    <p>Le lettere applicano uno spostamento orizzontale crescente da sinistra a destra e una lieve oscillazione verticale sincronizzata.</p>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>06</span> Usi non ammessi</h2>
+                    <p>Le modifiche arbitrarie qui sotto sono escluse perché rompono la relazione tra misura e significato. La deformazione ammessa è sempre governata da una regola.</p>
+                    <div class="misuse-grid">
+            <figure class="misuse"><div class="misuse-art misuse--stretch"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in uso non corretto: Stiramento"><use href="#amazon-group"></use></svg></div><figcaption>Stiramento</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--rotate"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in uso non corretto: Rotazione"><use href="#amazon-group"></use></svg></div><figcaption>Rotazione</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--boxed"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in uso non corretto: Contorno obbligato"><use href="#amazon-group"></use></svg></div><figcaption>Contorno obbligato</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--pattern"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in uso non corretto: Sovrapposizione a trama"><use href="#amazon-group"></use></svg></div><figcaption>Sovrapposizione a trama</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--mirror"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in uso non corretto: Specularità"><use href="#amazon-group"></use></svg></div><figcaption>Specularità</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--skew"><svg class="" viewBox="0 0 620 200" role="img" aria-label="Amazon in uso non corretto: Tagli obliqui"><use href="#amazon-group"></use></svg></div><figcaption>Tagli obliqui</figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>07</span> Verifica</h2>
+                    <p>L'anteprima <a href="#anteprima-full">a tutta pagina</a> mantiene attiva la trasformazione e permette di controllare la tenuta del segno in movimento. Le applicazioni qui sopra sono la prova di scala: ogni riproduzione usa lo stesso originale.</p>
+                    <p>La sequenza degli stati va letta come una didascalia tecnica: riposo, attivazione, rientro. Nessuno stato aggiunge elementi estranei al sistema.</p>
                 </section>
 
             </article>

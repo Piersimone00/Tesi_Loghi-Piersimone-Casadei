@@ -27,13 +27,13 @@
         </nav>
 
         <header class="doc-header">
-            <p class="doc-kicker">Documentazione / 03</p>
+            <p class="doc-kicker">Manuale d'identità / 03</p>
             <h1>McDonald's</h1>
-            <p class="doc-deck">La M resta invariata a riposo e, in hover, lascia emergere la confezione delle patatine: il marchio si trasforma in un oggetto iconico del brand.</p>
+            <p class="doc-deck">A riposo la M è intera; in hover si divide nei due archi che nel 1952 attraversavano il tetto del ristorante. Stesso giallo per entrambi, ma l'arco destro è più piccolo e arretrato: la profondità nasce dalla scala, non dal colore.</p>
             <ul class="doc-meta">
-                <li><strong>Tesi magistrale</strong> · Graphic design</li>
-                <li><strong>Sistema</strong> · SVG + p5.js</li>
-                <li><strong>Comportamento</strong> · Reattivo orizzontale</li>
+                <li><strong>Regola</strong> · Dalla M agli archi in prospettiva</li>
+                <li><strong>Origine</strong> · I Golden Arches del 1952</li>
+                <li><strong>Stato</strong> · Due archi, il destro in scala 0,88</li>
             </ul>
         </header>
 
@@ -46,131 +46,100 @@
                     <div class="preview-stage"><svg id="mcd-logo" overflow="visible" width="150" height="150" viewBox="-50 -50 400 300">
                 <path id="mcd-path" fill="#FFC72C"
                     d="M195.8 17.933c23.3 0 42.2 98.3 42.2 219.7h34c0-130.7-34.3-236.5-76.3-236.5-24 0-45.2 31.7-59.2 81.5-14-49.8-35.2-81.5-59-81.5-42 0-76.2 105.7-76.2 236.4h34c0-121.4 18.7-219.6 42-219.6s42.2 90.8 42.2 202.8h33.8c0-112 19-202.8 42.3-202.8" />
-                <g id="mcd-fries" opacity="0" style="pointer-events:none; transform-origin:150px 200px;">
-                    <rect x="78" y="28" width="16" height="110" rx="5" fill="#FFC72C" transform="rotate(-14 86 138)" />
-                    <rect x="102" y="8" width="16" height="125" rx="5" fill="#FFDA44" transform="rotate(-7 110 133)" />
-                    <rect x="128" y="0" width="17" height="132" rx="5" fill="#FFC72C" />
-                    <rect x="154" y="10" width="16" height="122" rx="5" fill="#FFDA44" transform="rotate(6 162 132)" />
-                    <rect x="178" y="2" width="17" height="130" rx="5" fill="#FFC72C" transform="rotate(10 186 132)" />
-                    <rect x="204" y="30" width="16" height="108" rx="5" fill="#FFDA44" transform="rotate(15 212 138)" />
-                    <path d="M58 108 L242 108 L228 132 L72 132 Z" fill="#C8102E" />
-                    <path d="M72 132 L228 132 L204 248 L96 248 Z" fill="#DA291C" />
-                    <path fill="#FFC72C" transform="translate(150,198) scale(0.15) translate(-136,-119)" d="M195.8 17.933c23.3 0 42.2 98.3 42.2 219.7h34c0-130.7-34.3-236.5-76.3-236.5-24 0-45.2 31.7-59.2 81.5-14-49.8-35.2-81.5-59-81.5-42 0-76.2 105.7-76.2 236.4h34c0-121.4 18.7-219.6 42-219.6s42.2 90.8 42.2 202.8h33.8c0-112 19-202.8 42.3-202.8" />
+                <defs>
+                    <filter id="mcd-neon" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="3"></feGaussianBlur>
+                    </filter>
+                </defs>
+                <g id="mcd-arches" opacity="0">
+                    <g class="mcd-arch" data-cx="200" data-base="238.5" transform="translate(200 238.5) scale(0.06 0.72) translate(-200 -238.5)">
+                        <g transform="translate(10 -34) translate(200 238.5) scale(0.88) translate(-200 -238.5)">
+                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" transform="translate(8 -6)" fill="none" stroke="#C99A1E" stroke-width="10" stroke-linecap="butt" opacity="0.85"></path>
+                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" fill="none" stroke="#FFC72C" stroke-width="18" stroke-linecap="butt" opacity="0.25" filter="url(#mcd-neon)"></path>
+                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" fill="none" stroke="#FFD85C" stroke-width="10" stroke-linecap="butt"></path>
+                        </g>
+                    </g>
+                    <g class="mcd-arch" data-cx="77" data-base="238.5" transform="translate(77 238.5) scale(0.06 0.72) translate(-77 -238.5)">
+                        <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" transform="translate(8 -6)" fill="none" stroke="#C99A1E" stroke-width="10" stroke-linecap="butt" opacity="0.85"></path>
+                        <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" fill="none" stroke="#FFC72C" stroke-width="18" stroke-linecap="butt" opacity="0.25" filter="url(#mcd-neon)"></path>
+                        <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" fill="none" stroke="#FFD85C" stroke-width="10" stroke-linecap="butt"></path>
+                    </g>
                 </g>
             </svg></div>
-                    <p class="preview-caption">Anteprima live · <strong>confezione patatine</strong></p>
-                    <p class="preview-note">Passa il puntatore sulla card per trasformare la M nella confezione delle patatine.</p>
-                    <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #FFC72C;"></span></div>
+                    <p class="preview-caption">Anteprima live · <strong>Dalla M agli archi in prospettiva</strong></p>
+                    <p class="preview-note">Passa il puntatore sul segno per attivare la trasformazione.</p>
+                    <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #A86A00;"></span></div>
                 </div>
             </aside>
 
             <article class="doc-content">
 
                 <section class="doc-section">
-                    <h2><span>01</span> Concept</h2>
-                    <p>Gli archi di McDonald's sono uno dei segni più riconoscibili del paesaggio globale: una forma che sta tra il logo, l'insegna e l'architettura. In questo progetto il segno grafico si collega direttamente a un oggetto emblematico dell'esperienza del brand.</p>
-                    <p>A riposo il marchio resta la M originale, invariata. All'hover la M si dissolve e lascia emergere la confezione delle patatine: il logo non viene solo animato, ma rivela un simbolo iconico riconducibile a McDonald's.</p>
+                    <h2><span>01</span> Il principio</h2>
+                    <p>I Golden Arches non nascono come disegno ma come architettura: due archi gialli alti quasi otto metri, illuminati al neon, attraversavano il tetto del ristorante di San Bernardino. Il sistema riporta la M piatta a quella condizione originaria.</p>
+                    <p>In hover la sagoma si separa nei due gobbi che la compongono. L'arco sinistro conserva l'altezza della M; il destro è ridotto al 88% e spostato indietro e in alto. I due archi usano esattamente gli stessi colori.</p>
+                    <p>Ogni arco ha due copie: una frontale e una arretrata di otto unità a destra e sei verso l'alto. Non compare edificio; il bagliore è leggero, costante e senza reazioni al puntatore.</p>
                 </section>
 
                 <section class="doc-section">
                     <h2><span>02</span> Storia del marchio</h2>
-                    <p class="doc-history-title">Dalla materia architettonica al segno iconico universale</p>
-                    <h3>Nascita e origini</h3>
-                    <p>L'identità visiva di McDonald's affonda le radici nella sua architettura commerciale originaria. Nel 1952, i fratelli Richard e Maurice McDonald commissionarono all'architetto Stanley Meston la progettazione del loro nuovo ristorante a San Bernardino (California), caratterizzato da due grandi archi parabolici in lamiera gialla alti quasi otto metri che fiancheggiavano l'edificio, progettati per essere visibili a grande distanza dagli automobilisti lungo la strada. Quando Ray Kroc acquistò l'azienda nel 1961, intuì la dirompente forza visiva di quelle strutture architettoniche e le fuse in un unico segno grafico bidimensionale.</p>
-                    <h3>Evoluzione e analisi critica</h3>
-                    <p>Il primo logo unificato presentava una linea diagonale che attraversava i due archi, simulando il tetto spiovente del ristorante. Nel corso degli anni Sessanta e Settanta, sotto la direzione artistica e strategica guidata anche dall'agenzia Lippincott &amp; Margulies, il marchio subì una progressiva astrazione: la linea di mezzeria fu rimossa e i due archi (la celebre "Golden Arches" o "M" dorata) vennero svincolati dall'architettura per diventare un logo autonomo, flessibile e di forte impatto visivo.</p>
-                    <h3>La svolta contemporanea</h3>
-                    <p>Negli anni Novanta e Duemila, il marchio ha sperimentato sfumature, tridimensionalità e sfondi rossi intensi. Tuttavia, la recente transizione verso il cosiddetto design "Flat" e le linee guida coordinate dallo studio Box Clever hanno riportato il marchio alla sua essenza bidimensionale, inserendolo all'interno di un sistema visivo pulito, umano e orientato alla sostenibilità e al comfort visivo.</p>
+                    <h3>Nascita</h3>
+                    <p>Nel 1952 l'architetto Stanley Meston disegnò due archi gialli alti quasi otto metri per il ristorante di San Bernardino. Nel 1961 Ray Kroc li fuse in un unico segno grafico.</p>
+                    <h3>Permanenza</h3>
+                    <p>Lippincott & Margulies eliminò la linea del tetto negli anni Sessanta, rendendo i Golden Arches un logo autonomo e riproducibile.</p>
+                    <h3>Oggi</h3>
+                    <p>Le sperimentazioni tridimensionali hanno lasciato spazio a un sistema piatto, che riporta il segno alla sua essenza architettonica.</p>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>03</span> Analisi formale</h2>
-                    <ul>
-                        <li>Due archi simmetrici uniti da una base comune, con riempimento giallo <code>#FFC72C</code>.</li>
-                        <li>Il viewBox è <code>-50 -50 400 300</code>; la M resta invariata a riposo come segno di partenza.</li>
-                        <li>In hover compare una confezione rossa con patatine gialle (<code>#DA291C</code>, <code>#C8102E</code>, <code>#FFC72C</code>, <code>#FFDA44</code>), costruita come grafica SVG dedicata.</li>
-                        <li>La transizione non deforma il logo: lo sostituisce progressivamente con un oggetto iconico del brand.</li>
-                    </ul>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>04</span> Sistema generativo</h2>
-                    <p>A riposo (<code>a = 0</code>) la M originale è pienamente visibile. In hover la confezione delle patatine, presente come elemento SVG dedicato, entra in scena mentre il path del logo si dissolve: la trasformazione è un crossfade con leggero movimento di scala e traslazione.</p>
-                    <pre class="formula">a = lerp(a, hover ? 1 : 0, 0.08)
-mcd-path: opacity = 1 - a, scale = 1 - 0.15 * a, translateY = 10 * a
-mcd-fries: opacity = a, scale = 0.7 + 0.3 * a, translateY = 18 * (1 - a)</pre>
-                    <p>La confezione non è ottenuta deformando gli archi: è una sagoma vera e propria (cartoncino rosso e patatine) che sostituisce il marchio per rendere il richiamo immediatamente riconoscibile.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>05</span> Interazione</h2>
-                    <p>A riposo il marchio è la M classica, invariata. Il puntatore attiva la comparsa della confezione delle patatine e l'uscita ripristina il logo: il gesto è binario, non una posizione da inseguire.</p>
-                    <p>In hover il segno grafico cede il posto a un oggetto emblematico dell'esperienza McDonald's, rendendo esplicito il legame tra identità visiva e prodotto iconico.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>06</span> Parametri</h2>
-                    <table class="param-table">
-                        <thead>
-                            <tr><th>Parametro</th><th>Valore</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Input</td><td><code>pointerenter</code>, <code>pointerleave</code></td></tr>
-                            <tr><td>Stato a riposo</td><td>M originale (<code>mcd-path</code>)</td></tr>
-                            <tr><td>Stato in hover</td><td>confezione patatine (<code>mcd-fries</code>)</td></tr>
-                            <tr><td>Transizione</td><td>crossfade + scala/traslazione</td></tr>
-                            <tr><td>Attivazione</td><td><code>lerp</code> <code>0.08</code></td></tr>
-                            <tr><td>Colori confezione</td><td><code>#DA291C</code>, <code>#C8102E</code>, <code>#FFC72C</code>, <code>#FFDA44</code></td></tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>07</span> Prove visive</h2>
-                    <p>Le prove visive verificano la leggibilità della M e della confezione alle diverse scale. Il pulsante <a href="#anteprima-full">Ingrandisci</a> porta l'anteprima a tutta pagina mantenendo attiva la transizione.</p>
-                    <div class="proof-block">
-                        <h3>Test di scala · dispositivi</h3>
-                        <div class="device-grid">
-                            <figure class="device device--phone">
-                                <div class="device-screen"><svg viewBox="-50 -50 400 300" role="img" aria-label="McDonald's su smartphone"><use href="#mcd-path"></use></svg></div>
-                                <figcaption>Smartphone · 390 × 844</figcaption>
-                            </figure>
-                            <figure class="device device--watch">
-                                <div class="device-screen"><svg viewBox="-50 -50 400 300" role="img" aria-label="McDonald's su smartwatch"><use href="#mcd-path"></use></svg><span class="watch-time">10:09</span></div>
-                                <figcaption>Smartwatch · 198 × 198</figcaption>
-                            </figure>
-                            <figure class="device device--display">
-                                <div class="device-screen"><svg viewBox="-50 -50 400 300" role="img" aria-label="McDonald's su display"><use href="#mcd-path"></use></svg></div>
-                                <figcaption>Display · 1920 × 1080</figcaption>
-                            </figure>
-                        </div>
-                        <p class="proof-note">Le miniature richiamano il path originale con <code>&lt;use&gt;</code>: poiché l'animazione agisce direttamente su quel path, seguono in tempo reale il crossfade dell'anteprima.</p>
-                    </div>
-                    <div class="proof-block">
-                        <h3>Schema della trasformazione</h3>
-                        <div class="schema-flow">
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="-50 -50 400 300" role="img" aria-label="M di McDonald's"><use href="#mcd-path"></use></svg></div>
-                                <span class="schema-step-label">a = 0 · M</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure schema-figure--mcd" aria-hidden="true"><span></span><span></span></div>
-                                <span class="schema-step-label">a → 1 · confezione</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="-50 -50 400 300" role="img" aria-label="M ricomposta"><use href="#mcd-path"></use></svg></div>
-                                <span class="schema-step-label">a → 0 · ritorno</span>
-                            </div>
-                        </div>
-                        <p class="proof-note">Schema illustrativo in loop: la M si dissolve mentre emerge la confezione rossa e gialla; all'uscita il logo ritorna. La formula completa è nella sezione 04.</p>
+                    <h2><span>03</span> Sistema e declinazioni</h2>
+                    <p>Ogni voce segue la stessa sequenza: costruzione, area di rispetto, taglia minima, valori cromatici e stati. La sorgente resta il path originale; la variante usa due curve derivate dai suoi gobbi, con gli stessi colori e una copia arretrata ciascuna.</p>
+                    <div class="spec-grid">
+            <figure class="spec-card"><div class="spec-figure spec-figure--grid"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's con griglia"><use href="#mcd-path"></use></svg></div><figcaption><strong>Modulo</strong><span>L'altezza dell'arco regola la luce del portale.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--space"><div class="spec-frame"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's con area di rispetto"><use href="#mcd-path"></use></svg></div></div><figcaption><strong>Area di rispetto</strong><span>Mezza apertura dell'arco su ogni lato.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--sizes"><span class="spec-size" style="width:16px"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's a 16 pixel"><use href="#mcd-path"></use></svg></span><span class="spec-size" style="width:24px"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's a 24 pixel"><use href="#mcd-path"></use></svg></span><span class="spec-size" style="width:40px"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's a 40 pixel"><use href="#mcd-path"></use></svg></span></div><figcaption><strong>Taglia minima</strong><span>16 · 24 · 40 px</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--values"><span class="spec-value spec-value--ink"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's pieno"><use href="#mcd-path"></use></svg></span><span class="spec-value spec-value--reverse"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's inverso"><use href="#mcd-path"></use></svg></span><span class="spec-value spec-value--flat"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's piatto"><use href="#mcd-path"></use></svg></span><span class="spec-value spec-value--gray"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's grigio"><use href="#mcd-path"></use></svg></span></div><figcaption><strong>Valori</strong><span>Giallo · rosso · piatto · grigio</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--states"><span class="spec-state spec-state--riposo"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in riposo"><use href="#mcd-path"></use></svg></span><span class="spec-state spec-state--attivazione"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in attivazione"><use href="#mcd-path"></use></svg></span><span class="spec-state spec-state--rientro"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in rientro"><use href="#mcd-path"></use></svg></span></div><figcaption><strong>Stati</strong><span>M · due archi · M.</span></figcaption></figure>
                     </div>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>08</span> Riferimenti nel codice</h2>
-                    <p>ID SVG: <code>mcd-logo</code>, <code>mcd-path</code>, <code>mcd-fries</code>. Funzione: <code>animateMcDonalds()</code> in <code>sketch.js</code>. A riposo è visibile la M; in hover <code>setupMcDonalds()</code>/<code>animateMcDonalds()</code> dissolvono il path e fanno emergere il gruppo <code>mcd-fries</code> (confezione rossa e patatine) con crossfade e trasformazione.</p>
+                    <h2><span>04</span> Applicazioni</h2>
+                    <p>Le applicazioni seguono il metodo dei manuali tecnici: carta, insegna, veicolo, editoria, schermo e confezione. Ogni scena utilizza lo stesso segno sorgente.</p>
+                    <div class="application-grid">
+            <figure class="scene scene--sign"><div class="scene-art"><span class="scene-title">McDonald's</span><div class="scene-mark"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's applicato: Portale"><use href="#mcd-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Portale</strong><span>Archi in lamella piegata, luce calpestabile.</span></figcaption></figure>
+            <figure class="scene scene--letterhead"><div class="scene-art"><span class="scene-title">McDonald's</span><div class="scene-mark"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's applicato: Insegna stradale"><use href="#mcd-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Insegna stradale</strong><span>Segno a cavallo della carreggiata.</span></figcaption></figure>
+            <figure class="scene scene--vehicle"><div class="scene-art"><span class="scene-title">McDonald's</span><div class="scene-mark"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's applicato: Menu board"><use href="#mcd-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Menu board</strong><span>Archi ripetuti come modulo di testata.</span></figcaption></figure>
+            <figure class="scene scene--cover"><div class="scene-art"><span class="scene-title">McDonald's</span><div class="scene-mark"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's applicato: Divisa"><use href="#mcd-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Divisa</strong><span>Archi ricamati sul petto, monocromi.</span></figcaption></figure>
+            <figure class="scene scene--screen"><div class="scene-art"><span class="scene-title">McDonald's</span><div class="scene-mark"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's applicato: Confezione"><use href="#mcd-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Confezione</strong><span>Il segno torna alla sua sorgente architettonica.</span></figcaption></figure>
+            <figure class="scene scene--plate"><div class="scene-art"><span class="scene-title">McDonald's</span><div class="scene-mark"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's applicato: Vetrina"><use href="#mcd-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Vetrina</strong><span>Passaggio M→archi illustrato su pannello.</span></figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>05</span> Regola generativa</h2>
+                    <p>L'attivazione è interpolata con lerp a passo 0,08. La M riduce l'opacità a zero entro 0,55 e si abbassa di otto unità; i due archi entrano entro 0,45 e raggiungono l'apertura piena a fine transizione.</p>
+                    <p>Ogni arco scala attorno alla propria base (x = 77 e x = 200, y = 238,5): la scala orizzontale va da 0,06 a 1, quella verticale da 0,72 a 1. La parabola sorgente va da y = 2 a y = 238,5, alta 236,5 unità come il path della M; l'arco destro riceve in più una scala statica di 0,88 attorno alla stessa base.</p>
+                    <p>La profondità è isometrica: l'arco destro è traslato di (10, -34), così la scala ridotta non lo abbassa e appare più in alto e più lontano, e la copia arretrata di ciascun arco di (8, -6), con tratto più scuro. Tubo frontale e copia arretrata hanno gli stessi colori nei due archi; il bagliore resta un velo a deviazione standard 3 e opacità 0,25. Le estremità sono tagliate a filo (`butt`), non arrotondate.</p>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>06</span> Usi non ammessi</h2>
+                    <p>Le modifiche arbitrarie qui sotto sono escluse perché rompono la relazione tra misura e significato. La deformazione ammessa è sempre governata da una regola.</p>
+                    <div class="misuse-grid">
+            <figure class="misuse"><div class="misuse-art misuse--stretch"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in uso non corretto: Stiramento"><use href="#mcd-path"></use></svg></div><figcaption>Stiramento</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--rotate"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in uso non corretto: Rotazione"><use href="#mcd-path"></use></svg></div><figcaption>Rotazione</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--boxed"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in uso non corretto: Contorno obbligato"><use href="#mcd-path"></use></svg></div><figcaption>Contorno obbligato</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--pattern"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in uso non corretto: Sovrapposizione a trama"><use href="#mcd-path"></use></svg></div><figcaption>Sovrapposizione a trama</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--mirror"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in uso non corretto: Specularità"><use href="#mcd-path"></use></svg></div><figcaption>Specularità</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--skew"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's in uso non corretto: Tagli obliqui"><use href="#mcd-path"></use></svg></div><figcaption>Tagli obliqui</figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>07</span> Verifica</h2>
+                    <p>L'anteprima <a href="#anteprima-full">a tutta pagina</a> mantiene attiva la trasformazione e permette di controllare la tenuta del segno in movimento. Le applicazioni qui sopra sono la prova di scala: ogni riproduzione usa lo stesso originale.</p>
+                    <p>La sequenza degli stati va letta come una didascalia tecnica: riposo, attivazione, rientro. I due archi non sono un corpo estraneo: sono i gobbi della M ricondotti alla loro forma architettonica e disposti in profondità.</p>
                 </section>
 
             </article>

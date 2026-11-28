@@ -27,13 +27,13 @@
         </nav>
 
         <header class="doc-header">
-            <p class="doc-kicker">Documentazione / 04</p>
+            <p class="doc-kicker">Manuale d'identità / 04</p>
             <h1>Nike</h1>
-            <p class="doc-deck">Lo swoosh come drappeggio scultoreo: al passaggio del puntatore le lame si aprono come le ali della Nike di Samotracia e si assestano in una posa stabile.</p>
+            <p class="doc-deck">Lo swoosh si apre come un drappeggio scultoreo: dodici lame ruotano progressivamente dalla coda alla punta e si assestano in una posa stabile.</p>
             <ul class="doc-meta">
-                <li><strong>Tesi magistrale</strong> · Graphic design</li>
-                <li><strong>Sistema</strong> · SVG + p5.js</li>
-                <li><strong>Comportamento</strong> · Autonomo</li>
+                <li><strong>Regola</strong> · Drappeggio a dodici lame</li>
+                <li><strong>Origine</strong> · La punta</li>
+                <li><strong>Stato</strong> · Il drappeggio</li>
             </ul>
         </header>
 
@@ -47,8 +47,8 @@
                 <path id="nike-path" fill="#111"
                     d="M245.8075 717.62406c-29.79588-1.1837-54.1734-9.3368-73.23459-24.4796-3.63775-2.8928-12.30611-11.5663-15.21427-15.2245-7.72958-9.7193-12.98467-19.1785-16.48977-29.6734-10.7857-32.3061-5.23469-74.6989 15.87753-121.2243 18.0765-39.8316 45.96932-79.3366 94.63252-134.0508 7.16836-8.0511 28.51526-31.5969 28.65302-31.5969.051 0-1.11225 2.0153-2.57652 4.4694-12.65304 21.1938-23.47957 46.158-29.37751 67.7703-9.47448 34.6785-8.33163 64.4387 3.34693 87.5151 8.05611 15.898 21.86731 29.6684 37.3979 37.2806 27.18874 13.3214 66.9948 14.4235 115.60699 3.2245 3.34694-.7755 169.19363-44.801 368.55048-97.8366 199.35686-53.0408 362.49439-96.4029 362.51989-96.3672.056.046-463.16259 198.2599-703.62654 301.0914-38.08158 16.2806-48.26521 20.3928-66.16827 26.6785-45.76525 16.0714-86.76008 23.7398-119.89779 22.4235z" />
             </svg></div>
-                    <p class="preview-caption">Anteprima live · <strong>drappeggio</strong></p>
-                    <p class="preview-note">Passa il puntatore sulla card: il drappeggio si apre e si assesta.</p>
+                    <p class="preview-caption">Anteprima live · <strong>Drappeggio a dodici lame</strong></p>
+                    <p class="preview-note">Passa il puntatore sul segno per attivare la trasformazione.</p>
                     <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #111111;"></span></div>
                 </div>
             </aside>
@@ -56,113 +56,71 @@
             <article class="doc-content">
 
                 <section class="doc-section">
-                    <h2><span>01</span> Concept</h2>
-                    <p>Lo Swoosh nasce come segno di movimento, ma la sua origine rimanda esplicitamente alle ali della dea greca della vittoria, Nike — l'immagine evocata anche dalla celebre Nike di Samotracia. Il marchio è una forma slanciata che suggerisce volo, spinta e conquista.</p>
-                    <p>Nel contesto futuro della tesi, questa origine torna in primo piano: al passaggio del puntatore lo swoosh si apre come un drappeggio scultoreo. Le lame non descrivono più una scia o un battito meccanico, ma le pieghe del tessuto scolpito che si dispiegano e si assestano in una posa, mantenendo il segno riconoscibile.</p>
+                    <h2><span>01</span> Il principio</h2>
+                    <p>La Nike di Samotracia offre un riferimento: il tessuto non vola, si dispiega. Il sistema taglia lo swoosh in dodici lame verticali con clip sovrapposti.</p>
+                    <p>Ogni lama ruota attorno a un perno comune vicino alla coda. L'angolo cresce con una curva di interpolazione dall'ultima lama alla prima, così l'apertura procede dalla base verso la punta.</p>
+                    <p>Non c'è battito continuo: raggiunta la posa, il movimento si ferma. Il nero pieno mantiene la lettura del segno anche con le lame separate.</p>
                 </section>
 
                 <section class="doc-section">
                     <h2><span>02</span> Storia del marchio</h2>
-                    <p class="doc-history-title">Il movimento aerodinamico e l'archetipo della velocità</p>
-                    <h3>Nascita e origini</h3>
-                    <p>Fondata nel 1964 come Blue Ribbon Sports da Phil Knight e Bill Bowerman e ribattezzata Nike nel 1971, l'azienda aveva inizialmente bisogno di un'identità visiva economica e rapida da applicare sulle scarpe da corsa per una fiera imminente. Knight ingaggiò Carolyn Davidson, una studentessa di grafica della Portland State University, pagandola la modesta cifra di 35 dollari. Davidson ideò il celebre Swoosh, una forma astratta e dinamica che evocava visivamente l'ala della statua della dea greca della vittoria (Nike), oltre a suggerire movimento, flusso d'aria e velocità propulsiva.</p>
-                    <h3>Evoluzione e analisi critica</h3>
-                    <p>Inizialmente, lo Swoosh compariva accompagnato dal nome dell'azienda scritto in un carattere tipografico minuscolo e inclinato (Futura Bold). Nel corso dei decenni, il marchio ha compiuto una delle operazioni di astrazione e sintesi più riuscite nella storia del corporate branding: negli anni Settanta e Ottanta il lettering ha subito diverse variazioni, fino a quando, negli anni Novanta, la dirigenza ha deciso di rimuovere del tutto la scritta, lasciando che lo Swoosh parlasse da solo.</p>
-                    <h3>La svolta contemporanea</h3>
-                    <p>Oggi il baffo di Nike è uno dei pochissimi loghi al mondo a godere di un tale livello di riconoscimento globale da poter fare a meno di qualsiasi accompagnamento testuale. La sua forma affusolata e dinamica si presta perfettamente alla contaminazione con il design generativo e interattivo, fungendo da archetipo visivo della tensione e dell'energia cinetica.</p>
+                    <h3>Nascita</h3>
+                    <p>Nel 1971 Carolyn Davidson disegnò lo Swoosh per Blue Ribbon Sports: un'ala astratta che evocava la dea Nike e la velocità, pagata 35 dollari.</p>
+                    <h3>Permanenza</h3>
+                    <p>Dopo il lettering Futura dei primi anni, negli anni Novanta l'azienda rimosse il nome e lasciò parlare il solo segno.</p>
+                    <h3>Oggi</h3>
+                    <p>La forma affusolata è un archetipo di tensione: non serve raccontare il movimento, lo contiene già.</p>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>03</span> Analisi formale</h2>
-                    <ul>
-                        <li>Un unico tracciato asimmetrico con riempimento nero <code>#111</code>.</li>
-                        <li>Il viewBox è <code>0 0 1200 800</code>: un formato ampio che lascia respirare la curva e ne esalta la tensione diagonale.</li>
-                        <li>La forma aperta e asimmetrica produce una direzione di lettura immediata, da sinistra verso destra.</li>
-                        <li>Il vuoto interno partecipa alla costruzione del segno: la curva non è piena, ma costruita per sottrazione e può essere suddivisa in lame.</li>
-                    </ul>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>04</span> Sistema generativo</h2>
-                    <p>Lo swoosh viene suddiviso in dodici lame verticali. Ogni lama è un clone ritagliato che, in hover, ruota attorno a un perno vicino alla base (<code>nikePivot</code>) con un progressivo sfasamento: l'apertura parte dalla base e si propaga verso la punta, simulando le pieghe di un drappeggio scultoreo che si assesta in posa.</p>
-                    <pre class="formula">a = lerp(a, hover ? 1 : 0, 0.06)
-p_i = constrain(a * 1.35 - i * 0.045, 0, 1), e_i = smoothstep(p_i)
-angle = -spread_i * e_i
-transform: rotate(angle) attorno a pivot + translate(drift_i*e_i, -lift_i*e_i)</pre>
-                    <p>Nessun battito continuo: il movimento si esaurisce nella posa aperta (nero pieno). Al rilascio le pieghe rientrano e ricompongono lo swoosh originale.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>05</span> Interazione</h2>
-                    <p>Il marchio si dispiega sotto il puntatore: le lame si aprono progressivamente dalla base verso la punta, evocando le pieghe delle ali della Nike di Samotracia, e si assestano in una posa stabile finché il cursore resta sulla card. All'uscita, il drappeggio si richiude.</p>
-                    <p>Lo swoosh resta riconoscibile perché la scomposizione segue la curvatura originale del segno. L'identità richiama la tensione scultorea del tessuto nel vento, fissata in un istante.</p>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>06</span> Parametri</h2>
-                    <table class="param-table">
-                        <thead>
-                            <tr><th>Parametro</th><th>Valore</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Input</td><td><code>pointerenter</code>, <code>pointerleave</code></td></tr>
-                            <tr><td>Suddivisione</td><td><code>12</code> lame verticali</td></tr>
-                            <tr><td>Perno</td><td><code>nikePivot</code> vicino alla base dello swoosh</td></tr>
-                            <tr><td>Apertura drappeggio</td><td><code>spread_i</code> fino a <code>~22°</code></td></tr>
-                            <tr><td>Propagazione</td><td>sfasamento progressivo base → punta (<code>smoothstep</code>)</td></tr>
-                            <tr><td>Sollevamento/deriva</td><td><code>lift_i</code>, <code>drift_i</code> per piega scultorea</td></tr>
-                            <tr><td>Attivazione</td><td><code>lerp</code> <code>0.06</code>, posa stabile</td></tr>
-                            <tr><td>Colore</td><td><code>#111111</code> (nero pieno)</td></tr>
-                        </tbody>
-                    </table>
-                </section>
-
-                <section class="doc-section">
-                    <h2><span>07</span> Prove visive</h2>
-                    <p>Le prove visive verificano la leggibilità dello swoosh alle diverse scale e la tenuta del drappeggio durante l'apertura. Il pulsante <a href="#anteprima-full">Ingrandisci</a> porta l'anteprima a tutta pagina mantenendo attiva l'animazione.</p>
-                    <div class="proof-block">
-                        <h3>Test di scala · dispositivi</h3>
-                        <div class="device-grid">
-                            <figure class="device device--phone">
-                                <div class="device-screen"><svg viewBox="0 0 1200 800" role="img" aria-label="Nike su smartphone"><use href="#nike-path"></use></svg></div>
-                                <figcaption>Smartphone · 390 × 844</figcaption>
-                            </figure>
-                            <figure class="device device--watch">
-                                <div class="device-screen"><svg viewBox="0 0 1200 800" role="img" aria-label="Nike su smartwatch"><use href="#nike-path"></use></svg><span class="watch-time">10:09</span></div>
-                                <figcaption>Smartwatch · 198 × 198</figcaption>
-                            </figure>
-                            <figure class="device device--display">
-                                <div class="device-screen"><svg viewBox="0 0 1200 800" role="img" aria-label="Nike su display"><use href="#nike-path"></use></svg></div>
-                                <figcaption>Display · 1920 × 1080</figcaption>
-                            </figure>
-                        </div>
-                        <p class="proof-note">Le miniature non duplicano gli SVG: richiamano i path originali con <code>&lt;use&gt;</code>, quindi gli ID restano univoci e le animazioni non vengono interferite.</p>
-                    </div>
-                    <div class="proof-block">
-                        <h3>Schema della trasformazione</h3>
-                        <div class="schema-flow">
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="0 0 1200 800" role="img" aria-label="Nike integra"><use href="#nike-path"></use></svg></div>
-                                <span class="schema-step-label">a = 0 · riposo</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure schema-figure--nike" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                                <span class="schema-step-label">a → 1 · drappeggio</span>
-                            </div>
-                            <span class="schema-arrow" aria-hidden="true">→</span>
-                            <div class="schema-step">
-                                <div class="schema-figure"><svg viewBox="0 0 1200 800" role="img" aria-label="Nike ricomposta"><use href="#nike-path"></use></svg></div>
-                                <span class="schema-step-label">a → 0 · ricomposizione</span>
-                            </div>
-                        </div>
-                        <p class="proof-note">Schema illustrativo in loop: le lame si aprono progressivamente dalla base verso la punta e si assestano in posa. La formula completa è nella sezione 04.</p>
+                    <h2><span>03</span> Sistema e declinazioni</h2>
+                    <p>Ogni voce segue la stessa sequenza: costruzione, area di rispetto, taglia minima, valori cromatici e stati. La forma non viene mai ridisegnata; cambia soltanto il modo in cui viene letta.</p>
+                    <div class="spec-grid">
+            <figure class="spec-card"><div class="spec-figure spec-figure--grid"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike con griglia"><use href="#nike-path"></use></svg></div><figcaption><strong>Modulo</strong><span>12 lame, perno comune alla base.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--space"><div class="spec-frame"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike con area di rispetto"><use href="#nike-path"></use></svg></div></div><figcaption><strong>Area di rispetto</strong><span>Larghezza della coda su ogni lato.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--sizes"><span class="spec-size" style="width:20px"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike a 20 pixel"><use href="#nike-path"></use></svg></span><span class="spec-size" style="width:32px"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike a 32 pixel"><use href="#nike-path"></use></svg></span><span class="spec-size" style="width:48px"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike a 48 pixel"><use href="#nike-path"></use></svg></span></div><figcaption><strong>Taglia minima</strong><span>20 · 32 · 48 px</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--values"><span class="spec-value spec-value--ink"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike pieno"><use href="#nike-path"></use></svg></span><span class="spec-value spec-value--reverse"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike inverso"><use href="#nike-path"></use></svg></span><span class="spec-value spec-value--flat"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike piatto"><use href="#nike-path"></use></svg></span><span class="spec-value spec-value--gray"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike grigio"><use href="#nike-path"></use></svg></span></div><figcaption><strong>Valori</strong><span>Nero pieno · inverso · piatto · grigio</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--states"><span class="spec-state spec-state--riposo"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in riposo"><use href="#nike-path"></use></svg></span><span class="spec-state spec-state--attivazione"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in attivazione"><use href="#nike-path"></use></svg></span><span class="spec-state spec-state--rientro"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in rientro"><use href="#nike-path"></use></svg></span></div><figcaption><strong>Stati</strong><span>Swoosh · drappeggio · swoosh.</span></figcaption></figure>
                     </div>
                 </section>
 
                 <section class="doc-section">
-                    <h2><span>08</span> Riferimenti nel codice</h2>
-                    <p>ID SVG: <code>nike-logo</code>, <code>nike-path</code>. Funzione: <code>animateNike()</code> in <code>sketch.js</code>. In <code>setupNike()</code> il path viene spostato in <code>&lt;defs&gt;</code> e sostituito da dodici <code>&lt;use&gt;</code> ritagliati; le lame vengono raccolte in <code>nikeFragments</code> con <code>spread</code>, <code>lift</code>, <code>drift</code> e ruotate attorno a <code>nikePivot</code>.</p>
+                    <h2><span>04</span> Applicazioni</h2>
+                    <p>Le applicazioni seguono il metodo dei manuali tecnici: carta, insegna, veicolo, editoria, schermo e confezione. Ogni scena utilizza lo stesso segno sorgente.</p>
+                    <div class="application-grid">
+            <figure class="scene scene--letterhead"><div class="scene-art"><span class="scene-title">Nike</span><div class="scene-mark"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike applicato: Tomaia"><use href="#nike-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Tomaia</strong><span>Segno a thermoapplicazione sul laterale.</span></figcaption></figure>
+            <figure class="scene scene--sign"><div class="scene-art"><span class="scene-title">Nike</span><div class="scene-mark"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike applicato: Campo sportivo"><use href="#nike-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Campo sportivo</strong><span>Swoosh in vernice sulla linea di fondo.</span></figcaption></figure>
+            <figure class="scene scene--vehicle"><div class="scene-art"><span class="scene-title">Nike</span><div class="scene-mark"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike applicato: Maglia"><use href="#nike-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Maglia</strong><span>Ricamo monocromo sul petto.</span></figcaption></figure>
+            <figure class="scene scene--cover"><div class="scene-art"><span class="scene-title">Nike</span><div class="scene-mark"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike applicato: Vetrina"><use href="#nike-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Vetrina</strong><span>Segno in neon a tutta parete.</span></figcaption></figure>
+            <figure class="scene scene--screen"><div class="scene-art"><span class="scene-title">Nike</span><div class="scene-mark"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike applicato: Manifesto"><use href="#nike-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Manifesto</strong><span>Dodici lame come sequenza tipografica.</span></figcaption></figure>
+            <figure class="scene scene--plate"><div class="scene-art"><span class="scene-title">Nike</span><div class="scene-mark"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike applicato: Scultura"><use href="#nike-path"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Scultura</strong><span>Posa stabile tradotta in volume.</span></figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>05</span> Regola generativa</h2>
+                    <p>Dodici clip di larghezza uguale, con sovrapposizione di quattordici unità. Per ogni lama il parametro t cresce dalla coda alla punta e determina apertura, sollevamento e scarto laterale.</p>
+                    <p>La progressione usa una smoothstep: la lama più vicina alla punta si apre per prima, quella della coda per ultima. L'attivazione è interpolata più lentamente rispetto agli altri segni.</p>
+                    <p>Il perno comune si colloca al dieci per cento della larghezza e all'ottantasei per cento dell'altezza del bounding box: è il punto in cui il tessuto resta ancorato.</p>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>06</span> Usi non ammessi</h2>
+                    <p>Le modifiche arbitrarie qui sotto sono escluse perché rompono la relazione tra misura e significato. La deformazione ammessa è sempre governata da una regola.</p>
+                    <div class="misuse-grid">
+            <figure class="misuse"><div class="misuse-art misuse--stretch"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in uso non corretto: Stiramento"><use href="#nike-path"></use></svg></div><figcaption>Stiramento</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--rotate"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in uso non corretto: Rotazione"><use href="#nike-path"></use></svg></div><figcaption>Rotazione</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--boxed"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in uso non corretto: Contorno obbligato"><use href="#nike-path"></use></svg></div><figcaption>Contorno obbligato</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--pattern"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in uso non corretto: Sovrapposizione a trama"><use href="#nike-path"></use></svg></div><figcaption>Sovrapposizione a trama</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--mirror"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in uso non corretto: Specularità"><use href="#nike-path"></use></svg></div><figcaption>Specularità</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--skew"><svg class="" viewBox="0 0 1200 800" role="img" aria-label="Nike in uso non corretto: Tagli obliqui"><use href="#nike-path"></use></svg></div><figcaption>Tagli obliqui</figcaption></figure>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2><span>07</span> Verifica</h2>
+                    <p>L'anteprima <a href="#anteprima-full">a tutta pagina</a> mantiene attiva la trasformazione e permette di controllare la tenuta del segno in movimento. Le applicazioni qui sopra sono la prova di scala: ogni riproduzione usa lo stesso originale.</p>
+                    <p>La sequenza degli stati va letta come una didascalia tecnica: riposo, attivazione, rientro. Nessuno stato aggiunge elementi estranei al sistema.</p>
                 </section>
 
             </article>

@@ -6,13 +6,21 @@ const googleColors = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"];
 const SVG_NS = "http://www.w3.org/2000/svg";
 const XLINK_NS = "http://www.w3.org/1999/xlink";
 
-let appleFragments = [];
-let appleFragmentGroup = null;
 let appleWhole = null;
-let appleCenter = { x: 0, y: 0 };
-let colaFragments = [];
-let mcdHalves = [];
-let mcdFries = null;
+let appleCircuit = null;
+let appleTrace = null;
+let appleBite = null;
+let appleCore = null;
+let appleChipPins = [];
+let appleNetwork = [];
+let appleNodes = [];
+let colaWhole = null;
+let colaCut = null;
+let colaLeaf = null;
+let colaLeafHalves = [];
+let colaLeafVeins = null;
+let mcdArches = [];
+let mcdArchesGroup = null;
 let nikeFragments = [];
 let nikePivot = { x: 0, y: 0 };
 let amazonLetters = [];
@@ -110,45 +118,289 @@ function setupApple() {
     const svg = document.getElementById('apple-logo');
     if (!svg) return;
 
-    const bbox = applePath.getBBox();
-    const cols = 4;
-    const rows = 4;
-    const overlap = 0;
-    const tileW = bbox.width / cols;
-    const tileH = bbox.height / rows;
-
     appleWhole = document.createElementNS(SVG_NS, 'use');
     appleWhole.setAttribute('id', 'apple-whole');
     appleWhole.setAttribute('href', '#apple-body');
     appleWhole.setAttributeNS(XLINK_NS, 'xlink:href', '#apple-body');
     svg.appendChild(appleWhole);
 
-    const group = document.createElementNS(SVG_NS, 'g');
-    group.setAttribute('id', 'apple-fragments');
-    group.style.display = 'none';
-    svg.appendChild(group);
-    appleFragmentGroup = group;
+    appleCircuit = document.getElementById('apple-circuit');
+    if (appleCircuit) {
+        const glowEl = applePath.cloneNode(true);
+        glowEl.removeAttribute('id');
+        glowEl.removeAttribute('fill');
+        glowEl.setAttribute('fill', 'none');
+        glowEl.setAttribute('stroke', '#333');
+        glowEl.setAttribute('stroke-width', '22');
+        glowEl.setAttribute('class', 'apple-trace-glow');
+        glowEl.style.filter = 'blur(9px)';
+        glowEl.style.opacity = '0';
+        appleCircuit.insertBefore(glowEl, appleCircuit.firstChild);
 
-    for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-            const x = bbox.x + col * tileW - overlap / 2;
-            const y = bbox.y + row * tileH - overlap / 2;
-            const clipId = addClip(svg, x, y, tileW + overlap, tileH + overlap);
-            const use = addUse('apple-body', clipId);
-            const wrapper = document.createElementNS(SVG_NS, 'g');
-            wrapper.appendChild(use);
-            group.appendChild(wrapper);
-            appleFragments.push({
-                el: wrapper,
-                cx: bbox.x + (col + 0.5) * tileW,
-                cy: bbox.y + (row + 0.5) * tileH,
-                phase: row * cols + col,
-                fixed: row === 0
-            });
+        const traceEl = applePath.cloneNode(true);
+        traceEl.removeAttribute('id');
+        traceEl.removeAttribute('fill');
+        traceEl.setAttribute('fill', 'none');
+        traceEl.setAttribute('stroke', '#333');
+        traceEl.setAttribute('stroke-width', '6');
+        traceEl.setAttribute('class', 'apple-trace');
+        appleCircuit.insertBefore(traceEl, glowEl.nextSibling);
+        appleTrace = { el: traceEl, glow: glowEl, length: traceEl.getTotalLength() };
+
+        const sparkEl = applePath.cloneNode(true);
+        sparkEl.removeAttribute('id');
+        sparkEl.removeAttribute('fill');
+        sparkEl.setAttribute('fill', 'none');
+        sparkEl.setAttribute('stroke', '#333');
+        sparkEl.setAttribute('stroke-width', '12');
+        sparkEl.setAttribute('class', 'apple-trace-spark');
+        sparkEl.style.filter = 'blur(5px)';
+        sparkEl.style.opacity = '0';
+        appleCircuit.insertBefore(sparkEl, traceEl.nextSibling);
+        appleTrace.spark = sparkEl;
+
+        const bite = document.createElementNS(SVG_NS, 'g');
+        bite.setAttribute('class', 'apple-bite');
+        bite.setAttribute('transform', 'translate(690 340)');
+
+        const link = document.createElementNS(SVG_NS, 'path');
+        link.setAttribute('d', 'M 0 0 L 98 0');
+        link.setAttribute('fill', 'none');
+        link.setAttribute('stroke', '#333');
+        link.setAttribute('stroke-width', '3');
+        link.setAttribute('class', 'apple-bite-link');
+        bite.appendChild(link);
+
+        const blur = document.createElementNS(SVG_NS, 'circle');
+        blur.setAttribute('r', '24');
+        blur.setAttribute('fill', '#333');
+        blur.setAttribute('class', 'apple-bite-blur');
+        blur.style.filter = 'blur(12px)';
+        blur.style.transformBox = 'fill-box';
+        blur.style.transformOrigin = 'center';
+        bite.appendChild(blur);
+
+        const core = document.createElementNS(SVG_NS, 'circle');
+        core.setAttribute('r', '7');
+        core.setAttribute('fill', '#333');
+        core.setAttribute('class', 'apple-bite-core');
+        bite.appendChild(core);
+
+        appleCircuit.insertBefore(bite, traceEl);
+        appleBite = { el: bite, link: link, blur: blur, core: core };
+
+        const nodesHost = document.getElementById('apple-nodes') || appleCircuit;
+        const count = 36;
+        for (let i = 0; i < count; i++) {
+            const point = applePath.getPointAtLength(appleTrace.length * i / count);
+            const holder = document.createElementNS(SVG_NS, 'g');
+            holder.setAttribute('transform', `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)})`);
+            const scale = document.createElementNS(SVG_NS, 'g');
+            scale.setAttribute('class', 'apple-node');
+            scale.style.transformBox = 'fill-box';
+            scale.style.transformOrigin = 'center';
+
+            const ring = document.createElementNS(SVG_NS, 'circle');
+            ring.setAttribute('r', '11');
+            ring.setAttribute('fill', 'none');
+            ring.setAttribute('stroke', '#333');
+            ring.setAttribute('stroke-width', '3');
+            ring.setAttribute('class', 'apple-node-ring');
+
+            const core = document.createElementNS(SVG_NS, 'circle');
+            core.setAttribute('r', '4');
+            core.setAttribute('fill', '#333');
+            core.setAttribute('stroke', 'none');
+            core.setAttribute('class', 'apple-node-core');
+
+            scale.appendChild(ring);
+            scale.appendChild(core);
+            holder.appendChild(scale);
+            nodesHost.appendChild(holder);
+            appleNodes.push({ el: scale, ring: ring, core: core, point: point, phase: i / count });
         }
+
+        const hub = document.createElementNS(SVG_NS, 'g');
+        hub.setAttribute('id', 'apple-core');
+        hub.setAttribute('class', 'apple-core');
+        const outer = document.createElementNS(SVG_NS, 'rect');
+        outer.setAttribute('x', '464');
+        outer.setAttribute('y', '444');
+        outer.setAttribute('width', '112');
+        outer.setAttribute('height', '112');
+        outer.setAttribute('fill', '#333');
+        outer.setAttribute('stroke', 'none');
+        outer.setAttribute('class', 'apple-core-outer');
+        const inner = document.createElementNS(SVG_NS, 'rect');
+        inner.setAttribute('x', '492');
+        inner.setAttribute('y', '472');
+        inner.setAttribute('width', '56');
+        inner.setAttribute('height', '56');
+        inner.setAttribute('fill', '#333');
+        inner.setAttribute('class', 'apple-core-inner');
+        inner.style.transformBox = 'fill-box';
+        inner.style.transformOrigin = 'center';
+        hub.appendChild(outer);
+        hub.appendChild(inner);
+
+        const pinsPerSide = 10;
+        ['top', 'right', 'bottom', 'left'].forEach((side) => {
+            for (let slot = 0; slot < pinsPerSide; slot++) {
+                const t = slot / (pinsPerSide - 1);
+                let edge;
+                let tip;
+                if (side === 'top') {
+                    edge = { x: 476 + t * 88, y: 444 };
+                    tip = { x: edge.x, y: 426 };
+                } else if (side === 'right') {
+                    edge = { x: 576, y: 456 + t * 88 };
+                    tip = { x: 594, y: edge.y };
+                } else if (side === 'bottom') {
+                    edge = { x: 564 - t * 88, y: 556 };
+                    tip = { x: edge.x, y: 574 };
+                } else {
+                    edge = { x: 464, y: 544 - t * 88 };
+                    tip = { x: 446, y: edge.y };
+                }
+                const pin = document.createElementNS(SVG_NS, 'path');
+                pin.setAttribute('d', `M ${edge.x.toFixed(2)} ${edge.y.toFixed(2)} L ${tip.x.toFixed(2)} ${tip.y.toFixed(2)}`);
+                pin.setAttribute('fill', 'none');
+                pin.setAttribute('stroke', '#333');
+                pin.setAttribute('stroke-width', '5');
+                pin.setAttribute('class', 'apple-core-pin');
+                hub.appendChild(pin);
+                appleChipPins.push({ el: pin, side: side, slot: slot, point: tip });
+            }
+        });
+
+        appleCircuit.insertBefore(hub, traceEl);
+        appleCore = { el: hub, outer: outer, inner: inner };
+
+        const networkHost = document.createElementNS(SVG_NS, 'g');
+        networkHost.setAttribute('id', 'apple-network');
+        networkHost.setAttribute('class', 'apple-network');
+        const center = { x: 520, y: 500 };
+        const half = 56;
+        const groups = { top: [], right: [], bottom: [], left: [] };
+        for (let i = 0; i <= 28; i++) {
+            const point = appleNodes[i].point;
+            const dx = point.x - center.x;
+            const dy = point.y - center.y;
+            const side = Math.abs(dx) > Math.abs(dy)
+                ? (dx > 0 ? 'right' : 'left')
+                : (dy > 0 ? 'bottom' : 'top');
+            groups[side].push({ index: i, point: point });
+        }
+        const ordered = [];
+        ['top', 'right', 'bottom', 'left'].forEach((side) => {
+            const list = groups[side];
+            if (side === 'top' || side === 'right') {
+                list.sort((a, b) => side === 'top' ? a.point.x - b.point.x : a.point.y - b.point.y);
+            } else {
+                list.sort((a, b) => side === 'bottom' ? b.point.x - a.point.x : b.point.y - a.point.y);
+            }
+            list.forEach((item, position) => {
+                const slot = list.length === 1 ? 4 : Math.round(position * (pinsPerSide - 1) / (list.length - 1));
+                const pin = appleChipPins.find((candidate) => candidate.side === side && candidate.slot === slot);
+                ordered.push({ target: item.point, index: item.index, pin: pin, side: side, rank: position });
+            });
+        });
+        ordered.forEach((branchData, index) => {
+            const target = branchData.target;
+            const start = branchData.pin.point;
+            const busLength = 26 + branchData.rank * 12;
+            let busEnd;
+            if (branchData.side === 'right') {
+                busEnd = { x: start.x + busLength, y: start.y };
+            } else if (branchData.side === 'left') {
+                busEnd = { x: start.x - busLength, y: start.y };
+            } else if (branchData.side === 'top') {
+                busEnd = { x: start.x, y: start.y - busLength };
+            } else {
+                busEnd = { x: start.x, y: start.y + busLength };
+            }
+            const previous = appleNodes[(branchData.index - 1 + 29) % 29].point;
+            const next = appleNodes[(branchData.index + 1) % 29].point;
+            let normalX = -(next.y - previous.y);
+            let normalY = next.x - previous.x;
+            if (normalX * (center.x - target.x) + normalY * (center.y - target.y) < 0) {
+                normalX = -normalX;
+                normalY = -normalY;
+            }
+            const finalDir = Math.abs(normalX) >= Math.abs(normalY)
+                ? { x: -Math.sign(normalX), y: 0 }
+                : { x: 0, y: -Math.sign(normalY) };
+            const rawX = target.x - busEnd.x;
+            const rawY = target.y - busEnd.y;
+            let finalLength = 30;
+            if ((branchData.side === 'right' || branchData.side === 'left') && finalDir.x !== 0) {
+                const diagBudget = Math.max(12, Math.min(Math.abs(rawY) - 12, Math.abs(rawX) - 30));
+                finalLength = Math.max(30, Math.abs(rawX) - diagBudget);
+            } else if ((branchData.side === 'top' || branchData.side === 'bottom') && finalDir.y !== 0) {
+                const diagBudget = Math.max(12, Math.min(Math.abs(rawX) - 12, Math.abs(rawY) - 30));
+                finalLength = Math.max(30, Math.abs(rawY) - diagBudget);
+            }
+            const approach = { x: target.x - finalDir.x * finalLength, y: target.y - finalDir.y * finalLength };
+            const remX = approach.x - busEnd.x;
+            const remY = approach.y - busEnd.y;
+            let laneEnd;
+            if (branchData.side === 'right' || branchData.side === 'left') {
+                const diag = Math.abs(remX);
+                laneEnd = { x: busEnd.x, y: approach.y - Math.sign(remY) * diag };
+            } else {
+                const diag = Math.abs(remY);
+                laneEnd = { x: approach.x - Math.sign(remX) * diag, y: busEnd.y };
+            }
+            const diagPoint = approach;
+            const d = `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} L ${busEnd.x.toFixed(2)} ${busEnd.y.toFixed(2)} L ${laneEnd.x.toFixed(2)} ${laneEnd.y.toFixed(2)} L ${diagPoint.x.toFixed(2)} ${diagPoint.y.toFixed(2)} L ${target.x.toFixed(2)} ${target.y.toFixed(2)}`;
+
+            const glow = document.createElementNS(SVG_NS, 'path');
+            glow.setAttribute('d', d);
+            glow.setAttribute('fill', 'none');
+            glow.setAttribute('stroke', '#333');
+            glow.setAttribute('stroke-width', '10');
+            glow.setAttribute('class', 'apple-net-glow');
+            glow.style.filter = 'blur(4px)';
+            glow.style.opacity = '0';
+
+            const line = document.createElementNS(SVG_NS, 'path');
+            line.setAttribute('d', d);
+            line.setAttribute('fill', 'none');
+            line.setAttribute('stroke', '#333');
+            line.setAttribute('stroke-width', '3');
+            line.setAttribute('class', 'apple-net-line');
+            line.style.opacity = '0';
+
+            const pad = document.createElementNS(SVG_NS, 'circle');
+            pad.setAttribute('cx', start.x.toFixed(2));
+            pad.setAttribute('cy', start.y.toFixed(2));
+            pad.setAttribute('r', '5');
+            pad.setAttribute('fill', '#333');
+            pad.setAttribute('class', 'apple-net-pad');
+            pad.style.opacity = '0';
+
+            const junction = document.createElementNS(SVG_NS, 'circle');
+            junction.setAttribute('cx', laneEnd.x.toFixed(2));
+            junction.setAttribute('cy', laneEnd.y.toFixed(2));
+            junction.setAttribute('r', '4');
+            junction.setAttribute('fill', 'none');
+            junction.setAttribute('stroke', '#333');
+            junction.setAttribute('stroke-width', '2');
+            junction.setAttribute('class', 'apple-net-junction');
+            junction.style.opacity = '0';
+
+            networkHost.appendChild(glow);
+            networkHost.appendChild(line);
+            networkHost.appendChild(pad);
+            networkHost.appendChild(junction);
+            appleNetwork.push({ glow: glow, line: line, pad: pad, junction: junction, length: 0, phase: index / ordered.length });
+        });
+        appleCircuit.insertBefore(networkHost, traceEl);
+        appleNetwork.forEach((branch) => {
+            branch.length = branch.line.getTotalLength();
+        });
     }
 
-    appleCenter = { x: bbox.x + bbox.width / 2, y: bbox.y + bbox.height / 2 };
     moveToDefs(svg, applePath);
 }
 
@@ -157,24 +409,11 @@ function setupCola() {
     const svg = document.getElementById('coca-logo');
     if (!svg) return;
 
-    const bbox = colaPath.getBBox();
-    const slices = 6;
-    const overlap = 12;
-    const sliceW = bbox.width / slices;
-    const group = document.createElementNS(SVG_NS, 'g');
-    group.setAttribute('id', 'cola-fragments');
-    svg.appendChild(group);
-
-    for (let i = 0; i < slices; i++) {
-        const x = bbox.x + i * sliceW - overlap / 2;
-        const y = bbox.y - 10;
-        const clipId = addClip(svg, x, y, sliceW + overlap, bbox.height + 20);
-        const use = addUse('cola-path', clipId);
-        const wrapper = document.createElementNS(SVG_NS, 'g');
-        wrapper.appendChild(use);
-        group.appendChild(wrapper);
-        colaFragments.push({ el: wrapper, phase: i });
-    }
+    colaWhole = svg.querySelector('#cola-whole');
+    colaCut = svg.querySelector('#cola-o-cut');
+    colaLeaf = svg.querySelector('#cola-leaf');
+    colaLeafVeins = svg.querySelector('.cola-leaf-veins');
+    colaLeafHalves = Array.from(svg.querySelectorAll('.cola-leaf-half'));
 
     moveToDefs(svg, colaPath);
 }
@@ -184,10 +423,12 @@ function setupMcDonalds() {
     const svg = document.getElementById('mcd-logo');
     if (!svg) return;
 
-    mcdFries = document.getElementById('mcd-fries');
-    if (mcdFries) {
-        mcdFries.style.transformOrigin = '150px 200px';
-    }
+    mcdArchesGroup = document.getElementById('mcd-arches');
+    mcdArches = Array.from(svg.querySelectorAll('.mcd-arch')).map(group => ({
+        el: group,
+        cx: Number(group.dataset.cx),
+        baseY: Number(group.dataset.base || 238.5)
+    }));
 }
 
 function setupNike() {
@@ -354,55 +595,117 @@ function setupGoogle() {
 }
 
 function animateApple() {
-    if (appleFragments.length === 0) return;
     activation.apple = lerp(activation.apple, hoverState.apple ? 1 : 0, 0.08);
+    if (!hoverState.apple && activation.apple < 0.001) activation.apple = 0;
+    if (hoverState.apple && activation.apple > 0.999) activation.apple = 1;
     const a = activation.apple;
-    const showFragments = hoverState.apple || a > 0.02;
 
-    if (appleWhole) appleWhole.style.display = showFragments ? 'none' : '';
-    if (appleFragmentGroup) appleFragmentGroup.style.display = showFragments ? '' : 'none';
+    if (appleWhole) appleWhole.style.opacity = String(1 - a);
+    if (!appleCircuit) return;
 
-    appleFragments.forEach((fragment) => {
-        if (fragment.fixed) {
-            fragment.el.style.transform = '';
-            return;
-        }
-        const dx = (fragment.cx - appleCenter.x) * 0.16 * a
-            + sin(frameCount * 0.04 + fragment.phase) * 12 * a;
-        const dy = (fragment.cy - appleCenter.y) * 0.16 * a
-            + cos(frameCount * 0.05 + fragment.phase) * 12 * a;
-        fragment.el.style.transform = `translate(${dx}px, ${dy}px)`;
+    appleCircuit.style.opacity = String(a);
+
+    const charge = constrain(a / 0.3, 0, 1);
+    const flow = constrain((a - 0.15) / 0.85, 0, 1);
+
+    if (appleCore) {
+        appleCore.el.style.opacity = String(charge);
+        appleCore.inner.style.transform = `scale(${(0.7 + 0.3 * charge).toFixed(3)})`;
+        appleChipPins.forEach((pin) => {
+            pin.el.style.opacity = String(charge);
+        });
+    }
+
+    if (appleBite) {
+        appleBite.el.style.opacity = String(charge);
+        appleBite.link.style.opacity = String(charge);
+        appleBite.core.style.opacity = String(charge);
+        appleBite.blur.style.opacity = String(charge);
+        appleBite.blur.style.transform = `scale(${(0.6 + 0.6 * charge).toFixed(3)})`;
+    }
+
+    if (appleTrace) {
+        const offset = appleTrace.length * (1 - flow);
+        appleTrace.el.style.strokeDasharray = String(appleTrace.length);
+        appleTrace.el.style.strokeDashoffset = String(offset);
+        appleTrace.el.style.opacity = String(flow > 0 ? 1 : 0);
+        appleTrace.glow.style.strokeDasharray = String(appleTrace.length);
+        appleTrace.glow.style.strokeDashoffset = String(offset);
+        appleTrace.glow.style.opacity = String(flow * 0.35);
+        appleTrace.spark.style.strokeDasharray = `140 ${appleTrace.length}`;
+        appleTrace.spark.style.strokeDashoffset = String(-((frameCount * 14) % appleTrace.length));
+        appleTrace.spark.style.opacity = String(flow * 0.55);
+    }
+
+    appleNetwork.forEach((branch) => {
+        const branchFlow = constrain((flow - branch.phase * 0.5) / 0.35, 0, 1);
+        const offset = branch.length * (1 - branchFlow);
+        branch.line.style.strokeDasharray = String(branch.length);
+        branch.line.style.strokeDashoffset = String(offset);
+        branch.line.style.opacity = String(branchFlow > 0 ? 1 : 0);
+        branch.glow.style.strokeDasharray = String(branch.length);
+        branch.glow.style.strokeDashoffset = String(offset);
+        branch.glow.style.opacity = String(branchFlow * 0.4);
+        branch.pad.style.opacity = String(branchFlow);
+        branch.junction.style.opacity = String(constrain((branchFlow - 0.2) / 0.3, 0, 1));
+    });
+
+    appleNodes.forEach((node) => {
+        const draw = constrain((flow - node.phase * 0.85) / 0.15, 0, 1);
+        node.el.style.transform = `scale(${(0.6 + 0.4 * charge).toFixed(3)})`;
+        node.ring.style.opacity = String(charge);
+        node.core.style.opacity = String(draw);
     });
 }
 
 function animateCola() {
-    if (colaFragments.length === 0) return;
+    if (!colaWhole || !colaCut || !colaLeaf) return;
     activation.cola = lerp(activation.cola, hoverState.cola ? 1 : 0, 0.08);
     const a = activation.cola;
-    const center = (colaFragments.length - 1) / 2;
+    const cut = constrain(a / 0.55, 0, 1);
+    const open = constrain((a - 0.25) / 0.75, 0, 1);
+    const sway = sin(frameCount * 0.035);
+    const flutter = sin(frameCount * 0.06 + 0.8);
 
-    colaFragments.forEach((fragment, index) => {
-        const dir = index - center;
-        const dx = dir * 8 * a + sin(frameCount * 0.05 + index * 0.9) * 10 * a;
-        const dy = sin(frameCount * 0.06 + index * 0.7) * 20 * a;
-        fragment.el.style.transform = `translate(${dx}px, ${dy}px)`;
+    colaCut.setAttribute('transform', `scale(${cut.toFixed(3)})`);
+    colaLeaf.setAttribute('opacity', cut.toFixed(3));
+    colaLeaf.setAttribute('transform', `translate(112 89) rotate(${(33 + sway * 2 * a).toFixed(2)})`);
+
+    colaLeafHalves.forEach((half, index) => {
+        const dir = index === 0 ? 1 : -1;
+        const angle = dir * 34 * (1 - open) + dir * sway * 2 * a + flutter * 1.5 * a;
+        half.setAttribute('transform', `rotate(${angle.toFixed(2)} 0 52)`);
     });
+
+    if (colaLeafVeins) {
+        colaLeafVeins.setAttribute('opacity', open.toFixed(3));
+    }
 }
 
 function animateMcDonalds() {
     if (!mcdPath) return;
     activation.mcd = lerp(activation.mcd, hoverState.mcd ? 1 : 0, 0.08);
+    if (hoverState.mcd && activation.mcd > 0.995) activation.mcd = 1;
+    if (!hoverState.mcd && activation.mcd < 0.005) activation.mcd = 0;
     const a = activation.mcd;
+    const fade = constrain(a / 0.55, 0, 1);
+    const archAlpha = constrain(a / 0.45, 0, 1);
+    const open = constrain((a - 0.15) / 0.85, 0, 1);
+    const sx = 0.06 + 0.94 * open;
+    const sy = 0.72 + 0.28 * open;
 
-    mcdPath.style.opacity = String(1 - a);
+    mcdPath.style.opacity = String(1 - fade);
     mcdPath.style.transformOrigin = '150px 200px';
-    mcdPath.style.transform = `scale(${1 - 0.15 * a}) translateY(${10 * a}px)`;
+    mcdPath.style.transform = `scale(${(1 - 0.06 * a).toFixed(3)}) translateY(${(8 * a).toFixed(2)}px)`;
 
-    if (mcdFries) {
-        mcdFries.style.opacity = String(a);
-        const s = 0.7 + 0.3 * a;
-        mcdFries.style.transform = `translateY(${18 * (1 - a)}px) scale(${s})`;
+    if (mcdArchesGroup) {
+        mcdArchesGroup.setAttribute('opacity', archAlpha.toFixed(3));
     }
+
+    mcdArches.forEach(arch => {
+        arch.el.setAttribute('opacity', archAlpha.toFixed(3));
+        arch.el.setAttribute('transform', `translate(${arch.cx} ${arch.baseY}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-arch.cx} ${-arch.baseY})`);
+    });
 }
 
 function animateNike() {
