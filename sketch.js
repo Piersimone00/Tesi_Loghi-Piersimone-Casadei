@@ -21,11 +21,15 @@ let colaLeafHalves = [];
 let colaLeafVeins = null;
 let mcdArches = [];
 let mcdArchesGroup = null;
-let nikeFragments = [];
-let nikePivot = { x: 0, y: 0 };
+let mcdMorphs = [];
+const MCD_RIBBON_SAMPLES = 96;
+let nikeMorph = null;
+const NIKE_WING_SAMPLES = 128;
 let amazonLetters = [];
 let amazonSmile = [];
 let amazonConnector = [];
+let amazonRiver = null;
+const AMAZON_RIVER_SAMPLES = 256;
 let amazonBaseline = 0;
 let amazonMorph = 0;
 let amazonArrowTarget = 0;
@@ -418,6 +422,43 @@ function setupCola() {
     moveToDefs(svg, colaPath);
 }
 
+function samplePathCenterline(d, count) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    const length = path.getTotalLength();
+    const points = [];
+    for (let i = 0; i < count; i++) {
+        const point = path.getPointAtLength(length * i / (count - 1));
+        points.push({ x: point.x, y: point.y });
+    }
+    return points;
+}
+
+function ribbonPolygon(centerline, halfWidths) {
+    const left = [];
+    const right = [];
+    for (let i = 0; i < centerline.length; i++) {
+        const previous = centerline[Math.max(0, i - 1)];
+        const next = centerline[Math.min(centerline.length - 1, i + 1)];
+        let tx = next.x - previous.x;
+        let ty = next.y - previous.y;
+        const length = Math.hypot(tx, ty) || 1;
+        tx /= length;
+        ty /= length;
+        const nx = -ty;
+        const ny = tx;
+        const width = Array.isArray(halfWidths) ? halfWidths[i] : halfWidths;
+        left.push({ x: centerline[i].x + nx * width, y: centerline[i].y + ny * width });
+        right.push({ x: centerline[i].x - nx * width, y: centerline[i].y - ny * width });
+    }
+    return left.concat(right.reverse());
+}
+
+function pointsToPath(points) {
+    const commands = points.map(point => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`);
+    return `M ${commands.join(' L ')} Z`;
+}
+
 function setupMcDonalds() {
     if (!mcdPath) return;
     const svg = document.getElementById('mcd-logo');
@@ -429,84 +470,100 @@ function setupMcDonalds() {
         cx: Number(group.dataset.cx),
         baseY: Number(group.dataset.base || 238.5)
     }));
+
+    mcdMorphs = mcdArches.map(arch => {
+        const paths = Array.from(arch.el.querySelectorAll('path'));
+        const sourceD = arch.cx === 77
+            ? 'M18.3 237.5 C18.3 118 45 9.5 77.4 9.5 C109.8 9.5 136.4 118 136.4 220.7'
+            : 'M136.4 220.7 C136.4 118 164 9.5 195.7 9.5 C227.4 9.5 255 118 255 237.6';
+        const sourceCenterline = samplePathCenterline(sourceD, MCD_RIBBON_SAMPLES);
+        const targetCenterline = samplePathCenterline(paths[2].getAttribute('d'), MCD_RIBBON_SAMPLES);
+        const sourceWidths = sourceCenterline.map((point, i) => 8 + 9 * Math.abs(2 * i / (MCD_RIBBON_SAMPLES - 1) - 1));
+        const targetWidths = [5, 9, 5].map(width => sourceCenterline.map(() => width));
+        const depth = arch.el.querySelector('.mcd-depth');
+        return {
+            paths,
+            sourceCenterline,
+            targetCenterline,
+            sourceWidths,
+            targetWidths,
+            depth,
+            cx: arch.cx,
+            baseY: arch.baseY,
+            depthX: depth ? Number(depth.dataset.depthX || 0) : 0,
+            depthY: depth ? Number(depth.dataset.depthY || 0) : 0,
+            depthScale: depth ? Number(depth.dataset.depthScale || 1) : 1,
+            backX: Number(paths[0].dataset.backX || 0),
+            backY: Number(paths[0].dataset.backY || 0)
+        };
+    });
+
+    mcdMorphs.forEach(morphData => {
+        morphData.paths.forEach((path, i) => {
+            path.setAttribute('d', pointsToPath(ribbonPolygon(morphData.sourceCenterline, morphData.sourceWidths)));
+        });
+    });
 }
 
 function setupNike() {
     if (!nikePath) return;
     const svg = document.getElementById('nike-logo');
     if (!svg) return;
+    const target = document.getElementById('nike-wing-edge-target');
+    if (!target) return;
 
-    const bbox = nikePath.getBBox();
-    const slices = 12;
-    const overlap = 14;
-    const sliceW = bbox.width / slices;
-    const group = document.createElementNS(SVG_NS, 'g');
-    group.setAttribute('id', 'nike-fragments');
-    svg.appendChild(group);
+    const sourceD = nikePath.getAttribute('d');
+    const targetD = target.getAttribute('d');
+    const wing = document.createElementNS(SVG_NS, 'path');
+    wing.setAttribute('id', 'nike-wing-edge-path');
+    wing.setAttribute('fill', '#111');
+    wing.setAttribute('d', sourceD);
+    svg.appendChild(wing);
 
-    for (let i = 0; i < slices; i++) {
-        const x = bbox.x + i * sliceW - overlap / 2;
-        const y = bbox.y - 10;
-        const clipId = addClip(svg, x, y, sliceW + overlap, bbox.height + 20);
-        const use = addUse('nike-path', clipId);
-        const wrapper = document.createElementNS(SVG_NS, 'g');
-        wrapper.appendChild(use);
-        group.appendChild(wrapper);
-        const t = (slices - 1 - i) / (slices - 1);
-        nikeFragments.push({
-            el: wrapper,
-            spread: t * 22,
-            lift: t * 18,
-            drift: (i - slices / 2) * 0.6
-        });
+    const sourceLength = nikePath.getTotalLength();
+    const targetLength = target.getTotalLength();
+    const sourcePoints = [];
+    const targetPoints = [];
+    for (let i = 0; i < NIKE_WING_SAMPLES; i++) {
+        const t = i / NIKE_WING_SAMPLES;
+        sourcePoints.push(nikePath.getPointAtLength(t * sourceLength));
+        targetPoints.push(target.getPointAtLength(t * targetLength));
     }
 
-    nikePivot = { x: bbox.x + bbox.width * 0.1, y: bbox.y + bbox.height * 0.86 };
+    nikeMorph = { el: wing, sourceD, targetD, sourcePoints, targetPoints };
     moveToDefs(svg, nikePath);
 }
 
 function setupAmazon() {
     if (!amazonGroup) return;
     const paths = Array.from(amazonGroup.querySelectorAll('path'));
+    const svg = document.getElementById('amazon-logo');
     paths.forEach((path, index) => {
         if (index < 6) {
             amazonLetters.push(path);
-        } else {
-            amazonSmile.push(path);
-            const connector = parseAmazonConnector(path.getAttribute('d'));
-            const points = [connector.start];
-            connector.segments.forEach((segment) => {
-                points.push(segment.c1, segment.c2, segment.end);
-            });
-            const isBand = index === 6;
-            let targets = null;
-            if (isBand) {
-                const bbox = path.getBBox();
-                amazonBaseline = bbox.y + bbox.height / 2;
-                const halfThickness = bbox.height * 0.17;
-                const top = amazonBaseline - halfThickness;
-                const bottom = amazonBaseline + halfThickness;
-                targets = [
-                    amazonBaseline,
-                    bottom, bottom, bottom,
-                    bottom, bottom, bottom,
-                    bottom, top, top,
-                    top, top, top,
-                    top, top, top,
-                    top, top, amazonBaseline
-                ];
+            return;
+        }
+        if (index === 6) {
+            const bbox = path.getBBox();
+            amazonBaseline = bbox.y + bbox.height / 2;
+            const target = document.getElementById('amazon-river-target');
+            if (target) {
+                const sourceD = path.getAttribute('d');
+                const targetD = target.getAttribute('d');
+                const sourceLength = path.getTotalLength();
+                const targetLength = target.getTotalLength();
+                const sourcePoints = [];
+                const targetPoints = [];
+                for (let i = 0; i < AMAZON_RIVER_SAMPLES; i++) {
+                    const t = i / AMAZON_RIVER_SAMPLES;
+                    sourcePoints.push(path.getPointAtLength(t * sourceLength));
+                    targetPoints.push(target.getPointAtLength(t * targetLength));
+                }
+                amazonRiver = { el: path, sourceD, targetD, sourcePoints, targetPoints };
             }
-            amazonConnector.push({
-                el: path,
-                points,
-                straight: isBand,
-                targets,
-                flatten: isBand ? 0 : 0.42
-            });
         }
     });
 
-    const svg = document.getElementById('amazon-logo');
     if (svg) {
         const card = svg.closest('.logo-card, .preview-card') || svg;
         card.addEventListener('pointerenter', () => {
@@ -558,27 +615,19 @@ function parseAmazonConnector(d) {
 }
 
 function updateAmazonConnector() {
-    if (amazonConnector.length === 0) return;
-
-    amazonConnector.forEach((item) => {
-        const yValues = item.points.map((point, index) => {
-            if (item.straight) {
-                const target = item.targets[index];
-                return point.y + (target - point.y) * amazonMorph;
-            }
-            const scale = 1 - item.flatten * amazonMorph;
-            return amazonBaseline + (point.y - amazonBaseline) * scale;
-        });
-        let d = `M ${item.points[0].x.toFixed(2)} ${yValues[0].toFixed(2)}`;
-
-        for (let i = 1; i < item.points.length; i += 3) {
-            d += ` C ${item.points[i].x.toFixed(2)} ${yValues[i].toFixed(2)}`
-                + ` ${item.points[i + 1].x.toFixed(2)} ${yValues[i + 1].toFixed(2)}`
-                + ` ${item.points[i + 2].x.toFixed(2)} ${yValues[i + 2].toFixed(2)}`;
+    if (amazonRiver) {
+        if (amazonMorph < 0.001) {
+            amazonRiver.el.setAttribute('d', amazonRiver.sourceD);
+        } else if (amazonMorph > 0.999) {
+            amazonRiver.el.setAttribute('d', amazonRiver.targetD);
+        } else {
+            const points = amazonRiver.sourcePoints.map((point, index) => ({
+                x: lerp(point.x, amazonRiver.targetPoints[index].x, amazonMorph),
+                y: lerp(point.y, amazonRiver.targetPoints[index].y, amazonMorph)
+            }));
+            amazonRiver.el.setAttribute('d', pointsToPath(points));
         }
-
-        item.el.setAttribute('d', d);
-    });
+    }
 }
 
 function setupGoogle() {
@@ -688,63 +737,66 @@ function animateMcDonalds() {
     if (hoverState.mcd && activation.mcd > 0.995) activation.mcd = 1;
     if (!hoverState.mcd && activation.mcd < 0.005) activation.mcd = 0;
     const a = activation.mcd;
-    const fade = constrain(a / 0.55, 0, 1);
-    const archAlpha = constrain(a / 0.45, 0, 1);
-    const open = constrain((a - 0.15) / 0.85, 0, 1);
-    const sx = 0.06 + 0.94 * open;
-    const sy = 0.72 + 0.28 * open;
+    const rawMorph = constrain(a / 0.72, 0, 1);
+    const morph = rawMorph * rawMorph * (3 - 2 * rawMorph);
 
-    mcdPath.style.opacity = String(1 - fade);
-    mcdPath.style.transformOrigin = '150px 200px';
-    mcdPath.style.transform = `scale(${(1 - 0.06 * a).toFixed(3)}) translateY(${(8 * a).toFixed(2)}px)`;
+    mcdPath.style.opacity = String(1 - constrain(a / 0.22, 0, 1));
 
     if (mcdArchesGroup) {
-        mcdArchesGroup.setAttribute('opacity', archAlpha.toFixed(3));
+        mcdArchesGroup.setAttribute('opacity', a > 0 ? '1' : '0');
     }
 
+    mcdMorphs.forEach(morphData => {
+        const centerline = morphData.sourceCenterline.map((point, i) => ({
+            x: point.x + (morphData.targetCenterline[i].x - point.x) * morph,
+            y: point.y + (morphData.targetCenterline[i].y - point.y) * morph
+        }));
+        morphData.paths.forEach((path, layerIndex) => {
+            const widths = morphData.sourceWidths.map((width, i) => width + (morphData.targetWidths[layerIndex][i] - width) * morph);
+            path.setAttribute('d', pointsToPath(ribbonPolygon(centerline, widths)));
+        });
+        if (morphData.depth) {
+            const scale = 1 + (morphData.depthScale - 1) * morph;
+            morphData.depth.setAttribute('transform', `translate(${(morphData.depthX * morph).toFixed(2)} ${(morphData.depthY * morph).toFixed(2)}) translate(${morphData.cx} ${morphData.baseY}) scale(${scale.toFixed(3)}) translate(${-morphData.cx} ${-morphData.baseY})`);
+        }
+        morphData.paths[0].setAttribute('transform', `translate(${(morphData.backX * morph).toFixed(2)} ${(morphData.backY * morph).toFixed(2)})`);
+        morphData.paths[0].style.opacity = (0.85 * rawMorph).toFixed(3);
+        morphData.paths[1].style.opacity = (0.25 * rawMorph).toFixed(3);
+        morphData.paths[2].style.opacity = constrain(a / 0.08, 0, 1).toFixed(3);
+    });
+
     mcdArches.forEach(arch => {
-        arch.el.setAttribute('opacity', archAlpha.toFixed(3));
-        arch.el.setAttribute('transform', `translate(${arch.cx} ${arch.baseY}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-arch.cx} ${-arch.baseY})`);
+        arch.el.setAttribute('opacity', '1');
+        arch.el.setAttribute('transform', `translate(${arch.cx} ${arch.baseY}) translate(${-arch.cx} ${-arch.baseY})`);
     });
 }
 
 function animateNike() {
-    if (nikeFragments.length === 0) return;
-    activation.nike = lerp(activation.nike, hoverState.nike ? 1 : 0, 0.06);
+    if (!nikeMorph) return;
+    activation.nike = lerp(activation.nike, hoverState.nike ? 1 : 0, 0.08);
     const a = activation.nike;
 
-    nikeFragments.forEach((fragment, index) => {
-        const p = constrain(a * 1.35 - index * 0.045, 0, 1);
-        const e = p * p * (3 - 2 * p);
-        const angle = -fragment.spread * e;
-        const lift = -fragment.lift * e;
-        const dx = fragment.drift * e;
-        fragment.el.setAttribute(
-            'transform',
-            `translate(${nikePivot.x} ${nikePivot.y}) rotate(${angle}) translate(${-nikePivot.x} ${-nikePivot.y}) translate(${dx} ${lift})`
-        );
-    });
+    if (a <= 0.001) {
+        nikeMorph.el.setAttribute('d', nikeMorph.sourceD);
+        return;
+    }
+    if (a >= 0.999) {
+        nikeMorph.el.setAttribute('d', nikeMorph.targetD);
+        return;
+    }
+
+    const p = a * a * (3 - 2 * a);
+    const points = nikeMorph.sourcePoints.map((source, i) => ({
+        x: lerp(source.x, nikeMorph.targetPoints[i].x, p),
+        y: lerp(source.y, nikeMorph.targetPoints[i].y, p)
+    }));
+    nikeMorph.el.setAttribute('d', pointsToPath(points));
 }
 
 function animateAmazon() {
     if (amazonLetters.length === 0 && amazonSmile.length === 0) return;
     amazonMorph = lerp(amazonMorph, amazonArrowTarget, 0.08);
     updateAmazonConnector();
-    activation.amazon = lerp(activation.amazon, hoverState.amazon ? 1 : 0, 0.08);
-    const a = activation.amazon;
-    const center = (amazonLetters.length - 1) / 2;
-
-    amazonLetters.forEach((letter, index) => {
-        const dx = (index - center) * 8 * a;
-        const dy = sin(frameCount * 0.06 + index * 0.8) * 6 * a;
-        letter.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-
-    const smileX = sin(frameCount * 0.04) * 24 * a;
-    const smileY = 12 * a + cos(frameCount * 0.05) * 3 * a;
-    amazonSmile.forEach((smile) => {
-        smile.style.transform = `translate(${smileX}px, ${smileY}px)`;
-    });
 }
 
 function animateGoogle() {

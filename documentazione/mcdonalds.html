@@ -29,9 +29,9 @@
         <header class="doc-header">
             <p class="doc-kicker">Manuale d'identità / 03</p>
             <h1>McDonald's</h1>
-            <p class="doc-deck">A riposo la M è intera; in hover si divide nei due archi che nel 1952 attraversavano il tetto del ristorante. Stesso giallo per entrambi, ma l'arco destro è più piccolo e arretrato: la profondità nasce dalla scala, non dal colore.</p>
+            <p class="doc-deck">A riposo la M è intera; in hover la sagoma si deforma gradualmente fino ai due archi che nel 1952 attraversavano il tetto del ristorante. Stesso giallo per entrambi, ma l'arco destro è più piccolo e arretrato: la profondità nasce dalla scala, non dal colore.</p>
             <ul class="doc-meta">
-                <li><strong>Regola</strong> · Dalla M agli archi in prospettiva</li>
+                <li><strong>Regola</strong> · Morphing dalla M agli archi</li>
                 <li><strong>Origine</strong> · I Golden Arches del 1952</li>
                 <li><strong>Stato</strong> · Due archi, il destro in scala 0,88</li>
             </ul>
@@ -52,21 +52,23 @@
                     </filter>
                 </defs>
                 <g id="mcd-arches" opacity="0">
-                    <g class="mcd-arch" data-cx="200" data-base="238.5" transform="translate(200 238.5) scale(0.06 0.72) translate(-200 -238.5)">
-                        <g transform="translate(10 -34) translate(200 238.5) scale(0.88) translate(-200 -238.5)">
-                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" transform="translate(8 -6)" fill="none" stroke="#C99A1E" stroke-width="10" stroke-linecap="butt" opacity="0.85"></path>
-                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" fill="none" stroke="#FFC72C" stroke-width="18" stroke-linecap="butt" opacity="0.25" filter="url(#mcd-neon)"></path>
-                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" fill="none" stroke="#FFD85C" stroke-width="10" stroke-linecap="butt"></path>
+                    <g class="mcd-arch" data-cx="200" data-base="238.5">
+                        <g class="mcd-depth" data-depth-x="10" data-depth-y="-34" data-depth-scale="0.88">
+                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" data-back-x="8" data-back-y="-6" fill="#C99A1E" opacity="0.85"></path>
+                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" fill="#FFC72C" opacity="0.25" filter="url(#mcd-neon)"></path>
+                            <path d="M149,238.5 C149,95 168,2 200,2 C232,2 251,95 251,238.5" fill="#FFD85C"></path>
                         </g>
                     </g>
-                    <g class="mcd-arch" data-cx="77" data-base="238.5" transform="translate(77 238.5) scale(0.06 0.72) translate(-77 -238.5)">
-                        <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" transform="translate(8 -6)" fill="none" stroke="#C99A1E" stroke-width="10" stroke-linecap="butt" opacity="0.85"></path>
-                        <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" fill="none" stroke="#FFC72C" stroke-width="18" stroke-linecap="butt" opacity="0.25" filter="url(#mcd-neon)"></path>
-                        <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" fill="none" stroke="#FFD85C" stroke-width="10" stroke-linecap="butt"></path>
+                    <g class="mcd-arch" data-cx="77" data-base="238.5">
+                        <g class="mcd-depth" data-depth-x="0" data-depth-y="0" data-depth-scale="1">
+                            <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" data-back-x="8" data-back-y="-6" fill="#C99A1E" opacity="0.85"></path>
+                            <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" fill="#FFC72C" opacity="0.25" filter="url(#mcd-neon)"></path>
+                            <path d="M25,238.5 C25,95 45,2 77,2 C109,2 129,95 129,238.5" fill="#FFD85C"></path>
+                        </g>
                     </g>
                 </g>
             </svg></div>
-                    <p class="preview-caption">Anteprima live · <strong>Dalla M agli archi in prospettiva</strong></p>
+                    <p class="preview-caption">Anteprima live · <strong>Morphing dalla M ai due archi</strong></p>
                     <p class="preview-note">Passa il puntatore sul segno per attivare la trasformazione.</p>
                     <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #A86A00;"></span></div>
                 </div>
@@ -77,7 +79,7 @@
                 <section class="doc-section">
                     <h2><span>01</span> Il principio</h2>
                     <p>I Golden Arches non nascono come disegno ma come architettura: due archi gialli alti quasi otto metri, illuminati al neon, attraversavano il tetto del ristorante di San Bernardino. Il sistema riporta la M piatta a quella condizione originaria.</p>
-                    <p>In hover la sagoma si separa nei due gobbi che la compongono. L'arco sinistro conserva l'altezza della M; il destro è ridotto al 88% e spostato indietro e in alto. I due archi usano esattamente gli stessi colori.</p>
+                    <p>In hover la sagoma si deforma senza tagli: i due gobbi della M si allungano e diventano archi autonomi. L'arco sinistro conserva l'altezza della M; il destro è ridotto al 88% e spostato indietro e in alto. I due archi usano esattamente gli stessi colori.</p>
                     <p>Ogni arco ha due copie: una frontale e una arretrata di otto unità a destra e sei verso l'alto. Non compare edificio; il bagliore è leggero, costante e senza reazioni al puntatore.</p>
                 </section>
 
@@ -93,7 +95,7 @@
 
                 <section class="doc-section">
                     <h2><span>03</span> Sistema e declinazioni</h2>
-                    <p>Ogni voce segue la stessa sequenza: costruzione, area di rispetto, taglia minima, valori cromatici e stati. La sorgente resta il path originale; la variante usa due curve derivate dai suoi gobbi, con gli stessi colori e una copia arretrata ciascuna.</p>
+                    <p>Ogni voce segue la stessa sequenza: costruzione, area di rispetto, taglia minima, valori cromatici e stati. La sorgente resta il path originale; la variante nasce dall'interpolazione dei suoi punti, non da un crossfade, e usa due curve derivate dai gobbi con gli stessi colori e una copia arretrata ciascuna.</p>
                     <div class="spec-grid">
             <figure class="spec-card"><div class="spec-figure spec-figure--grid"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's con griglia"><use href="#mcd-path"></use></svg></div><figcaption><strong>Modulo</strong><span>L'altezza dell'arco regola la luce del portale.</span></figcaption></figure>
             <figure class="spec-card"><div class="spec-figure spec-figure--space"><div class="spec-frame"><svg class="" viewBox="-50 -50 400 300" role="img" aria-label="McDonald's con area di rispetto"><use href="#mcd-path"></use></svg></div></div><figcaption><strong>Area di rispetto</strong><span>Mezza apertura dell'arco su ogni lato.</span></figcaption></figure>
@@ -118,9 +120,9 @@
 
                 <section class="doc-section">
                     <h2><span>05</span> Regola generativa</h2>
-                    <p>L'attivazione è interpolata con lerp a passo 0,08. La M riduce l'opacità a zero entro 0,55 e si abbassa di otto unità; i due archi entrano entro 0,45 e raggiungono l'apertura piena a fine transizione.</p>
-                    <p>Ogni arco scala attorno alla propria base (x = 77 e x = 200, y = 238,5): la scala orizzontale va da 0,06 a 1, quella verticale da 0,72 a 1. La parabola sorgente va da y = 2 a y = 238,5, alta 236,5 unità come il path della M; l'arco destro riceve in più una scala statica di 0,88 attorno alla stessa base.</p>
-                    <p>La profondità è isometrica: l'arco destro è traslato di (10, -34), così la scala ridotta non lo abbassa e appare più in alto e più lontano, e la copia arretrata di ciascun arco di (8, -6), con tratto più scuro. Tubo frontale e copia arretrata hanno gli stessi colori nei due archi; il bagliore resta un velo a deviazione standard 3 e opacità 0,25. Le estremità sono tagliate a filo (`butt`), non arrotondate.</p>
+                    <p>L'attivazione è interpolata con lerp a passo 0,08. Il morphing parte da zero e raggiunge uno a 0,72, con smoothstep: ciascun gobbo della M è descritto da un asse di 96 campioni che si sposta verso l'asse parabolico dell'arco. La larghezza del nastro si riduce progressivamente, così il segno resta un volume continuo per tutta la trasformazione.</p>
+                    <p>Gli assi sorgente vanno dal piede al vertice e dal vertice alla valle centrale; quelli di arrivo vanno da y = 2 a y = 238,5, alti 236,5 unità come il path della M, e sono centrati in x = 77 e x = 200. Da ogni asse si generano tre nastri chiusi: due di semilarghezza 5 (frontale e arretrato) e uno di semilarghezza 9 per il bagliore. L'attributo <code>d</code> viene riscritto a ogni frame; la M originale sfuma entro 0,22 mentre il nastro frontale sale entro 0,08, senza crossfade.</p>
+                    <p>La profondità è isometrica e cresce con lo stesso morphing: l'arco destro passa dalla trasformazione identitaria alla scala 0,88 attorno alla base (200, 238,5) più la traslazione (10, -34), così si allontana senza salti; la copia arretrata di ciascun arco scivola da zero a (8, -6), con colore più scuro. Tubo frontale e copia arretrata hanno gli stessi colori nei due archi; il bagliore resta un velo a deviazione standard 3 e opacità 0,25. Le estremità sono tagliate a filo perché i nastri sono poligoni chiusi, non tratti arrotondati.</p>
                 </section>
 
                 <section class="doc-section">
