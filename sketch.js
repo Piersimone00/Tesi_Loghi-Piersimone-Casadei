@@ -1,7 +1,22 @@
 let applePath, colaPath, mcdPath, nikePath, amazonGroup;
 let googleLetters = [];
-let googlePrism = null;
+let googleGoogol = null;
+let googleOne = null;
+let googleTail = [];
 const googleColors = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"];
+const googleTailPalette = [[251, 188, 5], [52, 168, 83], [66, 133, 244], [234, 67, 53], [251, 188, 5]];
+
+function googleTailColor(t) {
+    const scaled = (((t % 1) + 1) % 1) * 4;
+    const index = Math.min(3, Math.floor(scaled));
+    const f = scaled - index;
+    const a = googleTailPalette[index];
+    const b = googleTailPalette[index + 1];
+    const r = Math.round(a[0] + (b[0] - a[0]) * f);
+    const g = Math.round(a[1] + (b[1] - a[1]) * f);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * f);
+    return `rgb(${r}, ${g}, ${bl})`;
+}
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const XLINK_NS = "http://www.w3.org/1999/xlink";
@@ -640,7 +655,26 @@ function setupGoogle() {
             googleLetters.push(el);
         }
     });
-    googlePrism = document.getElementById('g-prism');
+    googleGoogol = document.getElementById('g-googol');
+    googleOne = document.getElementById('g-googol-1');
+    const tailGroup = document.getElementById('g-googol-tail');
+    if (tailGroup) {
+        const source = document.getElementById('o1');
+        if (source) {
+            const d = source.getAttribute('d');
+            tailGroup.innerHTML = '';
+            const count = 32;
+            const start = 96;
+            const step = 48;
+            for (let i = 0; i < count; i++) {
+                const glyph = document.createElementNS(SVG_NS, 'path');
+                glyph.setAttribute('d', d);
+                glyph.setAttribute('transform', `translate(${(start + i * step).toFixed(2)} 0)`);
+                tailGroup.appendChild(glyph);
+            }
+        }
+        googleTail = Array.from(tailGroup.querySelectorAll('path'));
+    }
 }
 
 function animateApple() {
@@ -803,13 +837,29 @@ function animateGoogle() {
     if (googleLetters.length === 0) return;
     activation.google = lerp(activation.google, hoverState.google ? 1 : 0, 0.08);
     const a = activation.google;
+    const reveal = constrain(a * 1.25, 0, 1);
+    const fade = constrain((a - 0.05) / 0.8, 0, 1);
 
-    googleLetters.forEach((letter) => {
-        letter.style.opacity = String(1 - a);
-        letter.style.transform = '';
+    googleLetters.forEach((letter, index) => {
+        if (index === 0) {
+            letter.style.opacity = String(1 - a);
+        } else if (index < 3) {
+            letter.style.opacity = '1';
+        } else {
+            letter.style.opacity = String(1 - fade);
+            letter.style.transform = `translate(${(reveal * 292).toFixed(2)}px, 0)`;
+        }
     });
 
-    if (googlePrism) {
-        googlePrism.style.opacity = String(a);
-    }
+    if (googleGoogol) googleGoogol.style.opacity = String(a);
+    if (googleOne) googleOne.style.opacity = String(constrain(a * 1.4, 0, 1));
+    googleTail.forEach((glyph, index) => {
+        const local = constrain(a * 1.3 - index * 0.012, 0, 1);
+        const norm = constrain(index / 10, 0, 1);
+        const blur = Math.pow(norm, 1.3) * 3.2;
+        const baseOpacity = 1 - norm * 0.8;
+        glyph.style.opacity = String(local * baseOpacity);
+        glyph.style.fill = googleTailColor(norm * 0.75);
+        glyph.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : 'none';
+    });
 }

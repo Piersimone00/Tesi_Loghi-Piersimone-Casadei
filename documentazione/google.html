@@ -29,11 +29,11 @@
         <header class="doc-header">
             <p class="doc-kicker">Manuale d'identità / 06</p>
             <h1>Google</h1>
-            <p class="doc-deck">A riposo il lettering è intatto; in hover le sei lettere si dissolvono e al loro posto compare un prisma di quattro facce cromatiche.</p>
+            <p class="doc-deck">A riposo il lettering è intatto; in hover la G diventa 1, le prime due o restano come zeri e la sequenza cromatica genera 32 o che si sfocano progressivamente, evocando un googol.</p>
             <ul class="doc-meta">
-                <li><strong>Regola</strong> · Wordmark e prisma a quattro facce</li>
-                <li><strong>Origine</strong> · Il lettering</li>
-                <li><strong>Stato</strong> · Il prisma</li>
+                <li><strong>Regola</strong> · G → 1 + 32 o</li>
+                <li><strong>Origine</strong> · Googol</li>
+                <li><strong>Stato</strong> · Sfumatura digitale</li>
             </ul>
         </header>
 
@@ -43,10 +43,25 @@
                 <div class="preview-card" id="anteprima-full">
                     <a class="preview-expand" href="#anteprima-full">Ingrandisci</a>
                     <a class="preview-collapse" href="#anteprima">Chiudi</a>
-                    <div class="preview-stage"><svg id="google-logo" overflow="visible" width="220" height="80" viewBox="0 0 300 100">
+                    <div class="preview-stage"><svg id="google-logo" overflow="visible" width="220" height="80" viewBox="0 0 370 100">
+                <defs>
+                    <clipPath id="g-flag-clip">
+                        <rect x="-10" y="-10" width="62" height="41" />
+                    </clipPath>
+                    <linearGradient id="g-tail-fade-gradient" x1="300" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#ffffff" />
+                        <stop offset="0.25" stop-color="#ffffff" />
+                        <stop offset="1" stop-color="#000000" />
+                    </linearGradient>
+                    <mask id="g-tail-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="100">
+                        <rect x="0" y="0" width="640" height="100" fill="url(#g-tail-fade-gradient)" />
+                    </mask>
+                </defs>
                 <g id="google-group" transform="translate(10, 10)">
-                    <path id="g1" fill="#4285F4"
+                    <g id="g1">
+                        <path id="g-shape" fill="#4285F4"
                         d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z" />
+                    </g>
                     <path id="o1" fill="#EA4335"
                         d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" />
                     <path id="o2" fill="#FBBC05"
@@ -56,15 +71,16 @@
                     <path id="l1" fill="#34A853" d="M225 3v65h-9.5V3h9.5z" />
                     <path id="e1" fill="#EA4335"
                         d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" />
-                    <g id="g-prism" opacity="0" style="pointer-events:none;">
-                        <polygon id="gp1" fill="#4285F4" points="150,4 214,45 150,45" />
-                        <polygon id="gp2" fill="#EA4335" points="214,45 150,86 150,45" />
-                        <polygon id="gp3" fill="#FBBC05" points="150,86 86,45 150,45" />
-                        <polygon id="gp4" fill="#34A853" points="86,45 150,4 150,45" />
+                    <g id="g-googol" opacity="0" style="pointer-events:none;">
+                        <g id="g-googol-1">
+                            <use id="g-googol-1-flag" href="#g-shape" clip-path="url(#g-flag-clip)" />
+                            <rect id="g-googol-1-stem" x="34.75" y="3" width="9.5" height="65" fill="#4285F4" />
+                        </g>
+                        <g id="g-googol-tail" mask="url(#g-tail-fade)"></g>
                     </g>
                 </g>
             </svg></div>
-                    <p class="preview-caption">Anteprima live · <strong>Wordmark e prisma a quattro facce</strong></p>
+                    <p class="preview-caption">Anteprima live · <strong>G → 1 + 32 o</strong></p>
                     <p class="preview-note">Passa il puntatore sul segno per attivare la trasformazione.</p>
                     <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #4285F4"></span><span style="background: #EA4335"></span><span style="background: #FBBC05"></span><span style="background: #34A853;"></span></div>
                 </div>
@@ -74,9 +90,9 @@
 
                 <section class="doc-section">
                     <h2><span>01</span> Il principio</h2>
-                    <p>Il prisma non raffigura la luce: organizza i quattro colori del wordmark in una geometria stabile. Le quattro facce sono triangoli adiacenti che compongono il rombo.</p>
-                    <p>Il passaggio è un crossfade: le lettere vanno a opacità zero e il gruppo del prisma sale a uno. Non ci sono rifrazioni né reazioni al cursore.</p>
-                    <p>Al rientro il wordmark riappare. La sequenza cromatica resta la stessa: blu, rosso, giallo, verde.</p>
+                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la G si svuota: la parentesi superiore resta come bandierina del 1, il corpo diventa un tratto verticale. Le prime due o restano come zeri.</p>
+                    <p>Dopo le due o il sistema genera 32 o aggiuntive, staccate dallo stesso intervallo che separa le due o del wordmark. I quattro colori del logo si susseguono in una sfumatura continua e la sequenza si sfoca progressivamente, suggerendo l'espansione verso un numero enorme.</p>
+                    <p>Il resto del wordmark scivola verso destra e si dissolve: il segno resta leggibile come logo a riposo e come idea di googol nell'interazione.</p>
                 </section>
 
                 <section class="doc-section">
@@ -93,11 +109,11 @@
                     <h2><span>03</span> Sistema e declinazioni</h2>
                     <p>Ogni voce segue la stessa sequenza: costruzione, area di rispetto, taglia minima, valori cromatici e stati. La forma non viene mai ridisegnata; cambia soltanto il modo in cui viene letta.</p>
                     <div class="spec-grid">
-            <figure class="spec-card"><div class="spec-figure spec-figure--grid"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google con griglia"><use href="#google-group"></use></svg></div><figcaption><strong>Modulo</strong><span>Rombo diviso in quattro facce triangolari.</span></figcaption></figure>
-            <figure class="spec-card"><div class="spec-figure spec-figure--space"><div class="spec-frame"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google con area di rispetto"><use href="#google-group"></use></svg></div></div><figcaption><strong>Area di rispetto</strong><span>Mezza faccia libera su ogni lato.</span></figcaption></figure>
-            <figure class="spec-card"><div class="spec-figure spec-figure--sizes"><span class="spec-size" style="width:28px"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google a 28 pixel"><use href="#google-group"></use></svg></span><span class="spec-size" style="width:40px"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google a 40 pixel"><use href="#google-group"></use></svg></span><span class="spec-size" style="width:64px"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google a 64 pixel"><use href="#google-group"></use></svg></span></div><figcaption><strong>Taglia minima</strong><span>28 · 40 · 64 px</span></figcaption></figure>
-            <figure class="spec-card"><div class="spec-figure spec-figure--values"><span class="spec-value spec-value--ink"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google pieno"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--reverse"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google inverso"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--flat"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google piatto"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--gray"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google grigio"><use href="#google-group"></use></svg></span></div><figcaption><strong>Valori</strong><span>Colore · inverso · monocromo · grigio</span></figcaption></figure>
-            <figure class="spec-card"><div class="spec-figure spec-figure--states"><span class="spec-state spec-state--riposo"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in riposo"><use href="#google-group"></use></svg></span><span class="spec-state spec-state--attivazione"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in attivazione"><use href="#google-group"></use></svg></span><span class="spec-state spec-state--rientro"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in rientro"><use href="#google-group"></use></svg></span></div><figcaption><strong>Stati</strong><span>Parola · prisma · parola.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--grid"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google con griglia"><use href="#google-group"></use></svg></div><figcaption><strong>Modulo</strong><span>1, due o originali e 32 o generate.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--space"><div class="spec-frame"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google con area di rispetto"><use href="#google-group"></use></svg></div></div><figcaption><strong>Area di rispetto</strong><span>Un modulo libero attorno alla sequenza.</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--sizes"><span class="spec-size" style="width:28px"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google a 28 pixel"><use href="#google-group"></use></svg></span><span class="spec-size" style="width:40px"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google a 40 pixel"><use href="#google-group"></use></svg></span><span class="spec-size" style="width:64px"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google a 64 pixel"><use href="#google-group"></use></svg></span></div><figcaption><strong>Taglia minima</strong><span>28 · 40 · 64 px</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--values"><span class="spec-value spec-value--ink"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google pieno"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--reverse"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google inverso"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--flat"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google piatto"><use href="#google-group"></use></svg></span><span class="spec-value spec-value--gray"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google grigio"><use href="#google-group"></use></svg></span></div><figcaption><strong>Valori</strong><span>Colore · inverso · monocromo · grigio</span></figcaption></figure>
+            <figure class="spec-card"><div class="spec-figure spec-figure--states"><span class="spec-state spec-state--riposo"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in riposo"><use href="#google-group"></use></svg></span><span class="spec-state spec-state--attivazione"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in attivazione"><use href="#google-group"></use></svg></span><span class="spec-state spec-state--rientro"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in rientro"><use href="#google-group"></use></svg></span></div><figcaption><strong>Stati</strong><span>Google · googol · Google.</span></figcaption></figure>
                     </div>
                 </section>
 
@@ -105,32 +121,32 @@
                     <h2><span>04</span> Applicazioni</h2>
                     <p>Le applicazioni seguono il metodo dei manuali tecnici: carta, insegna, veicolo, editoria, schermo e confezione. Ogni scena utilizza lo stesso segno sorgente.</p>
                     <div class="application-grid">
-            <figure class="scene scene--letterhead"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Pagina risultati"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Pagina risultati</strong><span>Il prisma come testata dei risultati.</span></figcaption></figure>
-            <figure class="scene scene--sign"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Icona app"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Icona app</strong><span>Una sola faccia cromatica per il quadrato.</span></figcaption></figure>
-            <figure class="scene scene--vehicle"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Insegna"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Insegna</strong><span>Moduli colorati su pannello modulare.</span></figcaption></figure>
-            <figure class="scene scene--cover"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Presentazione"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Presentazione</strong><span>La griglia guida l'impaginazione.</span></figcaption></figure>
-            <figure class="scene scene--screen"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Poster"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Poster</strong><span>Rombo grande a tutta superficie.</span></figcaption></figure>
-            <figure class="scene scene--plate"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google applicato: Manuale"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Manuale</strong><span>Quattro facce come scala cromatica.</span></figcaption></figure>
+            <figure class="scene scene--letterhead"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google applicato: Pagina risultati"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Pagina risultati</strong><span>La sequenza 1 e o suggerisce la scala.</span></figcaption></figure>
+            <figure class="scene scene--sign"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google applicato: Icona app"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Icona app</strong><span>Solo 1 e 00 nella versione compatta.</span></figcaption></figure>
+            <figure class="scene scene--vehicle"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google applicato: Insegna"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Insegna</strong><span>La coda sfocata resta leggibile a distanza.</span></figcaption></figure>
+            <figure class="scene scene--cover"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google applicato: Presentazione"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Presentazione</strong><span>Il googol diventa dato visivo.</span></figcaption></figure>
+            <figure class="scene scene--screen"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google applicato: Poster"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Poster</strong><span>La fila di zeri occupa la griglia.</span></figcaption></figure>
+            <figure class="scene scene--plate"><div class="scene-art"><span class="scene-title">Google</span><div class="scene-mark"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google applicato: Manuale"><use href="#google-group"></use></svg></div><div class="scene-lines"></div></div><figcaption><strong>Manuale</strong><span>I quattro colori scandiscono la fila di o.</span></figcaption></figure>
                     </div>
                 </section>
 
                 <section class="doc-section">
                     <h2><span>05</span> Regola generativa</h2>
-                    <p>Ogni glifo riceve opacità decrescente con l'attivazione; il gruppo del prisma riceve l'opacità complementare. Le transform delle lettere restano nulle.</p>
-                    <p>Le facce non si muovono: sono quattro triangoli che condividono il centro del rombo, quindi non generano sovrapposizioni né giunture visibili.</p>
-                    <p>L'attivazione è interpolata con lo stesso passo usato dalle altre card, così la comparsa del prisma non appare istantanea.</p>
+                    <p>In hover la G si dissolve e compare un 1 costruito dalla sua parentesi superiore, con un tratto verticale; le prime due o restano visibili come 00. Le lettere restanti scivolano verso destra e si dissolvono.</p>
+                    <p>Dopo le prime due o vengono generate 32 o aggiuntive, staccate da un intervallo di 3,5 unità come nel wordmark. I quattro colori Google sfumano dal giallo al verde, al blu e al rosso; la trasparenza diminuisce verso la coda e una sfocatura crescente suggerisce l'idea di un numero che continua oltre lo schermo.</p>
+                    <p>L'interpolazione è continua, come negli altri loghi: il passaggio non scatta, ma emerge gradualmente dal wordmark originale.</p>
                 </section>
 
                 <section class="doc-section">
                     <h2><span>06</span> Usi non ammessi</h2>
                     <p>Le modifiche arbitrarie qui sotto sono escluse perché rompono la relazione tra misura e significato. La deformazione ammessa è sempre governata da una regola.</p>
                     <div class="misuse-grid">
-            <figure class="misuse"><div class="misuse-art misuse--stretch"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Stiramento"><use href="#google-group"></use></svg></div><figcaption>Stiramento</figcaption></figure>
-            <figure class="misuse"><div class="misuse-art misuse--rotate"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Rotazione"><use href="#google-group"></use></svg></div><figcaption>Rotazione</figcaption></figure>
-            <figure class="misuse"><div class="misuse-art misuse--boxed"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Contorno obbligato"><use href="#google-group"></use></svg></div><figcaption>Contorno obbligato</figcaption></figure>
-            <figure class="misuse"><div class="misuse-art misuse--pattern"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Sovrapposizione a trama"><use href="#google-group"></use></svg></div><figcaption>Sovrapposizione a trama</figcaption></figure>
-            <figure class="misuse"><div class="misuse-art misuse--mirror"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Specularità"><use href="#google-group"></use></svg></div><figcaption>Specularità</figcaption></figure>
-            <figure class="misuse"><div class="misuse-art misuse--skew"><svg class="" viewBox="0 0 300 100" role="img" aria-label="Google in uso non corretto: Tagli obliqui"><use href="#google-group"></use></svg></div><figcaption>Tagli obliqui</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--stretch"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in uso non corretto: Stiramento"><use href="#google-group"></use></svg></div><figcaption>Stiramento</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--rotate"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in uso non corretto: Rotazione"><use href="#google-group"></use></svg></div><figcaption>Rotazione</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--boxed"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in uso non corretto: Contorno obbligato"><use href="#google-group"></use></svg></div><figcaption>Contorno obbligato</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--pattern"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in uso non corretto: Sovrapposizione a trama"><use href="#google-group"></use></svg></div><figcaption>Sovrapposizione a trama</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--mirror"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in uso non corretto: Specularità"><use href="#google-group"></use></svg></div><figcaption>Specularità</figcaption></figure>
+            <figure class="misuse"><div class="misuse-art misuse--skew"><svg class="" viewBox="0 0 370 100" role="img" aria-label="Google in uso non corretto: Tagli obliqui"><use href="#google-group"></use></svg></div><figcaption>Tagli obliqui</figcaption></figure>
                     </div>
                 </section>
 
