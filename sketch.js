@@ -32,7 +32,6 @@ let appleNodes = [];
 let colaWhole = null;
 let colaCut = null;
 let colaLeaf = null;
-let colaLeafHalves = [];
 let colaLeafVeins = null;
 let mcdArches = [];
 let mcdArchesGroup = null;
@@ -432,7 +431,6 @@ function setupCola() {
     colaCut = svg.querySelector('#cola-o-cut');
     colaLeaf = svg.querySelector('#cola-leaf');
     colaLeafVeins = svg.querySelector('.cola-leaf-veins');
-    colaLeafHalves = Array.from(svg.querySelectorAll('.cola-leaf-half'));
 
     moveToDefs(svg, colaPath);
 }
@@ -748,17 +746,11 @@ function animateCola() {
     const cut = constrain(a / 0.55, 0, 1);
     const open = constrain((a - 0.25) / 0.75, 0, 1);
     const sway = sin(frameCount * 0.035);
-    const flutter = sin(frameCount * 0.06 + 0.8);
+    const transform = `translate(108 93) rotate(${(33 + sway * 2 * a).toFixed(2)}) scale(${cut.toFixed(3)})`;
 
-    colaCut.setAttribute('transform', `scale(${cut.toFixed(3)})`);
+    colaCut.setAttribute('transform', transform);
     colaLeaf.setAttribute('opacity', cut.toFixed(3));
-    colaLeaf.setAttribute('transform', `translate(112 89) rotate(${(33 + sway * 2 * a).toFixed(2)})`);
-
-    colaLeafHalves.forEach((half, index) => {
-        const dir = index === 0 ? 1 : -1;
-        const angle = dir * 34 * (1 - open) + dir * sway * 2 * a + flutter * 1.5 * a;
-        half.setAttribute('transform', `rotate(${angle.toFixed(2)} 0 52)`);
-    });
+    colaLeaf.setAttribute('transform', transform);
 
     if (colaLeafVeins) {
         colaLeafVeins.setAttribute('opacity', open.toFixed(3));
