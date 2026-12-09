@@ -323,54 +323,281 @@ function setupApple() {
                 ordered.push({ target: item.point, index: item.index, pin: pin, side: side, rank: position });
             });
         });
-        ordered.forEach((branchData, index) => {
+        function appleSegs(pts) { const segs = []; for (let i = 0; i < pts.length - 1; i++) segs.push([pts[i], pts[i + 1]]); return segs; }
+        function appleOrient(p, q, r) { return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x); }
+        function appleCross(a, b, c, d) { const o1 = appleOrient(a, b, c), o2 = appleOrient(a, b, d), o3 = appleOrient(c, d, a), o4 = appleOrient(c, d, b); const s1 = Math.sign(o1), s2 = Math.sign(o2), s3 = Math.sign(o3), s4 = Math.sign(o4); return s1 !== 0 && s2 !== 0 && s3 !== 0 && s4 !== 0 && s1 !== s2 && s3 !== s4; }
+        function appleDistPointSeg(p, a, b) { const vx = b.x - a.x, vy = b.y - a.y; const c2 = vx * vx + vy * vy; let t = c2 ? ((p.x - a.x) * vx + (p.y - a.y) * vy) / c2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - (a.x + t * vx), p.y - (a.y + t * vy)); }
+        function appleSegDist(a, b, c, d) { let min = Infinity; for (const t of [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]) { const p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; min = Math.min(min, appleDistPointSeg(p, c, d)); const q = { x: c.x + (d.x - c.x) * t, y: c.y + (d.y - c.y) * t }; min = Math.min(min, appleDistPointSeg(q, a, b)); } return Math.min(min, appleDistPointSeg(a, c, d), appleDistPointSeg(b, c, d), appleDistPointSeg(c, a, b), appleDistPointSeg(d, a, b)); }
+        function appleInside(pts) {
+            for (let i = 0; i < pts.length - 1; i++) {
+                const a2 = pts[i], b2 = pts[i + 1];
+                for (let t = 0.05; t < 1; t += 0.05) {
+                    const p = { x: a2.x + (b2.x - a2.x) * t, y: a2.y + (b2.y - a2.y) * t };
+                    if (!applePath.isPointInFill(new DOMPoint(p.x, p.y))) return false;
+                }
+            }
+            return true;
+        }
+        function appleScore(pts, others) {
+            let minD = Infinity, crosses = 0, near = 0;
+            const segs = appleSegs(pts);
+            for (let oi = 0; oi < others.length; oi++) {
+                const osegs = appleSegs(others[oi]);
+                for (let i = 0; i < segs.length; i++) {
+                    for (let j = 0; j < osegs.length; j++) {
+                        const A = segs[i][0], B = segs[i][1], C = osegs[j][0], D = osegs[j][1];
+                        const shared = [A, B].some(p => [C, D].some(q => Math.hypot(p.x - q.x, p.y - q.y) < 1.5));
+                        if (shared) continue;
+                        if (appleCross(A, B, C, D)) crosses++;
+                        const dmin = appleSegDist(A, B, C, D);
+                        if (dmin < minD) minD = dmin;
+                        if (dmin < 8) near++;
+                    }
+                }
+            }
+            if (others.length === 0) minD = 999;
+            return { crosses: crosses, near: near, minD: minD };
+        }
+        function applePush(out, pts) {
+            const clean = [pts[0]];
+            for (let i = 1; i < pts.length; i++) { const p = pts[i], q = clean[clean.length - 1]; if (Math.hypot(p.x - q.x, p.y - q.y) > 0.2) clean.push(p); }
+            if (clean.length >= 2) out.push(clean);
+        }
+        function appleCandidates(branchData) {
             const target = branchData.target;
+            const pinStart = branchData.pin.point;
+            const out = [];
+            const dx0 = target.x - pinStart.x, dy0 = target.y - pinStart.y;
+            const sx0 = dx0 === 0 ? 1 : Math.sign(dx0);
+            const sy0 = dy0 === 0 ? 1 : Math.sign(dy0);
+            for (let extra = 0; extra < 90; extra++) {
+                const busLength = 18 + branchData.rank * 10 + extra * 4;
+                let busEnd;
+                if (branchData.side === 'right') busEnd = { x: pinStart.x + busLength, y: pinStart.y };
+                else if (branchData.side === 'left') busEnd = { x: pinStart.x - busLength, y: pinStart.y };
+                else if (branchData.side === 'top') busEnd = { x: pinStart.x, y: pinStart.y - busLength };
+                else busEnd = { x: pinStart.x, y: pinStart.y + busLength };
+                const dx = target.x - busEnd.x;
+                const dy = target.y - busEnd.y;
+                const sx = dx === 0 ? sx0 : Math.sign(dx);
+                const sy = dy === 0 ? sy0 : Math.sign(dy);
+                const minFinal = 24;
+                if (branchData.side === 'right' || branchData.side === 'left') {
+                    const availX = Math.max(0, Math.abs(dx) - minFinal);
+                    const diag = Math.min(Math.abs(dy), availX);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: target.y - sy * diag }, { x: busEnd.x + sx * diag, y: target.y }, target]);
+                    const diag2 = Math.min(Math.abs(dx), Math.max(0, Math.abs(dy) - minFinal));
+                    applePush(out, [pinStart, busEnd, { x: target.x - sx * diag2, y: busEnd.y }, { x: target.x, y: busEnd.y + sy * diag2 }, target]);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: target.y }, target]);
+                    applePush(out, [pinStart, busEnd, { x: target.x, y: busEnd.y }, target]);
+                    const jog = 10 + (extra % 12) * 8;
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: busEnd.y + sy * jog }, { x: target.x, y: busEnd.y + sy * jog }, target]);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: busEnd.y - sy * jog }, { x: target.x, y: busEnd.y - sy * jog }, target]);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: target.y + (extra%2===0?1:-1)*(20+extra*2) }, { x: target.x, y: target.y + (extra%2===0?1:-1)*(20+extra*2) }, target]);
+                    const midY = busEnd.y + sy * Math.min(Math.abs(dy) * 0.35, 40 + extra * 2);
+                    const midX = busEnd.x + sx * Math.min(Math.abs(dx) * 0.35, 30 + extra * 2);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: midY }, { x: busEnd.x + sx * Math.abs(target.y - midY), y: target.y }, target]);
+                    applePush(out, [pinStart, busEnd, { x: midX, y: busEnd.y }, { x: midX, y: target.y - sy * Math.abs(target.x - midX) }, { x: target.x, y: target.y }, target]);
+                } else {
+                    const availY = Math.max(0, Math.abs(dy) - minFinal);
+                    const diag = Math.min(Math.abs(dx), availY);
+                    applePush(out, [pinStart, busEnd, { x: target.x - sx * diag, y: busEnd.y }, { x: target.x, y: busEnd.y + sy * diag }, target]);
+                    const diag2 = Math.min(Math.abs(dy), Math.max(0, Math.abs(dx) - minFinal));
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: target.y - sy * diag2 }, { x: busEnd.x + sx * diag2, y: target.y }, target]);
+                    applePush(out, [pinStart, busEnd, { x: target.x, y: busEnd.y }, target]);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: target.y }, target]);
+                    const jog = 10 + (extra % 10) * 8;
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x + sx * jog, y: busEnd.y }, { x: busEnd.x + sx * jog, y: target.y }, target]);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x - sx * jog, y: busEnd.y }, { x: busEnd.x - sx * jog, y: target.y }, target]);
+                    const midX = busEnd.x + sx * Math.min(Math.abs(dx) * 0.35, 40 + extra * 2);
+                    const midY = busEnd.y + sy * Math.min(Math.abs(dy) * 0.35, 30 + extra * 2);
+                    applePush(out, [pinStart, busEnd, { x: midX, y: busEnd.y }, { x: target.x, y: busEnd.y + sy * Math.abs(target.x - midX) }, target]);
+                    applePush(out, [pinStart, busEnd, { x: busEnd.x, y: midY }, { x: target.x - sx * Math.abs(target.y - midY), y: midY }, { x: target.x, y: target.y }, target]);
+                }
+            }
+            return out;
+        }
+        function applePick(branchData, others) {
+            const candidates = appleCandidates(branchData).filter(appleInside);
+            const pool = candidates.length ? candidates : appleCandidates(branchData);
+            let best = null;
+            for (let i = 0; i < pool.length; i++) {
+                const pts = pool[i];
+                const score = appleScore(pts, others);
+                const metric = score.crosses * 1000000 + score.near * 2000 - score.minD;
+                if (!best || metric < best.metric) best = { pts: pts, metric: metric, score: score };
+            }
+            return best ? best.pts : [branchData.pin.point, branchData.target];
+        }
+        const sideOrder = { left: 0, top: 1, right: 2, bottom: 3 };
+        const orderedForRoute = ordered.slice().sort((a, b) => {
+            if (sideOrder[a.side] !== sideOrder[b.side]) return sideOrder[a.side] - sideOrder[b.side];
+            if (a.side === 'left' || a.side === 'right') return a.target.y - b.target.y || a.rank - b.rank;
+            return a.target.x - b.target.x || a.rank - b.rank;
+        });
+        const chosenByIndex = new Map();
+        let placed = [];
+        orderedForRoute.forEach((branchData) => {
+            const chosen = applePick(branchData, placed);
+            chosenByIndex.set(branchData.index, chosen);
+            placed.push(chosen);
+        });
+        for (let pass = 0; pass < 18; pass++) {
+            let changed = false;
+            for (let k = 0; k < orderedForRoute.length; k++) {
+                const bd = orderedForRoute[k];
+                const others = orderedForRoute.filter((_, i) => i !== k).map(o => chosenByIndex.get(o.index));
+                const cur = chosenByIndex.get(bd.index);
+                const curScore = appleScore(cur, others);
+                if (curScore.crosses === 0 && curScore.near === 0 && curScore.minD >= 8) continue;
+                const next = applePick(bd, others);
+                const nextScore = appleScore(next, others);
+                const curM = curScore.crosses * 1000000 + curScore.near * 2000 - curScore.minD;
+                const nextM = nextScore.crosses * 1000000 + nextScore.near * 2000 - nextScore.minD;
+                if (nextM < curM - 0.01) { chosenByIndex.set(bd.index, next); changed = true; }
+            }
+            if (!changed) break;
+        }
+        for (let pass = 0; pass < 20; pass++) {
+            let changed = false;
+            for (let i = 0; i < orderedForRoute.length; i++) {
+                for (let j = i + 1; j < orderedForRoute.length; j++) {
+                    const bi = orderedForRoute[i];
+                    const bj = orderedForRoute[j];
+                    const pi = chosenByIndex.get(bi.index);
+                    const pj = chosenByIndex.get(bj.index);
+                    const pairScore = appleScore(pi, [pj]);
+                    if (pairScore.crosses === 0 && pairScore.near === 0) continue;
+                    const others = orderedForRoute.filter((_, k) => k !== i && k !== j).map(o => chosenByIndex.get(o.index));
+                    const candsI = appleCandidates(bi).filter(appleInside);
+                    const candsJ = appleCandidates(bj).filter(appleInside);
+                    const poolI = candsI.length ? candsI : appleCandidates(bi);
+                    const poolJ = candsJ.length ? candsJ : appleCandidates(bj);
+                    let best = null;
+                    const limI = Math.min(poolI.length, 120);
+                    const limJ = Math.min(poolJ.length, 120);
+                    for (let ci = 0; ci < limI; ci++) {
+                        const siBase = appleScore(poolI[ci], others);
+                        if (siBase.crosses > 0) continue;
+                        for (let cj = 0; cj < limJ; cj++) {
+                            const sjBase = appleScore(poolJ[cj], others);
+                            if (sjBase.crosses > 0) continue;
+                            const si = appleScore(poolI[ci], others.concat([poolJ[cj]]));
+                            const sj = appleScore(poolJ[cj], others.concat([poolI[ci]]));
+                            const metric = (si.crosses + sj.crosses) * 1000000 + (si.near + sj.near) * 2000 - Math.min(si.minD, sj.minD);
+                            if (!best || metric < best.metric) best = { ci: ci, cj: cj, metric: metric };
+                        }
+                    }
+                    if (!best) {
+                        for (let ci = 0; ci < limI; ci++) {
+                            const siBase = appleScore(poolI[ci], others);
+                            if (siBase.crosses > 2) continue;
+                            for (let cj = 0; cj < limJ; cj++) {
+                                const sjBase = appleScore(poolJ[cj], others);
+                                if (sjBase.crosses > 2) continue;
+                                const si = appleScore(poolI[ci], others.concat([poolJ[cj]]));
+                                const sj = appleScore(poolJ[cj], others.concat([poolI[ci]]));
+                                const metric = (si.crosses + sj.crosses) * 1000000 + (si.near + sj.near) * 2000 - Math.min(si.minD, sj.minD);
+                                if (!best || metric < best.metric) best = { ci: ci, cj: cj, metric: metric };
+                            }
+                        }
+                    }
+                    if (best) {
+                        const ni = poolI[best.ci];
+                        const nj = poolJ[best.cj];
+                        const curSi = appleScore(pi, others.concat([pj]));
+                        const curSj = appleScore(pj, others.concat([pi]));
+                        const curMetric = (curSi.crosses + curSj.crosses) * 1000000 + (curSi.near + curSj.near) * 2000 - Math.min(curSi.minD, curSj.minD);
+                        if (best.metric < curMetric - 0.01) {
+                            chosenByIndex.set(bi.index, ni);
+                            chosenByIndex.set(bj.index, nj);
+                            changed = true;
+                        }
+                    }
+                }
+            }
+            if (!changed) break;
+        }
+        for (let fix = 0; fix < 80; fix++) {
+            let anyCross = false;
+            for (let i = 0; i < orderedForRoute.length; i++) {
+                for (let j = i + 1; j < orderedForRoute.length; j++) {
+                    const bi = orderedForRoute[i];
+                    const bj = orderedForRoute[j];
+                    const pi = chosenByIndex.get(bi.index);
+                    const pj = chosenByIndex.get(bj.index);
+                    const pair = appleScore(pi, [pj]);
+                    if (pair.crosses === 0) continue;
+                    anyCross = true;
+                    const others = orderedForRoute.filter((_, k) => k !== i && k !== j).map(o => chosenByIndex.get(o.index));
+                    const poolI = (appleCandidates(bi).filter(appleInside));
+                    const poolJ = (appleCandidates(bj).filter(appleInside));
+                    const listI = poolI.length ? poolI : appleCandidates(bi);
+                    const listJ = poolJ.length ? poolJ : appleCandidates(bj);
+                    let best = null;
+                    for (let ci = 0; ci < listI.length; ci++) {
+                        for (let cj = 0; cj < listJ.length; cj++) {
+                            const si = appleScore(listI[ci], others.concat([listJ[cj]]));
+                            const sj = appleScore(listJ[cj], others.concat([listI[ci]]));
+                            const metric = (si.crosses + sj.crosses) * 1000000 + (si.near + sj.near) * 1000 - Math.min(si.minD, sj.minD);
+                            if (!best || metric < best.metric) best = { ci: ci, cj: cj, metric: metric };
+                        }
+                    }
+                    if (best) {
+                        const ni = listI[best.ci];
+                        const nj = listJ[best.cj];
+                        const curSi = appleScore(pi, others.concat([pj]));
+                        const curSj = appleScore(pj, others.concat([pi]));
+                        const curMetric = (curSi.crosses + curSj.crosses) * 1000000 + (curSi.near + curSj.near) * 1000 - Math.min(curSi.minD, curSj.minD);
+                        if (best.metric <= curMetric) {
+                            chosenByIndex.set(bi.index, ni);
+                            chosenByIndex.set(bj.index, nj);
+                        }
+                    }
+                }
+            }
+            if (!anyCross) break;
+        }
+        for (let fix = 0; fix < 120; fix++) {
+            let totalCross = 0;
+            for (let i = 0; i < orderedForRoute.length; i++) {
+                const bi = orderedForRoute[i];
+                const pi = chosenByIndex.get(bi.index);
+                const others = orderedForRoute.filter((_, k) => k !== i).map(o => chosenByIndex.get(o.index));
+                const cur = appleScore(pi, others);
+                totalCross += cur.crosses;
+                if (cur.crosses === 0) continue;
+                const pool = (appleCandidates(bi).filter(appleInside));
+                const list = pool.length ? pool : appleCandidates(bi);
+                let best = null;
+                for (let c = 0; c < list.length; c++) {
+                    const sc = appleScore(list[c], others);
+                    const metric = sc.crosses * 1000000 + sc.near * 1000 - sc.minD;
+                    if (!best || metric < best.metric) best = { c: c, metric: metric };
+                }
+                if (best) {
+                    const curM = cur.crosses * 1000000 + cur.near * 1000 - cur.minD;
+                    if (best.metric <= curM) chosenByIndex.set(bi.index, list[best.c]);
+                }
+            }
+            if (totalCross === 0) break;
+        }
+        orderedForRoute.forEach((bd) => {
+            const others = orderedForRoute.filter(o => o.index !== bd.index).map(o => chosenByIndex.get(o.index));
+            const cur = chosenByIndex.get(bd.index);
+            const curScore = appleScore(cur, others);
+            if (curScore.crosses === 0 && curScore.near === 0) return;
+            const next = applePick(bd, others);
+            const nextScore = appleScore(next, others);
+            const curM = curScore.crosses * 1000000 + curScore.near * 2000 - curScore.minD;
+            const nextM = nextScore.crosses * 1000000 + nextScore.near * 2000 - nextScore.minD;
+            if (nextM < curM) chosenByIndex.set(bd.index, next);
+        });
+        ordered.forEach((branchData, index) => {
             const start = branchData.pin.point;
-            const busLength = 26 + branchData.rank * 12;
-            let busEnd;
-            if (branchData.side === 'right') {
-                busEnd = { x: start.x + busLength, y: start.y };
-            } else if (branchData.side === 'left') {
-                busEnd = { x: start.x - busLength, y: start.y };
-            } else if (branchData.side === 'top') {
-                busEnd = { x: start.x, y: start.y - busLength };
-            } else {
-                busEnd = { x: start.x, y: start.y + busLength };
-            }
-            const previous = appleNodes[(branchData.index - 1 + 29) % 29].point;
-            const next = appleNodes[(branchData.index + 1) % 29].point;
-            let normalX = -(next.y - previous.y);
-            let normalY = next.x - previous.x;
-            if (normalX * (center.x - target.x) + normalY * (center.y - target.y) < 0) {
-                normalX = -normalX;
-                normalY = -normalY;
-            }
-            const finalDir = Math.abs(normalX) >= Math.abs(normalY)
-                ? { x: -Math.sign(normalX), y: 0 }
-                : { x: 0, y: -Math.sign(normalY) };
-            const rawX = target.x - busEnd.x;
-            const rawY = target.y - busEnd.y;
-            let finalLength = 30;
-            if ((branchData.side === 'right' || branchData.side === 'left') && finalDir.x !== 0) {
-                const diagBudget = Math.max(12, Math.min(Math.abs(rawY) - 12, Math.abs(rawX) - 30));
-                finalLength = Math.max(30, Math.abs(rawX) - diagBudget);
-            } else if ((branchData.side === 'top' || branchData.side === 'bottom') && finalDir.y !== 0) {
-                const diagBudget = Math.max(12, Math.min(Math.abs(rawX) - 12, Math.abs(rawY) - 30));
-                finalLength = Math.max(30, Math.abs(rawY) - diagBudget);
-            }
-            const approach = { x: target.x - finalDir.x * finalLength, y: target.y - finalDir.y * finalLength };
-            const remX = approach.x - busEnd.x;
-            const remY = approach.y - busEnd.y;
-            let laneEnd;
-            if (branchData.side === 'right' || branchData.side === 'left') {
-                const diag = Math.abs(remX);
-                laneEnd = { x: busEnd.x, y: approach.y - Math.sign(remY) * diag };
-            } else {
-                const diag = Math.abs(remY);
-                laneEnd = { x: approach.x - Math.sign(remX) * diag, y: busEnd.y };
-            }
-            const diagPoint = approach;
-            const d = `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} L ${busEnd.x.toFixed(2)} ${busEnd.y.toFixed(2)} L ${laneEnd.x.toFixed(2)} ${laneEnd.y.toFixed(2)} L ${diagPoint.x.toFixed(2)} ${diagPoint.y.toFixed(2)} L ${target.x.toFixed(2)} ${target.y.toFixed(2)}`;
+            const chosen = chosenByIndex.get(branchData.index);
+            const laneEnd = chosen[Math.min(2, chosen.length - 2)];
+            const d = `M ${chosen.map(pt => pt.x.toFixed(2) + ' ' + pt.y.toFixed(2)).join(' L ')}`;
 
             const glow = document.createElementNS(SVG_NS, 'path');
             glow.setAttribute('d', d);
@@ -535,12 +762,33 @@ function setupNike() {
 
     const sourceLength = nikePath.getTotalLength();
     const targetLength = target.getTotalLength();
+
+    const tipFraction = (path, length) => {
+        let bestT = 0;
+        let bestX = -Infinity;
+        const steps = 600;
+        for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const point = path.getPointAtLength(t * length);
+            if (point.x > bestX) {
+                bestX = point.x;
+                bestT = t;
+            }
+        }
+        return bestT;
+    };
+    const sourceTip = tipFraction(nikePath, sourceLength);
+    const targetTip = tipFraction(target, targetLength);
+
     const sourcePoints = [];
     const targetPoints = [];
     for (let i = 0; i < NIKE_WING_SAMPLES; i++) {
-        const t = i / NIKE_WING_SAMPLES;
-        sourcePoints.push(nikePath.getPointAtLength(t * sourceLength));
-        targetPoints.push(target.getPointAtLength(t * targetLength));
+        const s = i / NIKE_WING_SAMPLES;
+        const u = s <= sourceTip
+            ? (s / sourceTip) * targetTip
+            : targetTip + ((s - sourceTip) / (1 - sourceTip)) * (1 - targetTip);
+        sourcePoints.push(nikePath.getPointAtLength(s * sourceLength));
+        targetPoints.push(target.getPointAtLength(u * targetLength));
     }
 
     nikeMorph = { el: wing, sourceD, targetD, sourcePoints, targetPoints };
@@ -746,7 +994,7 @@ function animateCola() {
     const cut = constrain(a / 0.55, 0, 1);
     const open = constrain((a - 0.25) / 0.75, 0, 1);
     const sway = sin(frameCount * 0.035);
-    const transform = `translate(108 93) rotate(${(33 + sway * 2 * a).toFixed(2)}) scale(${cut.toFixed(3)})`;
+    const transform = `translate(113 92) rotate(${(33 + sway * 2 * a).toFixed(2)}) scale(${(cut * 1.02).toFixed(3)})`;
 
     colaCut.setAttribute('transform', transform);
     colaLeaf.setAttribute('opacity', cut.toFixed(3));
