@@ -1,8 +1,9 @@
 let applePath, colaPath, mcdPath, nikePath, amazonGroup;
 let googleLetters = [];
 let googleGoogol = null;
-let googleOne = null;
+let googleMorph = null;
 let googleTail = [];
+const GOOGLE_ONE_SAMPLES = 128;
 const googleColors = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"];
 const googleTailPalette = [[251, 188, 5], [52, 168, 83], [66, 133, 244], [234, 67, 53], [251, 188, 5]];
 
@@ -915,7 +916,24 @@ function setupGoogle() {
         }
     });
     googleGoogol = document.getElementById('g-googol');
-    googleOne = document.getElementById('g-googol-1');
+
+    const gShape = document.getElementById('g-shape');
+    const gOne = document.getElementById('g-one-target');
+    if (gShape && gOne) {
+        const sourceD = gShape.getAttribute('d');
+        const targetD = gOne.getAttribute('d');
+        const sourceLength = gShape.getTotalLength();
+        const targetLength = gOne.getTotalLength();
+        const sourcePoints = [];
+        const targetPoints = [];
+        for (let i = 0; i < GOOGLE_ONE_SAMPLES; i++) {
+            const t = i / GOOGLE_ONE_SAMPLES;
+            sourcePoints.push(gShape.getPointAtLength(t * sourceLength));
+            targetPoints.push(gOne.getPointAtLength(t * targetLength));
+        }
+        googleMorph = { el: gShape, sourceD, targetD, sourcePoints, targetPoints };
+    }
+
     const tailGroup = document.getElementById('g-googol-tail');
     if (tailGroup) {
         const source = document.getElementById('o1');
@@ -1101,10 +1119,23 @@ function animateGoogle() {
     const reveal = constrain(a * 1.25, 0, 1);
     const fade = constrain((a - 0.05) / 0.8, 0, 1);
 
+    if (googleMorph) {
+        if (a <= 0.001) {
+            googleMorph.el.setAttribute('d', googleMorph.sourceD);
+        } else if (a >= 0.999) {
+            googleMorph.el.setAttribute('d', googleMorph.targetD);
+        } else {
+            const p = a * a * (3 - 2 * a);
+            const points = googleMorph.sourcePoints.map((source, i) => ({
+                x: lerp(source.x, googleMorph.targetPoints[i].x, p),
+                y: lerp(source.y, googleMorph.targetPoints[i].y, p)
+            }));
+            googleMorph.el.setAttribute('d', pointsToPath(points));
+        }
+    }
+
     googleLetters.forEach((letter, index) => {
-        if (index === 0) {
-            letter.style.opacity = String(1 - a);
-        } else if (index < 3) {
+        if (index < 3) {
             letter.style.opacity = '1';
         } else {
             letter.style.opacity = String(1 - fade);
@@ -1113,7 +1144,6 @@ function animateGoogle() {
     });
 
     if (googleGoogol) googleGoogol.style.opacity = String(a);
-    if (googleOne) googleOne.style.opacity = String(constrain(a * 1.4, 0, 1));
     googleTail.forEach((glyph, index) => {
         const local = constrain(a * 1.3 - index * 0.012, 0, 1);
         const norm = constrain(index / 10, 0, 1);

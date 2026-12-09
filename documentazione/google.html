@@ -29,7 +29,7 @@
         <header class="doc-header">
             <p class="doc-kicker">Manuale d'identità / 06</p>
             <h1>Google</h1>
-            <p class="doc-deck">A riposo il lettering è intatto; in hover la G diventa 1, le prime due o restano come zeri e la sequenza cromatica genera 32 o che si sfocano progressivamente, evocando un googol.</p>
+            <p class="doc-deck">A riposo il lettering è intatto; in hover la G si trasforma per morfing in un 1 — l'asta prende il posto del lato destro, l'arco sinistro diventa la bandierina — le prime due o restano come zeri e 32 o generate scorrono in sfumatura restando contenute nel riquadro del logo, evocando un googol.</p>
             <ul class="doc-meta">
                 <li><strong>Regola</strong> · G → 1 + 32 o</li>
                 <li><strong>Origine</strong> · Googol</li>
@@ -45,17 +45,17 @@
                     <a class="preview-collapse" href="#anteprima">Chiudi</a>
                     <div class="preview-stage"><svg id="google-logo" overflow="visible" width="220" height="80" viewBox="0 0 370 100">
                 <defs>
-                    <clipPath id="g-flag-clip">
-                        <rect x="-10" y="-10" width="62" height="41" />
+                    <clipPath id="g-box-clip">
+                        <rect x="-10" y="-10" width="370" height="100" />
                     </clipPath>
-                    <linearGradient id="g-tail-fade-gradient" x1="300" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="g-tail-fade-gradient" x1="250" y1="0" x2="355" y2="0" gradientUnits="userSpaceOnUse">
                         <stop offset="0" stop-color="#ffffff" />
-                        <stop offset="0.25" stop-color="#ffffff" />
                         <stop offset="1" stop-color="#000000" />
                     </linearGradient>
                     <mask id="g-tail-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="100">
                         <rect x="0" y="0" width="640" height="100" fill="url(#g-tail-fade-gradient)" />
                     </mask>
+                    <path id="g-one-target" d="M 54.5 3 L 54.5 68 L 45 68 L 45 18 C 38 20 30 20 24 16 C 29 8.5 38 5 45 3 Z" />
                 </defs>
                 <g id="google-group" transform="translate(10, 10)">
                     <g id="g1">
@@ -71,11 +71,7 @@
                     <path id="l1" fill="#34A853" d="M225 3v65h-9.5V3h9.5z" />
                     <path id="e1" fill="#EA4335"
                         d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z" />
-                    <g id="g-googol" opacity="0" style="pointer-events:none;">
-                        <g id="g-googol-1">
-                            <use id="g-googol-1-flag" href="#g-shape" clip-path="url(#g-flag-clip)" />
-                            <rect id="g-googol-1-stem" x="34.75" y="3" width="9.5" height="65" fill="#4285F4" />
-                        </g>
+                    <g id="g-googol" opacity="0" clip-path="url(#g-box-clip)" style="pointer-events:none;">
                         <g id="g-googol-tail" mask="url(#g-tail-fade)"></g>
                     </g>
                 </g>
@@ -90,9 +86,9 @@
 
                 <section class="doc-section">
                     <h2><span>01</span> Il principio</h2>
-                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la G si svuota: la parentesi superiore resta come bandierina del 1, il corpo diventa un tratto verticale. Le prime due o restano come zeri.</p>
+                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la G si trasforma con continuità in un 1: l'asta verticale prende il posto del lato destro del glifo, mentre l'arco superiore sinistro si distende nella bandierina. Le prime due o restano ferme come zeri.</p>
                     <p>Dopo le due o il sistema genera 32 o aggiuntive, staccate dallo stesso intervallo che separa le due o del wordmark. I quattro colori del logo si susseguono in una sfumatura continua e la sequenza si sfoca progressivamente, suggerendo l'espansione verso un numero enorme.</p>
-                    <p>Il resto del wordmark scivola verso destra e si dissolve: il segno resta leggibile come logo a riposo e come idea di googol nell'interazione.</p>
+                    <p>La coda resta dentro il riquadro del logo: è ritagliata sul viewBox e sfuma prima del bordo destro, così nessuna o esce dal proprio riquadro. Il resto del wordmark scivola verso destra e si dissolve: il segno resta leggibile come logo a riposo e come idea di googol nell'interazione.</p>
                 </section>
 
                 <section class="doc-section">
@@ -132,8 +128,8 @@
 
                 <section class="doc-section">
                     <h2><span>05</span> Regola generativa</h2>
-                    <p>In hover la G si dissolve e compare un 1 costruito dalla sua parentesi superiore, con un tratto verticale; le prime due o restano visibili come 00. Le lettere restanti scivolano verso destra e si dissolvono.</p>
-                    <p>Dopo le prime due o vengono generate 32 o aggiuntive, staccate da un intervallo di 3,5 unità come nel wordmark. I quattro colori Google sfumano dal giallo al verde, al blu e al rosso; la trasparenza diminuisce verso la coda e una sfocatura crescente suggerisce l'idea di un numero che continua oltre lo schermo.</p>
+                    <p>In hover la G non si dissolve: viene interpolata punto per punto nella forma di un 1, così l'asta verticale nasce dal lato destro del glifo e la bandierina emerge dall'arco superiore sinistro. Le prime due o restano ferme come 00 e le lettere restanti scivolano verso destra dissolvendosi.</p>
+                    <p>Dopo le prime due o vengono generate 32 o aggiuntive, staccate da un intervallo di 3,5 unità come nel wordmark. La coda è ritagliata sul viewBox e sfuma prima del bordo destro, così le o restano dentro il riquadro del logo. I quattro colori Google sfumano dal giallo al verde, al blu e al rosso; la trasparenza diminuisce verso la coda e una sfocatura crescente suggerisce l'idea di un numero che continua.</p>
                     <p>L'interpolazione è continua, come negli altri loghi: il passaggio non scatta, ma emerge gradualmente dal wordmark originale.</p>
                 </section>
 
