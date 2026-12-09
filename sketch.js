@@ -43,7 +43,9 @@ let amazonLetters = [];
 let amazonSmile = [];
 let amazonConnector = [];
 let amazonRiver = null;
+let amazonArrowTip = null;
 const AMAZON_RIVER_SAMPLES = 256;
+const AMAZON_RIVER_ENLARGE = 0.12;
 let amazonBaseline = 0;
 let amazonMorph = 0;
 let amazonArrowTarget = 0;
@@ -820,8 +822,19 @@ function setupAmazon() {
                     sourcePoints.push(path.getPointAtLength(t * sourceLength));
                     targetPoints.push(target.getPointAtLength(t * targetLength));
                 }
-                amazonRiver = { el: path, sourceD, targetD, sourcePoints, targetPoints };
+                amazonRiver = {
+                    el: path,
+                    sourceD,
+                    targetD,
+                    sourcePoints,
+                    targetPoints,
+                    cx: bbox.x + bbox.width / 2,
+                    cy: bbox.y
+                };
             }
+        }
+        if (index === 7) {
+            amazonArrowTip = path;
         }
     });
 
@@ -1071,6 +1084,14 @@ function animateAmazon() {
     if (amazonLetters.length === 0 && amazonSmile.length === 0) return;
     amazonMorph = lerp(amazonMorph, amazonArrowTarget, 0.08);
     updateAmazonConnector();
+    if (amazonArrowTip) {
+        amazonArrowTip.style.opacity = String(1 - amazonMorph);
+    }
+    if (amazonRiver && amazonRiver.el) {
+        const scale = 1 + AMAZON_RIVER_ENLARGE * amazonMorph;
+        const { cx, cy } = amazonRiver;
+        amazonRiver.el.setAttribute('transform', `translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`);
+    }
 }
 
 function animateGoogle() {
