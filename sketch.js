@@ -25,7 +25,6 @@ const XLINK_NS = "http://www.w3.org/1999/xlink";
 let appleWhole = null;
 let appleCircuit = null;
 let appleTrace = null;
-let appleBite = null;
 let appleCore = null;
 let appleChipPins = [];
 let appleNetwork = [];
@@ -179,36 +178,6 @@ function setupApple() {
         sparkEl.style.opacity = '0';
         appleCircuit.insertBefore(sparkEl, traceEl.nextSibling);
         appleTrace.spark = sparkEl;
-
-        const bite = document.createElementNS(SVG_NS, 'g');
-        bite.setAttribute('class', 'apple-bite');
-        bite.setAttribute('transform', 'translate(690 340)');
-
-        const link = document.createElementNS(SVG_NS, 'path');
-        link.setAttribute('d', 'M 0 0 L 98 0');
-        link.setAttribute('fill', 'none');
-        link.setAttribute('stroke', '#333');
-        link.setAttribute('stroke-width', '3');
-        link.setAttribute('class', 'apple-bite-link');
-        bite.appendChild(link);
-
-        const blur = document.createElementNS(SVG_NS, 'circle');
-        blur.setAttribute('r', '24');
-        blur.setAttribute('fill', '#333');
-        blur.setAttribute('class', 'apple-bite-blur');
-        blur.style.filter = 'blur(12px)';
-        blur.style.transformBox = 'fill-box';
-        blur.style.transformOrigin = 'center';
-        bite.appendChild(blur);
-
-        const core = document.createElementNS(SVG_NS, 'circle');
-        core.setAttribute('r', '7');
-        core.setAttribute('fill', '#333');
-        core.setAttribute('class', 'apple-bite-core');
-        bite.appendChild(core);
-
-        appleCircuit.insertBefore(bite, traceEl);
-        appleBite = { el: bite, link: link, blur: blur, core: core };
 
         const nodesHost = document.getElementById('apple-nodes') || appleCircuit;
         const count = 36;
@@ -974,14 +943,6 @@ function animateApple() {
         appleChipPins.forEach((pin) => {
             pin.el.style.opacity = String(charge);
         });
-    }
-
-    if (appleBite) {
-        appleBite.el.style.opacity = String(charge);
-        appleBite.link.style.opacity = String(charge);
-        appleBite.core.style.opacity = String(charge);
-        appleBite.blur.style.opacity = String(charge);
-        appleBite.blur.style.transform = `scale(${(0.6 + 0.6 * charge).toFixed(3)})`;
     }
 
     if (appleTrace) {
