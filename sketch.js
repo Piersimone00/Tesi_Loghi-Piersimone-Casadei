@@ -49,6 +49,43 @@ const AMAZON_RIVER_ENLARGE = 0.12;
 let amazonBaseline = 0;
 let amazonMorph = 0;
 let amazonArrowTarget = 0;
+const COLA_LEAF = {
+    cx: 98,
+    cy: 100,
+    rotation: 33,
+    gain: 1.2,
+    start: [0, -62],
+    curves: [
+        [[18, -48], [24, -15], [23, 14]],
+        [[21, 44], [12, 58], [0, 62]],
+        [[-12, 58], [-21, 44], [-23, 14]],
+        [[-24, -15], [-18, -48], [0, -62]]
+    ]
+};
+
+function colaMapLeafPoint(px, py, sx, sy, angle) {
+    const X = sx * px;
+    const Y = sy * py;
+    const r = angle * Math.PI / 180;
+    const cos = Math.cos(r);
+    const sin = Math.sin(r);
+    return [COLA_LEAF.cx + X * cos - Y * sin, COLA_LEAF.cy + X * sin + Y * cos];
+}
+
+function colaHolePath(sx, sy, angle) {
+    const frame = "M -3000 -3000 H 3000 V 3000 H -3000 Z";
+    if (sx <= 0.0001 || sy <= 0.0001) return frame;
+    const fmt = (n) => n.toFixed(3);
+    const point = (px, py) => {
+        const [x, y] = colaMapLeafPoint(px, py, sx, sy, angle);
+        return `${fmt(x)} ${fmt(y)}`;
+    };
+    let d = frame + " M " + point(COLA_LEAF.start[0], COLA_LEAF.start[1]);
+    for (const curve of COLA_LEAF.curves) {
+        d += " C " + curve.map(([px, py]) => point(px, py)).join(" ");
+    }
+    return d + " Z";
+}
 
 const hoverState = { apple: false, cola: false, mcd: false, nike: false, amazon: false, google: false };
 const activation = { apple: 0, cola: 0, mcd: 0, nike: 0, amazon: 0, google: 0 };
@@ -986,11 +1023,14 @@ function animateCola() {
     const cut = constrain(a / 0.55, 0, 1);
     const open = constrain((a - 0.25) / 0.75, 0, 1);
     const sway = sin(frameCount * 0.035);
-    const transform = `translate(113 92) rotate(${(33 + sway * 2 * a).toFixed(2)}) scale(${(cut * 1.02).toFixed(3)})`;
+    const angle = COLA_LEAF.rotation + sway * 2 * a;
+    const sx = cut * 1.0833 * COLA_LEAF.gain;
+    const sy = cut * 0.8548 * COLA_LEAF.gain;
+    const leafTransform = `translate(${COLA_LEAF.cx} ${COLA_LEAF.cy}) rotate(${angle.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
 
-    colaCut.setAttribute('transform', transform);
+    colaCut.setAttribute('d', colaHolePath(sx, sy, angle));
     colaLeaf.setAttribute('opacity', cut.toFixed(3));
-    colaLeaf.setAttribute('transform', transform);
+    colaLeaf.setAttribute('transform', leafTransform);
 
     if (colaLeafVeins) {
         colaLeafVeins.setAttribute('opacity', open.toFixed(3));
