@@ -87,6 +87,26 @@ function colaHolePath(sx, sy, angle) {
     return d + " Z";
 }
 
+const COLA_HOOK = {
+    pivot: [124, 40],
+    points: [
+        [126, -2], [150, -2], [150, 26], [142, 34], [132, 42],
+        [116, 42], [116, 30], [120, 20], [122, 12]
+    ]
+};
+
+function colaHookPath(cut) {
+    if (cut <= 0.0001) return "";
+    const fmt = (n) => n.toFixed(3);
+    const [ox, oy] = COLA_HOOK.pivot;
+    const map = ([x, y]) => `${fmt(ox + (x - ox) * cut)} ${fmt(oy + (y - oy) * cut)}`;
+    let d = " M " + map(COLA_HOOK.points[0]);
+    for (let i = 1; i < COLA_HOOK.points.length; i++) {
+        d += " L " + map(COLA_HOOK.points[i]);
+    }
+    return d + " Z";
+}
+
 const hoverState = { apple: false, cola: false, mcd: false, nike: false, amazon: false, google: false };
 const activation = { apple: 0, cola: 0, mcd: 0, nike: 0, amazon: 0, google: 0 };
 let clipCounter = 0;
@@ -1028,7 +1048,7 @@ function animateCola() {
     const sy = cut * 0.8548 * COLA_LEAF.gain;
     const leafTransform = `translate(${COLA_LEAF.cx} ${COLA_LEAF.cy}) rotate(${angle.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
 
-    colaCut.setAttribute('d', colaHolePath(sx, sy, angle));
+    colaCut.setAttribute('d', colaHolePath(sx, sy, angle) + colaHookPath(cut));
     colaLeaf.setAttribute('opacity', cut.toFixed(3));
     colaLeaf.setAttribute('transform', leafTransform);
 
