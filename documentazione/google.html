@@ -29,7 +29,7 @@
         <header class="doc-header">
             <p class="doc-kicker">Manuale d'identità / 06</p>
             <h1>Google</h1>
-            <p class="doc-deck">A riposo il lettering è intatto; in hover la G si trasforma per morfing in un 1 — l'asta prende il posto del lato destro, l'arco sinistro diventa la bandierina — le prime due o restano come zeri e 32 o generate scorrono in sfumatura restando contenute nel riquadro del logo, evocando un googol.</p>
+            <p class="doc-deck">A riposo il lettering è intatto; in hover la G si chiude in una parentesi che si disegna dall'alto e la stanghetta sale a comporre un 1 — le prime due o restano come zeri e 32 o generate scorrono in sfumatura restando contenute nel riquadro del logo, evocando un googol.</p>
             <ul class="doc-meta">
                 <li><strong>Regola</strong> · G → 1 + 32 o</li>
                 <li><strong>Origine</strong> · Googol</li>
@@ -55,12 +55,23 @@
                     <mask id="g-tail-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="100">
                         <rect x="0" y="0" width="640" height="100" fill="url(#g-tail-fade-gradient)" />
                     </mask>
-                    <path id="g-one-target" d="M 54.5 3 L 54.5 68 L 45 68 L 45 18 C 38 20 30 20 24 16 C 29 8.5 38 5 45 3 Z" />
+                    <clipPath id="g-shape-clip">
+                        <rect id="g-shape-clip-rect" x="-10" y="0" width="90" height="70" />
+                    </clipPath>
+                    <clipPath id="g-flag-clip">
+                        <rect id="g-flag-clip-rect" x="0" y="3" width="70" height="0" />
+                    </clipPath>
+                    <clipPath id="g-stem-clip">
+                        <rect id="g-stem-clip-rect" x="45" y="68" width="9.5" height="0" />
+                    </clipPath>
                 </defs>
                 <g id="google-group" transform="translate(10, 10)">
                     <g id="g1">
-                        <path id="g-shape" fill="#4285F4"
+                        <path id="g-shape" fill="#4285F4" clip-path="url(#g-shape-clip)"
                         d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z" />
+                        <path id="g-one-flag" fill="#4285F4" clip-path="url(#g-flag-clip)"
+                        d="M 45 3 C 34 7 23 16 18 25 C 21 28 26 31 30 35 C 33 30 38 24 45 18 L 45 3 Z" />
+                        <rect id="g-one-stem" x="45" y="3" width="9.5" height="65" fill="#4285F4" clip-path="url(#g-stem-clip)" />
                     </g>
                     <path id="o1" fill="#EA4335"
                         d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" />
@@ -86,7 +97,7 @@
 
                 <section class="doc-section">
                     <h2><span>01</span> Il principio</h2>
-                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la G si trasforma con continuità in un 1: l'asta verticale prende il posto del lato destro del glifo, mentre l'arco superiore sinistro si distende nella bandierina. Le prime due o restano ferme come zeri.</p>
+                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la G si chiude in una parentesi curva che scende dall'alto e la stanghetta verticale sale dal centro del glifo fino a formare un 1. Le prime due o restano ferme come zeri.</p>
                     <p>Dopo le due o il sistema genera 32 o aggiuntive, staccate dallo stesso intervallo che separa le due o del wordmark. I quattro colori del logo si susseguono in una sfumatura continua e la sequenza si sfoca progressivamente, suggerendo l'espansione verso un numero enorme.</p>
                     <p>La coda resta dentro il riquadro del logo: è ritagliata sul viewBox e sfuma prima del bordo destro, così nessuna o esce dal proprio riquadro. Il resto del wordmark scivola verso destra e si dissolve: il segno resta leggibile come logo a riposo e come idea di googol nell'interazione.</p>
                 </section>
@@ -128,9 +139,9 @@
 
                 <section class="doc-section">
                     <h2><span>05</span> Regola generativa</h2>
-                    <p>In hover la G non si dissolve: viene interpolata punto per punto nella forma di un 1, così l'asta verticale nasce dal lato destro del glifo e la bandierina emerge dall'arco superiore sinistro. Le prime due o restano ferme come 00 e le lettere restanti scivolano verso destra dissolvendosi.</p>
+                    <p>In hover la G non viene deformata: la sua sagoma sfuma mentre una parentesi curva si rivela dall'alto (clip da 0 a 32 unità) e una stanghetta verticale sale da y18 a y3, fino a comporre un 1. La parentesi occupa x18–45, y3–35; la stanghetta x45–54,5, y3–68. Le prime due o restano ferme come 00 e le lettere restanti scivolano verso destra dissolvendosi.</p>
                     <p>Dopo le prime due o vengono generate 32 o aggiuntive, staccate da un intervallo di 3,5 unità come nel wordmark. La coda è ritagliata sul viewBox e sfuma prima del bordo destro, così le o restano dentro il riquadro del logo. I quattro colori Google sfumano dal giallo al verde, al blu e al rosso; la trasparenza diminuisce verso la coda e una sfocatura crescente suggerisce l'idea di un numero che continua.</p>
-                    <p>L'interpolazione è continua, come negli altri loghi: il passaggio non scatta, ma emerge gradualmente dal wordmark originale.</p>
+                    <p>La transizione è continua e reversibile: al rientro la stanghetta si accorcia, la parentesi si ritira e la G torna al proprio vettoriale, senza morphing punto per punto.</p>
                 </section>
 
                 <section class="doc-section">

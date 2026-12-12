@@ -1,9 +1,8 @@
 let applePath, colaPath, mcdPath, nikePath, amazonGroup;
 let googleLetters = [];
 let googleGoogol = null;
-let googleMorph = null;
+let googleReveal = null;
 let googleTail = [];
-const GOOGLE_ONE_SAMPLES = 128;
 const googleColors = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"];
 const googleTailPalette = [[251, 188, 5], [52, 168, 83], [66, 133, 244], [234, 67, 53], [251, 188, 5]];
 
@@ -911,6 +910,25 @@ function updateAmazonConnector() {
     }
 }
 
+function googleSmooth(value) {
+    const c = constrain(value, 0, 1);
+    return c * c * (3 - 2 * c);
+}
+
+function setGoogleReveal(a) {
+    if (!googleReveal) return;
+    const close = googleSmooth(a / 0.55);
+    const fade = googleSmooth(a / 0.6);
+    const stemPhase = googleSmooth((a - 0.25) / 0.6);
+    const stemOpacity = googleSmooth((a - 0.25) / 0.25);
+    const stemTop = 18 - 15 * stemPhase;
+    googleReveal.gShape.style.opacity = (1 - fade).toFixed(3);
+    googleReveal.flagClip.setAttribute('height', (32 * close).toFixed(2));
+    googleReveal.stemClip.setAttribute('y', stemTop.toFixed(2));
+    googleReveal.stemClip.setAttribute('height', (68 - stemTop).toFixed(2));
+    googleReveal.gStem.style.opacity = stemOpacity.toFixed(3);
+}
+
 function setupGoogle() {
     const gIds = ["g1", "o1", "o2", "g2", "l1", "e1"];
     gIds.forEach(id => {
@@ -924,20 +942,13 @@ function setupGoogle() {
     googleGoogol = document.getElementById('g-googol');
 
     const gShape = document.getElementById('g-shape');
-    const gOne = document.getElementById('g-one-target');
-    if (gShape && gOne) {
-        const sourceD = gShape.getAttribute('d');
-        const targetD = gOne.getAttribute('d');
-        const sourceLength = gShape.getTotalLength();
-        const targetLength = gOne.getTotalLength();
-        const sourcePoints = [];
-        const targetPoints = [];
-        for (let i = 0; i < GOOGLE_ONE_SAMPLES; i++) {
-            const t = i / GOOGLE_ONE_SAMPLES;
-            sourcePoints.push(gShape.getPointAtLength(t * sourceLength));
-            targetPoints.push(gOne.getPointAtLength(t * targetLength));
-        }
-        googleMorph = { el: gShape, sourceD, targetD, sourcePoints, targetPoints };
+    const gFlag = document.getElementById('g-one-flag');
+    const gStem = document.getElementById('g-one-stem');
+    const flagClip = document.getElementById('g-flag-clip-rect');
+    const stemClip = document.getElementById('g-stem-clip-rect');
+    if (gShape && gFlag && gStem && flagClip && stemClip) {
+        googleReveal = { gShape, gFlag, gStem, flagClip, stemClip };
+        setGoogleReveal(0);
     }
 
     const tailGroup = document.getElementById('g-googol-tail');
@@ -1120,20 +1131,7 @@ function animateGoogle() {
     const reveal = constrain(a * 1.25, 0, 1);
     const fade = constrain((a - 0.05) / 0.8, 0, 1);
 
-    if (googleMorph) {
-        if (a <= 0.001) {
-            googleMorph.el.setAttribute('d', googleMorph.sourceD);
-        } else if (a >= 0.999) {
-            googleMorph.el.setAttribute('d', googleMorph.targetD);
-        } else {
-            const p = a * a * (3 - 2 * a);
-            const points = googleMorph.sourcePoints.map((source, i) => ({
-                x: lerp(source.x, googleMorph.targetPoints[i].x, p),
-                y: lerp(source.y, googleMorph.targetPoints[i].y, p)
-            }));
-            googleMorph.el.setAttribute('d', pointsToPath(points));
-        }
-    }
+    setGoogleReveal(a);
 
     googleLetters.forEach((letter, index) => {
         if (index < 3) {
