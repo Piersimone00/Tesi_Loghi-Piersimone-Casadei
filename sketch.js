@@ -932,13 +932,25 @@ function setupGoogle() {
     const gShape = document.getElementById('g-shape');
     if (gShape) {
         const sourceD = gShape.getAttribute('d');
-        const targetD = 'M35.29 68 L52 68 L52 18 C48 20 44 22 40 25 L42 31 C46 29 49 27 52 26 L52 68 Z';
+        // 1: dalla stanghetta interna della G (V32 H67) la traccia si raddrizza e sale verticalmente.
+        const targetD = 'M35.29 68 H66 V8 L74 4 L66 0 L58 4 L66 8 V68 Z';
+        const tmp = document.createElementNS(SVG_NS, 'path');
+        tmp.setAttribute('d', targetD);
+        const srcLen = gShape.getTotalLength();
+        const tgtLen = tmp.getTotalLength();
+        const sourcePoints = [];
+        const targetPoints = [];
+        for (let i = 0; i < GOOGLE_G_TO_ONE_SAMPLES; i++) {
+            const t = i / GOOGLE_G_TO_ONE_SAMPLES;
+            sourcePoints.push(gShape.getPointAtLength(t * srcLen));
+            targetPoints.push(tmp.getPointAtLength(t * tgtLen));
+        }
         googleGmorph = {
             el: gShape,
             sourceD,
             targetD,
-            sourcePoints: samplePathPoints(sourceD, GOOGLE_G_TO_ONE_SAMPLES),
-            targetPoints: samplePathPoints(targetD, GOOGLE_G_TO_ONE_SAMPLES)
+            sourcePoints,
+            targetPoints
         };
     }
 
