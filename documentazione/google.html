@@ -43,7 +43,7 @@
                 <div class="preview-card" id="anteprima-full">
                     <a class="preview-expand" href="#anteprima-full">Ingrandisci</a>
                     <a class="preview-collapse" href="#anteprima">Chiudi</a>
-                    <div class="preview-stage"><svg id="google-logo" overflow="visible" width="220" height="80" viewBox="0 0 370 100">
+                    <div class="preview-stage">            <svg id="google-logo" overflow="visible" width="220" height="80" viewBox="0 0 370 100">
                 <defs>
                     <clipPath id="g-box-clip">
                         <rect x="-10" y="-10" width="370" height="100" />
@@ -55,23 +55,11 @@
                     <mask id="g-tail-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="100">
                         <rect x="0" y="0" width="640" height="100" fill="url(#g-tail-fade-gradient)" />
                     </mask>
-                    <clipPath id="g-shape-clip">
-                        <rect id="g-shape-clip-rect" x="-10" y="0" width="90" height="70" />
-                    </clipPath>
-                    <clipPath id="g-flag-clip">
-                        <rect id="g-flag-clip-rect" x="0" y="3" width="70" height="0" />
-                    </clipPath>
-                    <clipPath id="g-stem-clip">
-                        <rect id="g-stem-clip-rect" x="45" y="68" width="9.5" height="0" />
-                    </clipPath>
                 </defs>
                 <g id="google-group" transform="translate(10, 10)">
                     <g id="g1">
-                        <path id="g-shape" fill="#4285F4" clip-path="url(#g-shape-clip)"
+                        <path id="g-shape" fill="#4285F4"
                         d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z" />
-                        <path id="g-one-flag" fill="#4285F4" clip-path="url(#g-flag-clip)"
-                        d="M 45 3 C 34 7 23 16 18 25 C 21 28 26 31 30 35 C 33 30 38 24 45 18 L 45 3 Z" />
-                        <rect id="g-one-stem" x="45" y="3" width="9.5" height="65" fill="#4285F4" clip-path="url(#g-stem-clip)" />
                     </g>
                     <path id="o1" fill="#EA4335"
                         d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z" />
@@ -97,9 +85,8 @@
 
                 <section class="doc-section">
                     <h2><span>01</span> Il principio</h2>
-                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la G si chiude in una parentesi curva che scende dall'alto e la stanghetta verticale sale dal centro del glifo fino a formare un 1. Le prime due o restano ferme come zeri.</p>
-                    <p>Dopo le due o il sistema genera 32 o aggiuntive, staccate dallo stesso intervallo che separa le due o del wordmark. I quattro colori del logo si susseguono in una sfumatura continua e la sequenza si sfoca progressivamente, suggerendo l'espansione verso un numero enorme.</p>
-                    <p>La coda resta dentro il riquadro del logo: è ritagliata sul viewBox e sfuma prima del bordo destro, così nessuna o esce dal proprio riquadro. Il resto del wordmark scivola verso destra e si dissolve: il segno resta leggibile come logo a riposo e come idea di googol nell'interazione.</p>
+                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la porzione curva della G collegata alla stanghetta orizzontale interna si raddrizza e si solleva verso l'alto, trasformando il glifo in un <strong>1</strong> mentre il piede resta allineato alla barra orizzontale. Le prime due <em>o</em> restano ferme come zeri.</p>
+                    <p>Dopo le due <em>o</em> il sistema genera 32 <em>o</em> aggiuntive, staccate dallo stesso intervallo del wordmark. I quattro colori si susseguono in sfumatura e la coda si sfoca, suggerendo l'espansione verso un numero enorme. La sequenza resta contenuta nel riquadro del logo.</p>
                 </section>
 
                 <section class="doc-section">
@@ -139,9 +126,8 @@
 
                 <section class="doc-section">
                     <h2><span>05</span> Regola generativa</h2>
-                    <p>In hover la G non viene deformata: la sua sagoma sfuma mentre una parentesi curva si rivela dall'alto (clip da 0 a 32 unità) e una stanghetta verticale sale da y18 a y3, fino a comporre un 1. La parentesi occupa x18–45, y3–35; la stanghetta x45–54,5, y3–68. Le prime due o restano ferme come 00 e le lettere restanti scivolano verso destra dissolvendosi.</p>
-                    <p>Dopo le prime due o vengono generate 32 o aggiuntive, staccate da un intervallo di 3,5 unità come nel wordmark. La coda è ritagliata sul viewBox e sfuma prima del bordo destro, così le o restano dentro il riquadro del logo. I quattro colori Google sfumano dal giallo al verde, al blu e al rosso; la trasparenza diminuisce verso la coda e una sfocatura crescente suggerisce l'idea di un numero che continua.</p>
-                    <p>La transizione è continua e reversibile: al rientro la stanghetta si accorcia, la parentesi si ritira e la G torna al proprio vettoriale, senza morphing punto per punto.</p>
+                    <p>In hover il path della G viene interpolato (morph a punti) verso una forma di <code>1</code>: la curva che raccorda la stanghetta interna si raddrizza e sale a formare l'asta verticale, con piede allineato alla base della barra interna. La trasformazione è continua e reversibile con easing.</p>
+                    <p>Le prime due <em>o</em> restano ferme; <em>g2</em>, <em>l1</em>, <em>e1</em> scivolano e si dissolvono. Seguono 32 <em>o</em> generate dopo <em>o2</em> (stesso passo del wordmark) con sfumatura colori e blur crescente, contenute nel riquadro tramite clip/maschera.</p>
                 </section>
 
                 <section class="doc-section">

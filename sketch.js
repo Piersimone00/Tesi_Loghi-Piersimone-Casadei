@@ -1,10 +1,11 @@
 let applePath, colaPath, mcdPath, nikePath, amazonGroup;
 let googleLetters = [];
 let googleGoogol = null;
-let googleReveal = null;
+let googleGmorph = null;
 let googleTail = [];
 const googleColors = ["#4285F4", "#EA4335", "#FBBC05", "#34A853"];
 const googleTailPalette = [[251, 188, 5], [52, 168, 83], [66, 133, 244], [234, 67, 53], [251, 188, 5]];
+const GOOGLE_G_TO_ONE_SAMPLES = 160;
 
 function googleTailColor(t) {
     const scaled = (((t % 1) + 1) % 1) * 4;
@@ -164,7 +165,8 @@ function addUse(sourceId, clipId) {
 function bindHover(key, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg) return;
-    const target = svg.closest('.logo-card, .preview-card') || svg;
+    const target = svg.closest('.preview-card, .logo-card-link, .logo-card');
+    if (!target) return;
     target.addEventListener('pointerenter', () => { hoverState[key] = true; });
     target.addEventListener('pointerleave', () => { hoverState[key] = false; });
 }
@@ -915,20 +917,6 @@ function googleSmooth(value) {
     return c * c * (3 - 2 * c);
 }
 
-function setGoogleReveal(a) {
-    if (!googleReveal) return;
-    const close = googleSmooth(a / 0.55);
-    const fade = googleSmooth(a / 0.6);
-    const stemPhase = googleSmooth((a - 0.25) / 0.6);
-    const stemOpacity = googleSmooth((a - 0.25) / 0.25);
-    const stemTop = 18 - 15 * stemPhase;
-    googleReveal.gShape.style.opacity = (1 - fade).toFixed(3);
-    googleReveal.flagClip.setAttribute('height', (32 * close).toFixed(2));
-    googleReveal.stemClip.setAttribute('y', stemTop.toFixed(2));
-    googleReveal.stemClip.setAttribute('height', (68 - stemTop).toFixed(2));
-    googleReveal.gStem.style.opacity = stemOpacity.toFixed(3);
-}
-
 function setupGoogle() {
     const gIds = ["g1", "o1", "o2", "g2", "l1", "e1"];
     gIds.forEach(id => {
@@ -942,13 +930,16 @@ function setupGoogle() {
     googleGoogol = document.getElementById('g-googol');
 
     const gShape = document.getElementById('g-shape');
-    const gFlag = document.getElementById('g-one-flag');
-    const gStem = document.getElementById('g-one-stem');
-    const flagClip = document.getElementById('g-flag-clip-rect');
-    const stemClip = document.getElementById('g-stem-clip-rect');
-    if (gShape && gFlag && gStem && flagClip && stemClip) {
-        googleReveal = { gShape, gFlag, gStem, flagClip, stemClip };
-        setGoogleReveal(0);
+    if (gShape) {
+        const sourceD = gShape.getAttribute('d');
+        const targetD = 'M35.29 68 L52 68 L52 18 C48 20 44 22 40 25 L42 31 C46 29 49 27 52 26 L52 68 Z';
+        googleGmorph = {
+            el: gShape,
+            sourceD,
+            targetD,
+            sourcePoints: samplePathPoints(sourceD, GOOGLE_G_TO_ONE_SAMPLES),
+            targetPoints: samplePathPoints(targetD, GOOGLE_G_TO_ONE_SAMPLES)
+        };
     }
 
     const tailGroup = document.getElementById('g-googol-tail');
@@ -1128,23 +1119,43 @@ function animateGoogle() {
     if (googleLetters.length === 0) return;
     activation.google = lerp(activation.google, hoverState.google ? 1 : 0, 0.08);
     const a = activation.google;
-    const reveal = constrain(a * 1.25, 0, 1);
-    const fade = constrain((a - 0.05) / 0.8, 0, 1);
 
-    setGoogleReveal(a);
+    if (googleGmorph) {
+        if (a < 0.001) {
+            googleGmorph.el.setAttribute('d', googleGmorph.sourceD);
+        } else if (a > 0.999) {
+            googleGmorph.el.setAttribute('d', googleGmorph.targetD);
+        } else {
+            const p = googleSmooth(a);
+            const pts = googleGmorph.sourcePoints.map((src, i) => ({
+                x: lerp(src.x, googleGmorph.targetPoints[i].x, p),
+                y: lerp(src.y, googleGmorph.targetPoints[i].y, p)
+            }));
+            googleGmorph.el.setAttribute('d', pointsToPath(pts));
+        }
+    }
 
     googleLetters.forEach((letter, index) => {
-        if (index < 3) {
+        if (index === 0) {
             letter.style.opacity = '1';
+            letter.style.transform = 'translate(0px, 0px)';
+            return;
+        }
+        if (index < 3) {
+            const fadeOut = constrain((a - 0.1) / 0.55, 0, 1);
+            letter.style.opacity = String(1 - fadeOut);
+            letter.style.transform = `translate(${(a * 55).toFixed(2)}px, 0)`;
         } else {
-            letter.style.opacity = String(1 - fade);
-            letter.style.transform = `translate(${(reveal * 292).toFixed(2)}px, 0)`;
+            const fadeOut = constrain((a - 0.1) / 0.75, 0, 1);
+            const shift = constrain((a - 0.1) / 0.9, 0, 1) * 292;
+            letter.style.opacity = String(1 - fadeOut);
+            letter.style.transform = `translate(${shift.toFixed(2)}px, 0)`;
         }
     });
 
-    if (googleGoogol) googleGoogol.style.opacity = String(a);
+    if (googleGoogol) googleGoogol.style.opacity = String(constrain((a - 0.45) / 0.55, 0, 1));
     googleTail.forEach((glyph, index) => {
-        const local = constrain(a * 1.3 - index * 0.012, 0, 1);
+        const local = constrain(a * 1.2 - index * 0.012 - 0.45, 0, 1);
         const norm = constrain(index / 10, 0, 1);
         const blur = Math.pow(norm, 1.3) * 3.2;
         const baseOpacity = 1 - norm * 0.8;
