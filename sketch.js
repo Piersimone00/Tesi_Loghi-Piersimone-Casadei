@@ -165,12 +165,17 @@ function addUse(sourceId, clipId) {
 function bindHover(key, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg) return;
-    const target = svg.closest('.preview-card, .logo-card-link, .logo-card');
-    if (!target) return;
-    target.addEventListener('pointerenter', () => { hoverState[key] = true; });
-    target.addEventListener('pointerleave', () => { hoverState[key] = false; });
+    // Hover solo nelle aree della documentazione: anteprima e riquadri
+    const previewBox = svg.closest(".preview-box");
+    if (previewBox) {
+        previewBox.addEventListener("pointerenter", () => { hoverState[key] = true; });
+        previewBox.addEventListener("pointerleave", () => { hoverState[key] = false; });
+    }
+    document.querySelectorAll(".spec-figure, .scene-art, .schema .scene-art").forEach((el) => {
+        el.addEventListener("pointerenter", () => { hoverState[key] = true; });
+        el.addEventListener("pointerleave", () => { hoverState[key] = false; });
+    });
 }
-
 function setupApple() {
     if (!applePath) return;
     const svg = document.getElementById('apple-logo');
