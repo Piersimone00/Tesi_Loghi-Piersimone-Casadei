@@ -50,8 +50,8 @@ let amazonBaseline = 0;
 let amazonMorph = 0;
 let amazonArrowTarget = 0;
 const COLA_LEAF = {
-    cx: 98,
-    cy: 100,
+    cx: 102,
+    cy: 96,
     rotation: 33,
     gain: 1.2,
     start: [0, -62],
@@ -1037,9 +1037,10 @@ function animateCola() {
     const cut = constrain(a / 0.55, 0, 1);
     const open = constrain((a - 0.25) / 0.75, 0, 1);
     const sway = sin(frameCount * 0.035);
-    const angle = COLA_LEAF.rotation + sway * 2 * a;
-    const sx = cut * 1.0833 * COLA_LEAF.gain;
-    const sy = cut * 0.8548 * COLA_LEAF.gain;
+    const angle = COLA_LEAF.rotation + sway * 1.1 * a;
+    const cover = 1.12;
+    const sx = cut * 1.0833 * COLA_LEAF.gain * cover;
+    const sy = cut * 0.8548 * COLA_LEAF.gain * cover;
     const leafTransform = `translate(${COLA_LEAF.cx} ${COLA_LEAF.cy}) rotate(${angle.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
 
     colaCut.setAttribute('d', colaHolePath(sx, sy, angle));
