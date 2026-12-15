@@ -932,8 +932,8 @@ function setupGoogle() {
     const gShape = document.getElementById('g-shape');
     if (gShape) {
         const sourceD = gShape.getAttribute('d');
-        // 1: dalla stanghetta interna della G (V32 H67) la traccia si raddrizza e sale verticalmente.
-        const targetD = 'M35.29 68 H66 V8 L74 4 L66 0 L58 4 L66 8 V68 Z';
+        // 1 senza base: la finale alta è il rettangolino interno della G.
+        const targetD = 'M58 68 H67 V8 H35.29 V18 H58 Z';
         const tmp = document.createElementNS(SVG_NS, 'path');
         tmp.setAttribute('d', targetD);
         const srcLen = gShape.getTotalLength();
@@ -1149,31 +1149,26 @@ function animateGoogle() {
     }
 
     googleLetters.forEach((letter, index) => {
-        if (index === 0) {
+        if (index <= 2) {
             letter.style.opacity = '1';
             letter.style.transform = 'translate(0px, 0px)';
             return;
         }
-        if (index < 3) {
-            const fadeOut = constrain((a - 0.1) / 0.55, 0, 1);
-            letter.style.opacity = String(1 - fadeOut);
-            letter.style.transform = `translate(${(a * 55).toFixed(2)}px, 0)`;
-        } else {
-            const fadeOut = constrain((a - 0.1) / 0.75, 0, 1);
-            const shift = constrain((a - 0.1) / 0.9, 0, 1) * 292;
-            letter.style.opacity = String(1 - fadeOut);
-            letter.style.transform = `translate(${shift.toFixed(2)}px, 0)`;
-        }
+        const fadeOut = constrain((a - 0.1) / 0.75, 0, 1);
+        const shift = constrain((a - 0.1) / 0.9, 0, 1) * 292;
+        letter.style.opacity = String(1 - fadeOut);
+        letter.style.transform = `translate(${shift.toFixed(2)}px, 0)`;
     });
 
-    if (googleGoogol) googleGoogol.style.opacity = String(constrain((a - 0.45) / 0.55, 0, 1));
+    if (googleGoogol) googleGoogol.style.opacity = String(constrain((a - 0.08) / 0.35, 0, 1));
+    const tailColors = ['#34A853', '#4285F4', '#EA4335', '#FBBC05'];
     googleTail.forEach((glyph, index) => {
-        const local = constrain(a * 1.2 - index * 0.012 - 0.45, 0, 1);
+        const local = constrain(a * 1.4 - index * 0.01 - 0.08, 0, 1);
         const norm = constrain(index / 10, 0, 1);
         const blur = Math.pow(norm, 1.3) * 3.2;
         const baseOpacity = 1 - norm * 0.8;
         glyph.style.opacity = String(local * baseOpacity);
-        glyph.style.fill = googleTailColor(norm * 0.75);
+        glyph.style.fill = tailColors[index % tailColors.length];
         glyph.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : 'none';
     });
 }

@@ -29,7 +29,7 @@
         <header class="doc-header">
             <p class="doc-kicker">Manuale d'identità / 06</p>
             <h1>Google</h1>
-            <p class="doc-deck">A riposo il lettering è intatto; in hover la G si chiude in una parentesi che si disegna dall'alto e la stanghetta sale a comporre un 1 — le prime due o restano come zeri e 32 o generate scorrono in sfumatura restando contenute nel riquadro del logo, evocando un googol.</p>
+            <p class="doc-deck">A riposo il lettering è intatto; in hover la G si morpha in un 1 senza base, con la finale alta uguale al rettangolino interno del glifo. La o rossa e la o gialla restano ferme, poi 32 o verdi, blu, rosse e gialle scorrono sfumando dentro il riquadro del logo, evocando un googol.</p>
             <ul class="doc-meta">
                 <li><strong>Regola</strong> · G → 1 + 32 o</li>
                 <li><strong>Origine</strong> · Googol</li>
@@ -85,8 +85,8 @@
 
                 <section class="doc-section">
                     <h2><span>01</span> Il principio</h2>
-                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la porzione curva della G collegata alla stanghetta orizzontale interna si raddrizza e si solleva verso l'alto, trasformando il glifo in un <strong>1</strong> mentre il piede resta allineato alla barra orizzontale. Le prime due <em>o</em> restano ferme come zeri.</p>
-                    <p>Dopo le due <em>o</em> il sistema genera 32 <em>o</em> aggiuntive, staccate dallo stesso intervallo del wordmark. I quattro colori si susseguono in sfumatura e la coda si sfoca, suggerendo l'espansione verso un numero enorme. La sequenza resta contenuta nel riquadro del logo.</p>
+                    <p>Il nome Google deriva dal termine matematico googol: il numero 1 seguito da 100 zeri. In hover la G si morpha in un <strong>1</strong> senza piede: l'asta resta sul lato destro del glifo e la finale alta è il rettangolino che nella G corre internamente da x35,29 a x67. La <em>o</em> rossa e la <em>o</em> gialla restano ferme come prime due cifre.</p>
+                    <p>Subito dopo l'1 si leggono quelle due <em>o</em>, poi il sistema genera 32 <em>o</em> aggiuntive con lo stesso passo del wordmark. La coda riparte dal verde, prosegue con blu, rosso e giallo e ricomincia; trasparenza e sfocatura crescono verso la fine, suggerendo l'espansione verso un numero enorme. Tutto resta contenuto nel riquadro del logo.</p>
                 </section>
 
                 <section class="doc-section">
@@ -126,8 +126,8 @@
 
                 <section class="doc-section">
                     <h2><span>05</span> Regola generativa</h2>
-                    <p>In hover il path della G viene interpolato (morph a punti) verso una forma di <code>1</code>: la curva che raccorda la stanghetta interna si raddrizza e sale a formare l'asta verticale, con piede allineato alla base della barra interna. La trasformazione è continua e reversibile con easing.</p>
-                    <p>Le prime due <em>o</em> restano ferme; <em>g2</em>, <em>l1</em>, <em>e1</em> scivolano e si dissolvono. Seguono 32 <em>o</em> generate dopo <em>o2</em> (stesso passo del wordmark) con sfumatura colori e blur crescente, contenute nel riquadro tramite clip/maschera.</p>
+                    <p>In hover il path della G viene interpolato (160 campioni) verso il target <code>M58 68 H67 V8 H35.29 V18 H58 Z</code>: asta verticale a destra, nessun piede, finale alta a forma di rettangolino interno alla G. La trasformazione è continua e reversibile con easing.</p>
+                    <p>La <em>o</em> rossa e la <em>o</em> gialla restano ferme; <em>g2</em>, <em>l1</em>, <em>e1</em> scivolano di 292 unità e si dissolvono. Le 32 <em>o</em> generate partono da una traslazione di 96 unità sul path di <em>o1</em>, quindi subito dopo <em>o2</em>, con passo 48 come nel wordmark; i colori ciclano verde, blu, rosso, giallo, mentre opacità e blur crescenti e clip/maschera tengono la sequenza dentro il riquadro.</p>
                 </section>
 
                 <section class="doc-section">
