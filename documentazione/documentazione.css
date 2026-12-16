@@ -184,34 +184,24 @@ a {
     cursor: pointer;
 }
 
-.spec-figure.is-live-hover > :not(.is-live-logo),
-.scene-art.is-live-hover > :not(.is-live-logo),
-.misuse-art.is-live-hover > :not(.is-live-logo) {
-    opacity: 0;
-}
-
-.misuse-art.is-live-hover::before,
-.misuse-art.is-live-hover::after {
-    opacity: 0;
+.is-live-hover {
+    position: relative;
 }
 
 .is-live-logo {
-    display: block;
+    position: absolute !important;
+    inset: 50% auto auto 50% !important;
+    display: block !important;
     width: auto !important;
     height: auto !important;
     max-width: 82% !important;
     max-height: 72% !important;
-    margin: auto !important;
+    margin: 0 !important;
     overflow: visible !important;
-    position: relative !important;
-    transform: none !important;
+    transform: translate(-50%, -50%) !important;
+    transform-origin: center !important;
     filter: none !important;
-}
-
-.preview-slot {
-    display: block;
-    width: 100%;
-    min-height: 180px;
+    pointer-events: none !important;
 }
 
 .preview-caption {

@@ -166,13 +166,20 @@ function bindHover(key, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg) return;
     const home = { parent: svg.parentNode, next: svg.nextSibling };
-    const previewSlot = document.createElement('span');
-    previewSlot.className = 'preview-slot';
-    previewSlot.setAttribute('aria-hidden', 'true');
     let activeBox = null;
+    let hiddenSvgs = [];
+    let previewPlaceholder = null;
+
+    function makePreviewPlaceholder() {
+        const ph = svg.cloneNode(true);
+        ph.removeAttribute('id');
+        ph.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        ph.setAttribute('aria-hidden', 'true');
+        ph.style.pointerEvents = 'none';
+        return ph;
+    }
 
     function activatePreview() {
-        if (activeBox) deactivate(activeBox);
         hoverState[key] = true;
     }
     function deactivatePreview() {
@@ -182,7 +189,12 @@ function bindHover(key, svgId) {
         if (activeBox === box) return;
         if (activeBox) deactivate(activeBox);
         activeBox = box;
-        if (!previewSlot.parentNode) home.parent.insertBefore(previewSlot, svg);
+        if (!previewPlaceholder) {
+            previewPlaceholder = makePreviewPlaceholder();
+            home.parent.insertBefore(previewPlaceholder, svg);
+        }
+        hiddenSvgs = Array.from(box.querySelectorAll('svg')).map((el) => ({ el, visibility: el.style.visibility }));
+        hiddenSvgs.forEach(({ el }) => { el.style.visibility = 'hidden'; });
         box.classList.add('is-live-hover');
         box.appendChild(svg);
         svg.classList.add('is-live-logo');
@@ -191,12 +203,15 @@ function bindHover(key, svgId) {
     function deactivate(box) {
         if (activeBox && box && activeBox !== box) return;
         if (activeBox) activeBox.classList.remove('is-live-hover');
+        hiddenSvgs.forEach(({ el, visibility }) => { el.style.visibility = visibility; });
+        hiddenSvgs = [];
         activeBox = null;
         hoverState[key] = false;
         svg.classList.remove('is-live-logo');
-        if (previewSlot.parentNode) {
-            previewSlot.parentNode.insertBefore(svg, previewSlot);
-            previewSlot.remove();
+        if (previewPlaceholder && previewPlaceholder.parentNode) {
+            previewPlaceholder.parentNode.insertBefore(svg, previewPlaceholder);
+            previewPlaceholder.remove();
+            previewPlaceholder = null;
         } else if (home.next && home.next.parentNode === home.parent) {
             home.parent.insertBefore(svg, home.next);
         } else {
