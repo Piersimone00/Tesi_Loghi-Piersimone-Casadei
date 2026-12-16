@@ -48,7 +48,6 @@ const AMAZON_RIVER_SAMPLES = 256;
 const AMAZON_RIVER_ENLARGE = 0.12;
 let amazonBaseline = 0;
 let amazonMorph = 0;
-let amazonArrowTarget = 0;
 const COLA_LEAF = {
     cx: 102,
     cy: 96,
@@ -107,12 +106,12 @@ function setup() {
     setupAmazon();
     setupGoogle();
 
-    bindHover('apple', 'apple-logo');
-    bindHover('cola', 'coca-logo');
-    bindHover('mcd', 'mcd-logo');
-    bindHover('nike', 'nike-logo');
-    bindHover('amazon', 'amazon-logo');
-    bindHover('google', 'google-logo');
+    bindHover('apple', 'apple-logo', 'apple-body');
+    bindHover('cola', 'coca-logo', 'cola-path');
+    bindHover('mcd', 'mcd-logo', 'mcd-path');
+    bindHover('nike', 'nike-logo', 'nike-path');
+    bindHover('amazon', 'amazon-logo', 'amazon-group');
+    bindHover('google', 'google-logo', 'google-group');
 }
 
 function draw() {
@@ -162,52 +161,66 @@ function addUse(sourceId, clipId) {
     return use;
 }
 
-function bindHover(key, svgId) {
+function bindHover(key, svgId, sourceId) {
     const svg = document.getElementById(svgId);
     if (!svg) return;
+    const source = document.getElementById(sourceId);
+    if (!source) return;
+
+    const staticId = `static-${svgId}`;
+    if (!document.getElementById(staticId)) {
+        const snapshot = source.cloneNode(true);
+        snapshot.removeAttribute('id');
+        snapshot.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        snapshot.setAttribute('id', staticId);
+        ensureDefs(svg).appendChild(snapshot);
+    }
+
+    document.querySelectorAll('use').forEach((use) => {
+        if (svg.contains(use)) return;
+        if (use.getAttribute('href') === `#${sourceId}`) use.setAttribute('href', `#${staticId}`);
+        if (use.getAttributeNS(XLINK_NS, 'href') === `#${sourceId}`) {
+            use.setAttributeNS(XLINK_NS, 'xlink:href', `#${staticId}`);
+        }
+    });
+
     const home = { parent: svg.parentNode, next: svg.nextSibling };
+    const original = {
+        width: svg.getAttribute('width'),
+        height: svg.getAttribute('height'),
+        class: svg.getAttribute('class'),
+        style: svg.getAttribute('style')
+    };
     let activeBox = null;
-    let hiddenSvgs = [];
+    let borrowed = null;
     let previewPlaceholder = null;
 
-    function makePreviewPlaceholder() {
-        const ph = svg.cloneNode(true);
-        ph.removeAttribute('id');
-        ph.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        ph.setAttribute('aria-hidden', 'true');
-        ph.style.pointerEvents = 'none';
-        return ph;
+    function setAttribute(name, value) {
+        if (value == null) svg.removeAttribute(name);
+        else svg.setAttribute(name, value);
     }
 
-    function activatePreview() {
-        hoverState[key] = true;
+    function makePreviewPlaceholder() {
+        const placeholder = document.createElementNS(SVG_NS, 'svg');
+        placeholder.setAttribute('viewBox', svg.getAttribute('viewBox'));
+        if (original.width != null) placeholder.setAttribute('width', original.width);
+        if (original.height != null) placeholder.setAttribute('height', original.height);
+        if (original.class != null) placeholder.setAttribute('class', original.class);
+        if (original.style != null) placeholder.setAttribute('style', original.style);
+        placeholder.setAttribute('aria-hidden', 'true');
+        placeholder.style.pointerEvents = 'none';
+        const use = document.createElementNS(SVG_NS, 'use');
+        use.setAttribute('href', `#${staticId}`);
+        use.setAttributeNS(XLINK_NS, 'xlink:href', `#${staticId}`);
+        placeholder.appendChild(use);
+        return placeholder;
     }
-    function deactivatePreview() {
-        if (!activeBox) hoverState[key] = false;
-    }
-    function activateBox(box) {
-        if (activeBox === box) return;
-        if (activeBox) deactivate(activeBox);
-        activeBox = box;
-        if (!previewPlaceholder) {
-            previewPlaceholder = makePreviewPlaceholder();
-            home.parent.insertBefore(previewPlaceholder, svg);
+
+    function release() {
+        if (!activeBox || !borrowed) {
+            hoverState[key] = false;
+            return;
         }
-        hiddenSvgs = Array.from(box.querySelectorAll('svg')).map((el) => ({ el, visibility: el.style.visibility }));
-        hiddenSvgs.forEach(({ el }) => { el.style.visibility = 'hidden'; });
-        box.classList.add('is-live-hover');
-        box.appendChild(svg);
-        svg.classList.add('is-live-logo');
-        hoverState[key] = true;
-    }
-    function deactivate(box) {
-        if (activeBox && box && activeBox !== box) return;
-        if (activeBox) activeBox.classList.remove('is-live-hover');
-        hiddenSvgs.forEach(({ el, visibility }) => { el.style.visibility = visibility; });
-        hiddenSvgs = [];
-        activeBox = null;
-        hoverState[key] = false;
-        svg.classList.remove('is-live-logo');
         if (previewPlaceholder && previewPlaceholder.parentNode) {
             previewPlaceholder.parentNode.insertBefore(svg, previewPlaceholder);
             previewPlaceholder.remove();
@@ -217,19 +230,70 @@ function bindHover(key, svgId) {
         } else {
             home.parent.appendChild(svg);
         }
+        setAttribute('width', borrowed.width);
+        setAttribute('height', borrowed.height);
+        setAttribute('class', borrowed.class);
+        setAttribute('style', borrowed.style);
+        if (borrowed.next && borrowed.next.parentNode === borrowed.host) {
+            borrowed.host.insertBefore(borrowed.target, borrowed.next);
+        } else {
+            borrowed.host.appendChild(borrowed.target);
+        }
+        activeBox = null;
+        borrowed = null;
+        hoverState[key] = false;
+    }
+
+    function borrow(box) {
+        if (activeBox === box) return;
+        release();
+        const target = box.querySelector('svg');
+        if (!target || target === svg) return;
+        if (!previewPlaceholder) {
+            previewPlaceholder = makePreviewPlaceholder();
+            home.parent.insertBefore(previewPlaceholder, svg);
+        }
+        const computed = getComputedStyle(target);
+        const width = parseFloat(computed.width) || parseFloat(target.getAttribute('width')) || 100;
+        const height = parseFloat(computed.height) || parseFloat(target.getAttribute('height')) || 100;
+        borrowed = {
+            target: target,
+            host: target.parentNode,
+            next: target.nextSibling,
+            width: original.width,
+            height: original.height,
+            class: original.class,
+            style: original.style
+        };
+        svg.setAttribute('width', width.toFixed(2));
+        svg.setAttribute('height', height.toFixed(2));
+        svg.setAttribute('class', target.getAttribute('class') || '');
+        svg.setAttribute('style', target.getAttribute('style') || '');
+        svg.style.pointerEvents = 'none';
+        borrowed.host.insertBefore(svg, target);
+        borrowed.host.removeChild(target);
+        activeBox = box;
+        hoverState[key] = true;
     }
 
     const previewCard = svg.closest(".preview-card, .preview-box");
     const previewTarget = previewCard || svg.closest(".preview-stage");
     if (previewTarget) {
-        previewTarget.addEventListener("pointerenter", activatePreview);
-        previewTarget.addEventListener("pointerleave", deactivatePreview);
+        previewTarget.addEventListener("pointerenter", () => {
+            release();
+            hoverState[key] = true;
+        });
+        previewTarget.addEventListener("pointerleave", () => {
+            if (!activeBox) hoverState[key] = false;
+        });
     }
 
     document.querySelectorAll(".spec-figure, .scene-art, .misuse-art").forEach((box) => {
         if (previewTarget && previewTarget.contains(box)) return;
-        box.addEventListener("pointerenter", () => activateBox(box));
-        box.addEventListener("pointerleave", () => deactivate(box));
+        box.addEventListener("pointerenter", () => borrow(box));
+        box.addEventListener("pointerleave", () => {
+            if (activeBox === box) release();
+        });
     });
 }
 
@@ -244,6 +308,7 @@ function setupApple() {
     appleWhole.setAttribute('href', '#apple-body');
     appleWhole.setAttributeNS(XLINK_NS, 'xlink:href', '#apple-body');
     svg.appendChild(appleWhole);
+    moveToDefs(svg, applePath);
 
     appleCircuit = document.getElementById('apple-circuit');
     if (appleCircuit) {
@@ -908,13 +973,6 @@ function setupAmazon() {
             amazonArrowTip = path;
         }
     });
-
-    if (svg) {
-        const card = svg.closest('.logo-card, .preview-card') || svg;
-        card.addEventListener('pointerenter', () => {
-            amazonArrowTarget = amazonArrowTarget ? 0 : 1;
-        });
-    }
 }
 
 function parseAmazonConnector(d) {
@@ -1179,7 +1237,7 @@ function animateNike() {
 
 function animateAmazon() {
     if (amazonLetters.length === 0 && amazonSmile.length === 0) return;
-    amazonMorph = lerp(amazonMorph, amazonArrowTarget, 0.08);
+    amazonMorph = lerp(amazonMorph, hoverState.amazon ? 1 : 0, 0.08);
     updateAmazonConnector();
     if (amazonArrowTip) {
         amazonArrowTip.style.opacity = String(1 - amazonMorph);

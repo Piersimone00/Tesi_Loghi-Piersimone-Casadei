@@ -29,11 +29,11 @@
         <header class="doc-header">
             <p class="doc-kicker">Manuale d'identità / 05</p>
             <h1>Amazon</h1>
-            <p class="doc-deck">Ogni passaggio del puntatore commuta il connettore arancione: dal sorriso al percorso sinuoso del Río de las Amazonas, con la punta della freccia che si spegne e il nastro che si ingrandisce.</p>
+            <p class="doc-deck">In hover il connettore arancione diventa il percorso sinuoso del Río de las Amazonas: la punta della freccia si spegne e il nastro si ingrandisce; all'uscita il sorriso torna invariato.</p>
             <ul class="doc-meta">
-                <li><strong>Regola</strong> · Sorriso e fiume a ogni ingresso</li>
+                <li><strong>Regola</strong> · Sorriso a riposo, fiume in hover</li>
                 <li><strong>Origine</strong> · La curva a → z</li>
-                <li><strong>Stato</strong> · La commutazione</li>
+                <li><strong>Stato</strong> · L'attivazione</li>
             </ul>
         </header>
 
@@ -74,7 +74,7 @@
                         style="fill:#ff9900" />
                 </g>
             </svg></div>
-                    <p class="preview-caption">Anteprima live · <strong>Sorriso e fiume a ogni ingresso</strong></p>
+                    <p class="preview-caption">Anteprima live · <strong>Sorriso a riposo, fiume in hover</strong></p>
                     <p class="preview-note">Passa il puntatore sul segno per attivare la trasformazione.</p>
                     <div class="brand-swatch" aria-label="Palette del brand"><span style="background: #B26B00;"></span></div>
                 </div>
@@ -84,9 +84,9 @@
 
                 <section class="doc-section">
                     <h2><span>01</span> Il principio</h2>
-                    <p>Il connettore porta due significati: la curva del sorriso e la direzione dalla a alla z. Il sistema alterna il sorriso al fiume senza sostituire il wordmark né invertire la punta a riposo.</p>
+                    <p>Il connettore porta due significati: la curva del sorriso e la direzione dalla a alla z. In hover il sorriso diventa il fiume senza sostituire il wordmark né invertire la punta a riposo.</p>
                     <p>Il path arancione viene convertito in coordinate assolute: il corpo della fascia diventa un nastro sinuoso che richiama il bacino del Río de las Amazonas con cinquantadue cubiche continue e molti meandri. In hover la punta della freccia si spegne e resta il solo corpo ondulato, più spesso e ingrandito, così il nastro non forma più lo spigolo a V che ricordava una bocca tesa. Il wordmark resta fermo: cambia solo il corpo del connettore.</p>
-                    <p>Lo stato non dipende dal tempo ma dal conteggio degli ingressi: è una nota a margine che si aggiorna, come una didascalia tecnica.</p>
+                    <p>Lo stato segue il puntatore: l'interazione resta attiva finché il mouse è dentro il segno e rientra al sorriso originale quando esce.</p>
                 </section>
 
                 <section class="doc-section">
@@ -127,7 +127,7 @@
                 <section class="doc-section">
                     <h2><span>05</span> Regola generativa</h2>
                     <p>Un parser estrae il punto iniziale e i segmenti Bézier del connettore; una funzione di aggiornamento riscrive le ordinate in coordinate assolute a ogni frame.</p>
-                    <p>La morfologia tende a un target che si inverte a ogni ingresso. Solo il corpo della fascia usa un sistema normalizzato x 0–100, con y 50 come asse mediano: una prima onda scende a y≈60 e risale a y≈44, poi meandri fitti alternano anse basse y≈66–72 e alte y≈28–34 prima del riallineamento finale y≈46–50. Cinquantadue cubiche C¹ costruiscono il nastro senza spigoli né auto-intersezioni; il suo spessore cresce da circa 9–14 a circa 16–21 unità e l'aumento avviene verso il basso, con il bordo superiore ancorato alla quota del sorriso. In hover la punta della freccia sfuma fino a sparire, mentre il nastro si ingrandisce del 12% ancorato al bordo superiore, così cresce ancora verso il basso senza avvicinarsi alle lettere.</p>
+                    <p>La morfologia tende al target del fiume quando il puntatore è dentro e torna al sorriso quando esce. Solo il corpo della fascia usa un sistema normalizzato x 0–100, con y 50 come asse mediano: una prima onda scende a y≈60 e risale a y≈44, poi meandri fitti alternano anse basse y≈66–72 e alte y≈28–34 prima del riallineamento finale y≈46–50. Cinquantadue cubiche C¹ costruiscono il nastro senza spigoli né auto-intersezioni; il suo spessore cresce da circa 9–14 a circa 16–21 unità e l'aumento avviene verso il basso, con il bordo superiore ancorato alla quota del sorriso. In hover la punta della freccia sfuma fino a sparire, mentre il nastro si ingrandisce del 12% ancorato al bordo superiore, così cresce ancora verso il basso senza avvicinarsi alle lettere.</p>
                     <p>Le sei lettere restano statiche in ogni stato; nessuna trasformazione o oscillazione viene applicata al wordmark.</p>
                 </section>
 

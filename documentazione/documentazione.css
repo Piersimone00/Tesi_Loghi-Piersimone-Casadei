@@ -184,25 +184,6 @@ a {
     cursor: pointer;
 }
 
-.is-live-hover {
-    position: relative;
-}
-
-.is-live-logo {
-    position: absolute !important;
-    inset: 50% auto auto 50% !important;
-    display: block !important;
-    width: auto !important;
-    height: auto !important;
-    max-width: 82% !important;
-    max-height: 72% !important;
-    margin: 0 !important;
-    overflow: visible !important;
-    transform: translate(-50%, -50%) !important;
-    transform-origin: center !important;
-    filter: none !important;
-    pointer-events: none !important;
-}
 
 .preview-caption {
     margin: 18px 0 0;
