@@ -165,17 +165,60 @@ function addUse(sourceId, clipId) {
 function bindHover(key, svgId) {
     const svg = document.getElementById(svgId);
     if (!svg) return;
-    // Hover solo nelle aree della documentazione: anteprima e riquadri
-    const previewBox = svg.closest(".preview-box");
-    if (previewBox) {
-        previewBox.addEventListener("pointerenter", () => { hoverState[key] = true; });
-        previewBox.addEventListener("pointerleave", () => { hoverState[key] = false; });
+    const home = { parent: svg.parentNode, next: svg.nextSibling };
+    const previewSlot = document.createElement('span');
+    previewSlot.className = 'preview-slot';
+    previewSlot.setAttribute('aria-hidden', 'true');
+    let activeBox = null;
+
+    function activatePreview() {
+        if (activeBox) deactivate(activeBox);
+        hoverState[key] = true;
     }
-    document.querySelectorAll(".spec-figure, .scene-art, .schema .scene-art").forEach((el) => {
-        el.addEventListener("pointerenter", () => { hoverState[key] = true; });
-        el.addEventListener("pointerleave", () => { hoverState[key] = false; });
+    function deactivatePreview() {
+        if (!activeBox) hoverState[key] = false;
+    }
+    function activateBox(box) {
+        if (activeBox === box) return;
+        if (activeBox) deactivate(activeBox);
+        activeBox = box;
+        if (!previewSlot.parentNode) home.parent.insertBefore(previewSlot, svg);
+        box.classList.add('is-live-hover');
+        box.appendChild(svg);
+        svg.classList.add('is-live-logo');
+        hoverState[key] = true;
+    }
+    function deactivate(box) {
+        if (activeBox && box && activeBox !== box) return;
+        if (activeBox) activeBox.classList.remove('is-live-hover');
+        activeBox = null;
+        hoverState[key] = false;
+        svg.classList.remove('is-live-logo');
+        if (previewSlot.parentNode) {
+            previewSlot.parentNode.insertBefore(svg, previewSlot);
+            previewSlot.remove();
+        } else if (home.next && home.next.parentNode === home.parent) {
+            home.parent.insertBefore(svg, home.next);
+        } else {
+            home.parent.appendChild(svg);
+        }
+    }
+
+    const previewCard = svg.closest(".preview-card, .preview-box");
+    const previewTarget = previewCard || svg.closest(".preview-stage");
+    if (previewTarget) {
+        previewTarget.addEventListener("pointerenter", activatePreview);
+        previewTarget.addEventListener("pointerleave", deactivatePreview);
+    }
+
+    document.querySelectorAll(".spec-figure, .scene-art, .misuse-art").forEach((box) => {
+        if (previewTarget && previewTarget.contains(box)) return;
+        box.addEventListener("pointerenter", () => activateBox(box));
+        box.addEventListener("pointerleave", () => deactivate(box));
     });
 }
+
+
 function setupApple() {
     if (!applePath) return;
     const svg = document.getElementById('apple-logo');
