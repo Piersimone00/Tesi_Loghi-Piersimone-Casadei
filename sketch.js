@@ -88,6 +88,8 @@ function colaHolePath(sx, sy, angle) {
 
 const hoverState = { apple: false, cola: false, mcd: false, nike: false, amazon: false, google: false };
 const activation = { apple: 0, cola: 0, mcd: 0, nike: 0, amazon: 0, google: 0 };
+const mirrorPairs = [];
+let mirrorCounter = 0;
 let clipCounter = 0;
 
 function setup() {
@@ -121,6 +123,7 @@ function draw() {
     animateNike();
     animateAmazon();
     animateGoogle();
+    syncLiveMirrors();
 }
 
 function ensureDefs(svg) {
@@ -161,6 +164,41 @@ function addUse(sourceId, clipId) {
     return use;
 }
 
+function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function rewriteMirrorReferences(root, suffix) {
+    const ids = Array.from(root.querySelectorAll('[id]')).map((el) => el.id);
+    if (ids.length === 0) return;
+    const map = new Map(ids.map((id) => [id, `${id}${suffix}`]));
+    const pattern = ids
+        .slice()
+        .sort((a, b) => b.length - a.length)
+        .map(escapeRegExp)
+        .join('|');
+    const refRegex = new RegExp(`#(${pattern})(?=[^\\w-]|$)`, 'g');
+    root.querySelectorAll('[id]').forEach((el) => {
+        const next = map.get(el.id);
+        if (next) el.setAttribute('id', next);
+    });
+    [root].concat(Array.from(root.querySelectorAll('*'))).forEach((el) => {
+        Array.from(el.attributes).forEach((attr) => {
+            if (!attr.value || !attr.value.includes('#')) return;
+            refRegex.lastIndex = 0;
+            attr.value = attr.value.replace(refRegex, (match, id) => `#${map.get(id)}`);
+        });
+    });
+}
+
+function syncLiveMirrors() {
+    mirrorPairs.forEach((pair) => {
+        if (!pair.mirror.parentNode) return;
+        pair.mirror.innerHTML = pair.source.innerHTML;
+        rewriteMirrorReferences(pair.mirror, pair.suffix);
+    });
+}
+
 function bindHover(key, svgId, sourceId) {
     const svg = document.getElementById(svgId);
     if (!svg) return;
@@ -192,12 +230,23 @@ function bindHover(key, svgId, sourceId) {
         style: svg.getAttribute('style')
     };
     let activeBox = null;
-    let borrowed = null;
+    let borrowed = [];
     let previewPlaceholder = null;
 
     function setAttribute(name, value) {
         if (value == null) svg.removeAttribute(name);
         else svg.setAttribute(name, value);
+    }
+
+    function applyTargetGeometry(element, target) {
+        const computed = getComputedStyle(target);
+        const width = parseFloat(computed.width) || parseFloat(target.getAttribute('width')) || 100;
+        const height = parseFloat(computed.height) || parseFloat(target.getAttribute('height')) || 100;
+        element.setAttribute('width', width.toFixed(2));
+        element.setAttribute('height', height.toFixed(2));
+        element.setAttribute('class', target.getAttribute('class') || '');
+        element.setAttribute('style', target.getAttribute('style') || '');
+        element.style.pointerEvents = 'none';
     }
 
     function makePreviewPlaceholder() {
@@ -232,57 +281,81 @@ function bindHover(key, svgId, sourceId) {
         setAttribute('style', original.style);
     }
 
-    function restoreBorrowedTarget() {
-        if (!borrowed) return;
-        if (borrowed.next && borrowed.next.parentNode === borrowed.host) {
-            borrowed.host.insertBefore(borrowed.target, borrowed.next);
-        } else {
-            borrowed.host.appendChild(borrowed.target);
+    function restoreBorrowedTargets() {
+        borrowed.forEach((item) => {
+            if (item.clone && item.clone.parentNode) item.clone.parentNode.removeChild(item.clone);
+            if (item.marker && item.marker.parentNode === item.host) {
+                item.host.insertBefore(item.target, item.marker);
+                item.host.removeChild(item.marker);
+            } else {
+                item.host.appendChild(item.target);
+            }
+        });
+        const clones = new Set(borrowed.map((item) => item.clone).filter(Boolean));
+        for (let i = mirrorPairs.length - 1; i >= 0; i--) {
+            if (clones.has(mirrorPairs[i].mirror)) mirrorPairs.splice(i, 1);
         }
-        borrowed = null;
+        borrowed = [];
     }
 
     function release() {
-        if (!activeBox || !borrowed) {
+        if (!activeBox || borrowed.length === 0) {
             hoverState[key] = false;
             return;
         }
         placeAtHome();
-        restoreBorrowedTarget();
+        restoreBorrowedTargets();
         activeBox = null;
         hoverState[key] = false;
         activation[key] = 0;
         if (key === 'amazon') amazonMorph = 0;
     }
 
+    function makeMirror(target) {
+        const mirror = document.createElementNS(SVG_NS, 'svg');
+        Array.from(target.attributes).forEach((attr) => {
+            if (attr.name !== 'id') mirror.setAttribute(attr.name, attr.value);
+        });
+        applyTargetGeometry(mirror, target);
+        mirror.setAttribute('aria-hidden', 'true');
+        const suffix = `-live-${mirrorCounter++}`;
+        mirror.innerHTML = svg.innerHTML;
+        rewriteMirrorReferences(mirror, suffix);
+        mirrorPairs.push({ source: svg, mirror, suffix });
+        return mirror;
+    }
+
     function borrow(box) {
         if (activeBox === box) return;
-        const target = box.querySelector('svg');
-        if (!target || target === svg) return;
+        const targets = Array.from(box.querySelectorAll('svg')).filter((target) => target !== svg);
+        if (targets.length === 0) return;
 
         if (!previewPlaceholder) {
             previewPlaceholder = makePreviewPlaceholder();
             home.parent.insertBefore(previewPlaceholder, svg);
         }
-        if (activeBox && borrowed) {
-            restoreBorrowedTarget();
+        if (activeBox && borrowed.length > 0) {
+            restoreBorrowedTargets();
         }
 
-        const computed = getComputedStyle(target);
-        const width = parseFloat(computed.width) || parseFloat(target.getAttribute('width')) || 100;
-        const height = parseFloat(computed.height) || parseFloat(target.getAttribute('height')) || 100;
-        borrowed = {
-            target: target,
-            host: target.parentNode,
-            next: target.nextSibling
-        };
-        svg.setAttribute('width', width.toFixed(2));
-        svg.setAttribute('height', height.toFixed(2));
-        svg.setAttribute('class', target.getAttribute('class') || '');
-        svg.setAttribute('style', target.getAttribute('style') || '');
-        svg.style.pointerEvents = 'none';
-        borrowed.host.insertBefore(svg, target);
-        borrowed.host.removeChild(target);
+        targets.forEach((target, index) => {
+            const clone = index === 0 ? null : makeMirror(target);
+            const marker = document.createComment('live-logo-target');
+            borrowed.push({
+                target: target,
+                host: target.parentNode,
+                marker: marker,
+                clone: clone
+            });
+            target.parentNode.insertBefore(marker, target);
+            if (clone) {
+                target.parentNode.insertBefore(clone, marker);
+            } else {
+                applyTargetGeometry(svg, target);
+                target.parentNode.insertBefore(svg, marker);
+            }
+            target.parentNode.removeChild(target);
+        });
         activeBox = box;
         hoverState[key] = true;
     }
