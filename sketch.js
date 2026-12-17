@@ -216,11 +216,7 @@ function bindHover(key, svgId, sourceId) {
         return placeholder;
     }
 
-    function release() {
-        if (!activeBox || !borrowed) {
-            hoverState[key] = false;
-            return;
-        }
+    function placeAtHome() {
         if (previewPlaceholder && previewPlaceholder.parentNode) {
             previewPlaceholder.parentNode.insertBefore(svg, previewPlaceholder);
             previewPlaceholder.remove();
@@ -230,40 +226,55 @@ function bindHover(key, svgId, sourceId) {
         } else {
             home.parent.appendChild(svg);
         }
-        setAttribute('width', borrowed.width);
-        setAttribute('height', borrowed.height);
-        setAttribute('class', borrowed.class);
-        setAttribute('style', borrowed.style);
+        setAttribute('width', original.width);
+        setAttribute('height', original.height);
+        setAttribute('class', original.class);
+        setAttribute('style', original.style);
+    }
+
+    function restoreBorrowedTarget() {
+        if (!borrowed) return;
         if (borrowed.next && borrowed.next.parentNode === borrowed.host) {
             borrowed.host.insertBefore(borrowed.target, borrowed.next);
         } else {
             borrowed.host.appendChild(borrowed.target);
         }
-        activeBox = null;
         borrowed = null;
+    }
+
+    function release() {
+        if (!activeBox || !borrowed) {
+            hoverState[key] = false;
+            return;
+        }
+        placeAtHome();
+        restoreBorrowedTarget();
+        activeBox = null;
         hoverState[key] = false;
+        activation[key] = 0;
+        if (key === 'amazon') amazonMorph = 0;
     }
 
     function borrow(box) {
         if (activeBox === box) return;
-        release();
         const target = box.querySelector('svg');
         if (!target || target === svg) return;
+
         if (!previewPlaceholder) {
             previewPlaceholder = makePreviewPlaceholder();
             home.parent.insertBefore(previewPlaceholder, svg);
         }
+        if (activeBox && borrowed) {
+            restoreBorrowedTarget();
+        }
+
         const computed = getComputedStyle(target);
         const width = parseFloat(computed.width) || parseFloat(target.getAttribute('width')) || 100;
         const height = parseFloat(computed.height) || parseFloat(target.getAttribute('height')) || 100;
         borrowed = {
             target: target,
             host: target.parentNode,
-            next: target.nextSibling,
-            width: original.width,
-            height: original.height,
-            class: original.class,
-            style: original.style
+            next: target.nextSibling
         };
         svg.setAttribute('width', width.toFixed(2));
         svg.setAttribute('height', height.toFixed(2));
