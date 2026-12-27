@@ -33,6 +33,7 @@ let colaWhole = null;
 let colaCut = null;
 let colaLeaf = null;
 let colaLeafVeins = null;
+let colaVeins = [];
 let mcdArches = [];
 let mcdArchesGroup = null;
 let mcdMorphs = [];
@@ -53,6 +54,9 @@ const COLA_LEAF = {
     cy: 96,
     rotation: 33,
     gain: 1.2,
+    cover: 1.12,
+    sx: 1.0833,
+    sy: 0.8548,
     start: [0, -62],
     curves: [
         [[18, -48], [24, -15], [23, 14]],
@@ -61,14 +65,19 @@ const COLA_LEAF = {
         [[-24, -15], [-18, -48], [0, -62]]
     ]
 };
+COLA_LEAF.anchor = (() => {
+    const r = COLA_LEAF.rotation * Math.PI / 180;
+    const sy = COLA_LEAF.sy * COLA_LEAF.gain * COLA_LEAF.cover;
+    return [COLA_LEAF.cx - 62 * sy * Math.sin(r), COLA_LEAF.cy + 62 * sy * Math.cos(r)];
+})();
 
 function colaMapLeafPoint(px, py, sx, sy, angle) {
     const X = sx * px;
-    const Y = sy * py;
+    const Y = sy * (py - 62);
     const r = angle * Math.PI / 180;
     const cos = Math.cos(r);
     const sin = Math.sin(r);
-    return [COLA_LEAF.cx + X * cos - Y * sin, COLA_LEAF.cy + X * sin + Y * cos];
+    return [COLA_LEAF.anchor[0] + X * cos - Y * sin, COLA_LEAF.anchor[1] + X * sin + Y * cos];
 }
 
 function colaHolePath(sx, sy, angle) {
@@ -91,6 +100,7 @@ const activation = { apple: 0, cola: 0, mcd: 0, nike: 0, amazon: 0, google: 0 };
 const mirrorPairs = [];
 let mirrorCounter = 0;
 let clipCounter = 0;
+let pendingColaRelease = null;
 
 function setup() {
     noCanvas();
@@ -124,6 +134,11 @@ function draw() {
     animateAmazon();
     animateGoogle();
     syncLiveMirrors();
+    if (pendingColaRelease && activation.cola < 0.01) {
+        const finish = pendingColaRelease;
+        pendingColaRelease = null;
+        finish();
+    }
 }
 
 function ensureDefs(svg) {
@@ -298,7 +313,7 @@ function bindHover(key, svgId, sourceId) {
         borrowed = [];
     }
 
-    function release() {
+    function finalizeRelease() {
         if (!activeBox || borrowed.length === 0) {
             hoverState[key] = false;
             return;
@@ -309,6 +324,15 @@ function bindHover(key, svgId, sourceId) {
         hoverState[key] = false;
         activation[key] = 0;
         if (key === 'amazon') amazonMorph = 0;
+    }
+
+    function release() {
+        if (key === 'cola' && activeBox && borrowed.length > 0) {
+            hoverState.cola = false;
+            pendingColaRelease = finalizeRelease;
+            return;
+        }
+        finalizeRelease();
     }
 
     function makeMirror(target) {
@@ -326,7 +350,18 @@ function bindHover(key, svgId, sourceId) {
     }
 
     function borrow(box) {
-        if (activeBox === box) return;
+        if (activeBox === box) {
+            if (pendingColaRelease && key === 'cola') {
+                pendingColaRelease = null;
+                hoverState[key] = true;
+            }
+            return;
+        }
+        if (pendingColaRelease && key === 'cola') {
+            const finish = pendingColaRelease;
+            pendingColaRelease = null;
+            finish();
+        }
         const targets = Array.from(box.querySelectorAll('svg')).filter((target) => target !== svg);
         if (targets.length === 0) return;
 
@@ -364,7 +399,8 @@ function bindHover(key, svgId, sourceId) {
     const previewTarget = previewCard || svg.closest(".preview-stage");
     if (previewTarget) {
         previewTarget.addEventListener("pointerenter", () => {
-            release();
+            if (pendingColaRelease && key === 'cola') pendingColaRelease = null;
+            finalizeRelease();
             hoverState[key] = true;
         });
         previewTarget.addEventListener("pointerleave", () => {
@@ -880,6 +916,12 @@ function setupCola() {
     colaCut = svg.querySelector('#cola-o-cut');
     colaLeaf = svg.querySelector('#cola-leaf');
     colaLeafVeins = svg.querySelector('.cola-leaf-veins');
+    colaVeins = Array.from(svg.querySelectorAll('.cola-leaf-veins path')).map((el) => ({
+        el,
+        length: el.getTotalLength(),
+        from: parseFloat(el.getAttribute('data-from') || '0'),
+        to: parseFloat(el.getAttribute('data-to') || '1')
+    }));
 
     moveToDefs(svg, colaPath);
 }
@@ -1239,22 +1281,30 @@ function animateCola() {
     if (!colaWhole || !colaCut || !colaLeaf) return;
     activation.cola = lerp(activation.cola, hoverState.cola ? 1 : 0, 0.08);
     const a = activation.cola;
-    const cut = constrain(a / 0.55, 0, 1);
-    const open = constrain((a - 0.25) / 0.75, 0, 1);
+    const rawCut = constrain(a / 0.62, 0, 1);
+    const cut = rawCut * rawCut * (3 - 2 * rawCut);
+    const veinProgress = constrain((a - 0.30) / 0.62, 0, 1);
     const sway = sin(frameCount * 0.035);
-    const angle = COLA_LEAF.rotation + sway * 1.1 * a;
-    const cover = 1.12;
-    const sx = cut * 1.0833 * COLA_LEAF.gain * cover;
-    const sy = cut * 0.8548 * COLA_LEAF.gain * cover;
-    const leafTransform = `translate(${COLA_LEAF.cx} ${COLA_LEAF.cy}) rotate(${angle.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
+    const angle = COLA_LEAF.rotation + sway * 0.6 * a;
+    const sx = cut * COLA_LEAF.sx * COLA_LEAF.gain * COLA_LEAF.cover;
+    const sy = cut * COLA_LEAF.sy * COLA_LEAF.gain * COLA_LEAF.cover;
+    const ax = COLA_LEAF.anchor[0].toFixed(3);
+    const ay = COLA_LEAF.anchor[1].toFixed(3);
+    const leafTransform = `translate(${ax} ${ay}) rotate(${angle.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 -62)`;
 
     colaCut.setAttribute('d', colaHolePath(sx, sy, angle));
     colaLeaf.setAttribute('opacity', cut.toFixed(3));
     colaLeaf.setAttribute('transform', leafTransform);
 
     if (colaLeafVeins) {
-        colaLeafVeins.setAttribute('opacity', open.toFixed(3));
+        colaLeafVeins.setAttribute('opacity', veinProgress > 0.005 ? '1' : '0');
     }
+    colaVeins.forEach((vein) => {
+        const p = constrain((veinProgress - vein.from) / (vein.to - vein.from), 0, 1);
+        vein.el.setAttribute('stroke-dasharray', vein.length.toFixed(2));
+        vein.el.setAttribute('stroke-dashoffset', (vein.length * (1 - p)).toFixed(2));
+        vein.el.setAttribute('opacity', p > 0.01 ? '1' : '0');
+    });
 }
 
 function animateMcDonalds() {
