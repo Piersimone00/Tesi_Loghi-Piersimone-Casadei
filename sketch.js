@@ -45,8 +45,10 @@ let amazonSmile = [];
 let amazonConnector = [];
 let amazonRiver = null;
 let amazonArrowTip = null;
+let amazonArrowTipMorph = null;
 const AMAZON_RIVER_SAMPLES = 256;
 const AMAZON_RIVER_ENLARGE = 0.12;
+const AMAZON_TIP_SAMPLES = 64;
 let amazonBaseline = 0;
 let amazonMorph = 0;
 const COLA_LEAF = {
@@ -1027,35 +1029,45 @@ function setupNike() {
     const sourceLength = nikePath.getTotalLength();
     const targetLength = target.getTotalLength();
 
-    const tipFraction = (path, length) => {
+    const extremeFraction = (path, length, findMax) => {
         let bestT = 0;
-        let bestX = -Infinity;
+        let bestX = findMax ? -Infinity : Infinity;
         const steps = 600;
         for (let i = 0; i <= steps; i++) {
             const t = i / steps;
-            const point = path.getPointAtLength(t * length);
-            if (point.x > bestX) {
-                bestX = point.x;
+            const x = path.getPointAtLength(t * length).x;
+            if (findMax ? x > bestX : x < bestX) {
+                bestX = x;
                 bestT = t;
             }
         }
         return bestT;
     };
-    const sourceTip = tipFraction(nikePath, sourceLength);
-    const targetTip = tipFraction(target, targetLength);
+    const sourceTip = extremeFraction(nikePath, sourceLength, true);
+    const targetLeft = extremeFraction(target, targetLength, false);
+    const targetRight = extremeFraction(target, targetLength, true);
 
-    const sourcePoints = [];
-    const targetPoints = [];
-    for (let i = 0; i < NIKE_WING_SAMPLES; i++) {
-        const s = i / NIKE_WING_SAMPLES;
-        const u = s <= sourceTip
-            ? (s / sourceTip) * targetTip
-            : targetTip + ((s - sourceTip) / (1 - sourceTip)) * (1 - targetTip);
-        sourcePoints.push(nikePath.getPointAtLength(s * sourceLength));
-        targetPoints.push(target.getPointAtLength(u * targetLength));
+    const arcPoint = (path, length, start, end, dir, u) => {
+        const delta = dir > 0 ? ((end - start + 1) % 1) : ((start - end + 1) % 1);
+        let f = dir > 0 ? start + u * delta : start - u * delta;
+        f = ((f % 1) + 1) % 1;
+        return path.getPointAtLength(f * length);
+    };
+
+    const half = NIKE_WING_SAMPLES / 2;
+    const sourceUpper = [];
+    const sourceLower = [];
+    const targetUpper = [];
+    const targetLower = [];
+    for (let i = 0; i < half; i++) {
+        const u = i / (half - 1);
+        sourceUpper.push(arcPoint(nikePath, sourceLength, 0, sourceTip, 1, u));
+        sourceLower.push(arcPoint(nikePath, sourceLength, 0, sourceTip, -1, u));
+        targetUpper.push(arcPoint(target, targetLength, targetLeft, targetRight, 1, u));
+        targetLower.push(arcPoint(target, targetLength, targetLeft, targetRight, -1, u));
     }
 
-    nikeMorph = { el: wing, sourceD, targetD, sourcePoints, targetPoints };
+    nikeMorph = { el: wing, sourceD, targetD, sourceUpper, sourceLower, targetUpper, targetLower };
     moveToDefs(svg, nikePath);
 }
 
@@ -1097,8 +1109,84 @@ function setupAmazon() {
         }
         if (index === 7) {
             amazonArrowTip = path;
+            setupAmazonArrowTip(path);
         }
     });
+}
+
+function setupAmazonArrowTip(path) {
+    const sourceD = path.getAttribute('d');
+    const parsed = parseAmazonConnector(sourceD);
+    if (parsed.segments.length < 6) return;
+    const { start, segments } = parsed;
+    const pt = [start, ...segments.map(s => s.end)];
+    const cubicString = (p0, c1, c2, p3) => `C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${p3.x} ${p3.y}`;
+    let forward = `M ${start.x} ${start.y}`;
+    for (const i of [0, 1, 2]) forward += ' ' + cubicString(pt[i], segments[i].c1, segments[i].c2, pt[i + 1]);
+    let backward = `M ${start.x} ${start.y}`;
+    for (const i of [5, 4, 3]) backward += ' ' + cubicString(pt[i + 1], segments[i].c2, segments[i].c1, pt[i]);
+
+    const arcPath = d => {
+        const el = document.createElementNS(SVG_NS, 'path');
+        el.setAttribute('d', d);
+        return el;
+    };
+    const fPath = arcPath(forward);
+    const bPath = arcPath(backward);
+    const fLen = fPath.getTotalLength();
+    const bLen = bPath.getTotalLength();
+
+    const a = { x: 371, y: 157.5 };
+    const b = { x: 390, y: 156.5 };
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy);
+    const nx = -dy / len;
+    const ny = dx / len;
+    const half = 0.3;
+
+    const sourceUpper = [];
+    const sourceLower = [];
+    const targetUpper = [];
+    const targetLower = [];
+    for (let i = 0; i < AMAZON_TIP_SAMPLES; i++) {
+        const u = i / (AMAZON_TIP_SAMPLES - 1);
+        sourceUpper.push(fPath.getPointAtLength(u * fLen));
+        sourceLower.push(bPath.getPointAtLength(u * bLen));
+        const tx = lerp(a.x, b.x, u);
+        const ty = lerp(a.y, b.y, u);
+        targetUpper.push({ x: tx - nx * half, y: ty - ny * half });
+        targetLower.push({ x: tx + nx * half, y: ty + ny * half });
+    }
+
+    amazonArrowTipMorph = {
+        el: path,
+        sourceD,
+        targetD: pointsToPath(targetUpper.concat(targetLower.slice(0, -1).reverse())),
+        sourceUpper,
+        sourceLower,
+        targetUpper,
+        targetLower
+    };
+}
+
+function updateAmazonArrowTip() {
+    if (!amazonArrowTipMorph) return;
+    if (amazonMorph < 0.001) {
+        amazonArrowTipMorph.el.setAttribute('d', amazonArrowTipMorph.sourceD);
+    } else if (amazonMorph > 0.999) {
+        amazonArrowTipMorph.el.setAttribute('d', amazonArrowTipMorph.targetD);
+    } else {
+        const upper = amazonArrowTipMorph.sourceUpper.map((p, i) => ({
+            x: lerp(p.x, amazonArrowTipMorph.targetUpper[i].x, amazonMorph),
+            y: lerp(p.y, amazonArrowTipMorph.targetUpper[i].y, amazonMorph)
+        }));
+        const lower = amazonArrowTipMorph.sourceLower.map((p, i) => ({
+            x: lerp(p.x, amazonArrowTipMorph.targetLower[i].x, amazonMorph),
+            y: lerp(p.y, amazonArrowTipMorph.targetLower[i].y, amazonMorph)
+        }));
+        amazonArrowTipMorph.el.setAttribute('d', pointsToPath(upper.concat(lower.slice(0, -1).reverse())));
+    }
 }
 
 function parseAmazonConnector(d) {
@@ -1362,10 +1450,15 @@ function animateNike() {
     }
 
     const p = a * a * (3 - 2 * a);
-    const points = nikeMorph.sourcePoints.map((source, i) => ({
-        x: lerp(source.x, nikeMorph.targetPoints[i].x, p),
-        y: lerp(source.y, nikeMorph.targetPoints[i].y, p)
+    const upper = nikeMorph.sourceUpper.map((source, i) => ({
+        x: lerp(source.x, nikeMorph.targetUpper[i].x, p),
+        y: lerp(source.y, nikeMorph.targetUpper[i].y, p)
     }));
+    const lower = nikeMorph.sourceLower.map((source, i) => ({
+        x: lerp(source.x, nikeMorph.targetLower[i].x, p),
+        y: lerp(source.y, nikeMorph.targetLower[i].y, p)
+    }));
+    const points = upper.concat(lower.slice(0, -1).reverse());
     nikeMorph.el.setAttribute('d', pointsToPath(points));
 }
 
@@ -1373,9 +1466,7 @@ function animateAmazon() {
     if (amazonLetters.length === 0 && amazonSmile.length === 0) return;
     amazonMorph = lerp(amazonMorph, hoverState.amazon ? 1 : 0, 0.08);
     updateAmazonConnector();
-    if (amazonArrowTip) {
-        amazonArrowTip.style.opacity = String(1 - amazonMorph);
-    }
+    updateAmazonArrowTip();
     if (amazonRiver && amazonRiver.el) {
         const scale = 1 + AMAZON_RIVER_ENLARGE * amazonMorph;
         const { cx, cy } = amazonRiver;
